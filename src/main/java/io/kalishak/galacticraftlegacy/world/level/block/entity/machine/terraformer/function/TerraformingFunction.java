@@ -7,11 +7,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -25,8 +25,8 @@ import java.util.function.Function;
 
 public interface TerraformingFunction {
     HolderSet<Block> accepts();
-    ItemStack requiredItem();
-    FluidStack requiredFluid();
+    HolderSet<Item> requiredItems();
+    int requiredFluidAmount();
 
     WeightedList<BlockState> terraformResult();
 
@@ -47,22 +47,46 @@ public interface TerraformingFunction {
     }
 
     default boolean extractItem(TerraformerBlockEntity terraformer, @Nullable Transaction transaction) {
-        if (requiredItem().isEmpty()) {
+        if (requiredItems().stream().findAny().isEmpty()) {
             return false;
         }
 
-        return extractResource(terraformer.getResourceHandler(), ItemResource::of, requiredItem(), requiredItem().count(), transaction);
+        Optional<ItemResource> toExtract = requiredItems()
+                .stream()
+                .filter(holder -> ResourceHandlerUtil.contains(terraformer.getResourceHandler(), ItemResource.of(holder)))
+                .map(ItemResource::of)
+                .findFirst();
+
+        if (toExtract.isEmpty()) {
+            return false;
+        }
+
+        int amountInHandler = terraformer.getResourceHandler().getAmountAsInt(ResourceHandlerUtil.indexOf(terraformer.getResourceHandler(), toExtract.get()));
+
+        if (amountInHandler >= 1) {
+            try (Transaction tx = Transaction.open(transaction)) {
+                int extracted = terraformer.getResourceHandler().extract(toExtract.get(), 1, tx);
+
+                if (extracted > 0) {
+                    tx.commit();
+
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     default boolean extractFluid(ResourceHandler<FluidResource> tanks, @Nullable Transaction transaction) {
-        if (requiredFluid().isEmpty()) {
+        if (requiredFluidAmount() == 0) {
             return false;
         }
 
-        return extractResource(tanks, FluidResource::of, requiredFluid(), requiredFluid().amount(), transaction);
+        return extractResource(tanks, FluidResource::of, Fluids.WATER, requiredFluidAmount(), transaction);
     }
 
-    private static <S, T extends Resource> boolean extractResource(ResourceHandler<T> resourceHandler, Function<S, ? extends T> resourceGetter, S instance, int amount, @Nullable Transaction transaction) {
+    static <S, T extends Resource> boolean extractResource(ResourceHandler<T> resourceHandler, Function<S, ? extends T> resourceGetter, S instance, int amount, @Nullable Transaction transaction) {
         T resource = resourceGetter.apply(instance);
 
         if (ResourceHandlerUtil.contains(resourceHandler, resource)) {

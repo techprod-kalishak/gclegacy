@@ -494,7 +494,7 @@
   "item.galacticraftlegacy.sulfuric_acid_bucket": "Sulfuric Acid Bucket",
   "item.galacticraftlegacy.tank.fluid_amount": "Stored fluid %s %s",
   "item.galacticraftlegacy.tank.more_fluids": "More stored fluids",
-  "item.galacticraftlegacy.tank.tooltip": "Oxygen Remaining: ",
+  "item.galacticraftlegacy.tank.tooltip": " Tank: %s",
   "item.galacticraftlegacy.team_flag": "Owned by: %s",
   "item.galacticraftlegacy.terraformer.desc": "Terraformers are used to add some greenery to distant planets, adding grass, trees and water when given the correct materials.",
   "item.galacticraftlegacy.thermal_cap": "Thermal Padding Helm",

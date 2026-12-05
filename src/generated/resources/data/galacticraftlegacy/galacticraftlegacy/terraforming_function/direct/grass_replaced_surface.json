@@ -1,0 +1,15 @@
+{
+  "accepts": "#galacticraftlegacy:terraforms_to_grass",
+  "required_fluid": 250,
+  "required_items": "#c:seeds/wheat",
+  "terraform_result": [
+    {
+      "data": "minecraft:dirt",
+      "weight": 4
+    },
+    {
+      "data": "minecraft:grass_block",
+      "weight": 1
+    }
+  ]
+}

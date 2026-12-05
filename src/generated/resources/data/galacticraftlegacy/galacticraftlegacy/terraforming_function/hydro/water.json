@@ -1,0 +1,4 @@
+{
+  "type": "galacticraftlegacy:hydro",
+  "accepts": "#galacticraftlegacy:terraforms_to_water"
+}

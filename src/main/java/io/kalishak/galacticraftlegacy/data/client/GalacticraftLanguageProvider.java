@@ -109,7 +109,6 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         GalacticraftComponents.SUBTITLE_BOSS_HURT.translate(this::add, "Boss is hurt");
         GalacticraftComponents.SUBTITLE_BOSS_DEATH.translate(this::add, "Boss spins to death");
 
-        add("item.galacticraftlegacy.tank.tooltip", "Oxygen Remaining: ");
         add("item.galacticraftlegacy.fluid_tank.tooltip", "Fluid in tank %s: %s");
         add("block.galacticraftlegacy.oxygen", "Oxygen");
         add("item.galacticraftlegacy.crafting_memory.tooltip", "Last recipe: %s");

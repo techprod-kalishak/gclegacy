@@ -12,29 +12,38 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 
-public record PlantTerraforming(HolderSet<Block> accepts, ItemStack requiredItem, FluidStack requiredFluid, boolean canReplaceFluids, float fullGrowthChance, BlockState plant) implements TerraformingFunction {
+import java.util.Optional;
+
+public record PlantTerraforming(HolderSet<Block> accepts, Holder<Item> requiredItem, int requiredFluidAmount, boolean canReplaceFluids, float fullGrowthChance, Optional<BlockState> plant) implements TerraformingFunction {
     public static final MapCodec<PlantTerraforming> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("accepts").forGetter(PlantTerraforming::accepts),
-            ItemStack.OPTIONAL_CODEC.fieldOf("required_item").forGetter(PlantTerraforming::requiredItem),
-            FluidStack.OPTIONAL_CODEC.fieldOf("required_fluid").forGetter(PlantTerraforming::requiredFluid),
+            Item.CODEC.fieldOf("required_items").forGetter(PlantTerraforming::requiredItem),
+            Codec.INT.fieldOf("required_fluid_amount").forGetter(PlantTerraforming::requiredFluidAmount),
             Codec.BOOL.optionalFieldOf("can_replace_fluids", false).forGetter(PlantTerraforming::canReplaceFluids),
             Codec.FLOAT.optionalFieldOf("full_growth_chance", 0.0F).forGetter(PlantTerraforming::fullGrowthChance),
-            BlockState.CODEC.fieldOf("plant").forGetter(PlantTerraforming::plant)
+            BlockState.CODEC.optionalFieldOf("plant").forGetter(PlantTerraforming::plant)
     ).apply(i, PlantTerraforming::new));
 
     @Override
+    public HolderSet<Item> requiredItems() {
+        return HolderSet.direct(this.requiredItem);
+    }
+
+    @Override
     public WeightedList<BlockState> terraformResult() {
-        return WeightedList.of(this.plant);
+        return this.plant.map(WeightedList::of).orElseGet(WeightedList::of);
     }
 
     @Override
@@ -52,20 +61,41 @@ public record PlantTerraforming(HolderSet<Block> accepts, ItemStack requiredItem
 
             if (aboveState.canBeReplaced()) {
                 if (level.getFluidState(abovePos).isEmpty() || this.canReplaceFluids) {
+                    BlockState placedPlant = null;
+
+                    if (this.plant.isPresent()) {
+                        placedPlant = this.plant.get();
+                    } else {
+                        if (this.requiredItem.value() instanceof BlockItem blockItem) {
+                            if (blockItem.getBlock() instanceof SaplingBlock saplingBlock) {
+                                placedPlant = saplingBlock.defaultBlockState();
+                            }
+                        }
+                    }
+
+                    if (placedPlant == null) {
+                        return null;
+                    }
+
                     if (level instanceof ServerLevel serverLevel) {
                         float randF = random.nextFloat() * 0.5F + 0.8F;
 
                         if (randF > this.fullGrowthChance) {
-                            growPlant(serverLevel, abovePos, this.plant, random);
+                            growPlant(serverLevel, abovePos, placedPlant, random);
                         }
                     }
 
-                    return this.plant;
+                    return placedPlant;
                 }
             }
         }
 
         return null;
+    }
+
+    @Override
+    public boolean extractItem(TerraformerBlockEntity terraformer, @Nullable Transaction transaction) {
+        return TerraformingFunction.extractResource(terraformer.getResourceHandler(), ItemResource::of, this.requiredItem, 1, transaction);
     }
 
     private static void growPlant(ServerLevel serverLevel, BlockPos pos, BlockState blockState, RandomSource random) {

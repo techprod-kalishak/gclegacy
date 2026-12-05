@@ -1,0 +1,8 @@
+{
+  "type": "galacticraftlegacy:planting",
+  "accepts": "#minecraft:supports_vegetation",
+  "full_growth_chance": 0.05,
+  "plant": "minecraft:sweet_berry_bush",
+  "required_fluid_amount": 50,
+  "required_items": "minecraft:sweet_berries"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "galacticraftlegacy:planting",
+  "accepts": "#minecraft:supports_vegetation",
+  "full_growth_chance": 0.05,
+  "required_fluid_amount": 50,
+  "required_items": "minecraft:spruce_sapling"
+}
