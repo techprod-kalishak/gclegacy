@@ -152,6 +152,7 @@ public final class GalacticraftTags {
         public static final TagKey<Fluid> IS_FUEL = shared(Registries.FLUID, "is_fuel");
         public static final TagKey<Fluid> IS_BACTERIAL_SLUDGE = shared(Registries.FLUID, "is_bacterial_sludge");
         public static final TagKey<Fluid> IS_SULFURIC_ACID = shared(Registries.FLUID, "is_sulfuric_acid");
+        public static final TagKey<Fluid> CAN_BE_IN_CANISTER = shared(Registries.FLUID, "can_be_in_canister");
     }
 
     public static class Items {

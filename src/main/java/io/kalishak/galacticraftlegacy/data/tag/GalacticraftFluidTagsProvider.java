@@ -14,6 +14,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.material.FluidIds;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -45,5 +46,10 @@ public class GalacticraftFluidTagsProvider extends FluidTagsProvider {
         tag(GalacticraftTags.Fluids.FLAMMABLE_LIQUID)
                 .addTag(GalacticraftTags.Fluids.IS_OIL)
                 .addTag(GalacticraftTags.Fluids.IS_FUEL);
+        tag(GalacticraftTags.Fluids.CAN_BE_IN_CANISTER)
+                .add(FluidIds.WATER)
+                .add(GalacticraftFluidIds.OIL)
+                .add(GalacticraftFluidIds.FUEL)
+                .add(GalacticraftFluidIds.LOX);
     }
 }

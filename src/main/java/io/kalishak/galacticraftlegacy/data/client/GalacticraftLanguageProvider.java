@@ -111,6 +111,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
 
         add("item.galacticraftlegacy.fluid_tank.tooltip", "Fluid in tank %s: %s");
         add("block.galacticraftlegacy.oxygen", "Oxygen");
+        add("block.galacticraftlegacy.nox", "NOX");
         add("item.galacticraftlegacy.crafting_memory.tooltip", "Last recipe: %s");
         add("space_race.galacticraftlegacy.team_flag", "%s team's flag");
         add("item.galacticraftlegacy.team_flag", "Owned by: %s");
@@ -436,6 +437,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         add(GalacticraftItemIds.DEHYDRATED_BEETROOT, "Dehydrated Beetroot");
         add(GalacticraftItemIds.CANNED_BEEF, "Canned Beef");
         addItem(GalacticraftItems.TIN_CANISTER, "Tin Canister");
+        addItem(GalacticraftItems.COPPER_CANISTER, "Copper Canister");
         addItem(GalacticraftItems.STEEL_POLE, "Steel Pole");
         addItem(GalacticraftItems.COMPRESSED_ALUMINUM, "Compressed Aluminum");
         addItem(GalacticraftItems.COMPRESSED_BRONZE, "Compressed Bronze");

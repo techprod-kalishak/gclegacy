@@ -28,6 +28,11 @@ public class GalacticraftFluids {
             GalacticraftFluids.OXYGEN::value,
             GalacticraftFluids.OXYGEN_FLOWING::value
     ));
+    private static final Supplier<BaseFlowingFluid.Properties> LOX_PROPERTIES = Suppliers.memoize(() -> new BaseFlowingFluid.Properties(
+            GalacticraftFluidType.LOX::value,
+            GalacticraftFluids.LOX::value,
+            GalacticraftFluids.LOX_FLOWING::value
+    ));
     private static final Supplier<BaseFlowingFluid.Properties> OIL_PROPERTIES = Suppliers.memoize(() -> new BaseFlowingFluid.Properties(
             GalacticraftFluidType.OIL::value,
             GalacticraftFluids.OIL::value,
@@ -51,11 +56,13 @@ public class GalacticraftFluids {
 
     public static final DeferredHolder<Fluid, GaseousFluid.Source> OXYGEN = REGISTRY.register(GalacticraftFluidIds.OXYGEN.identifier().getPath(), () -> new GaseousFluid.Source(OXYGEN_PROPERTIES.get()));
     public static final DeferredHolder<Fluid, GaseousFluid.Flowing> OXYGEN_FLOWING = REGISTRY.register(GalacticraftFluidIds.FLOWING_OXYGEN.identifier().getPath(), () -> new GaseousFluid.Flowing(OXYGEN_PROPERTIES.get()));
+    public static final DeferredHolder<Fluid, GaseousFluid.Source> LOX = REGISTRY.register(GalacticraftFluidIds.LOX.identifier().getPath(), () -> new GaseousFluid.Source(LOX_PROPERTIES.get()));
+    public static final DeferredHolder<Fluid, GaseousFluid.Flowing> LOX_FLOWING = REGISTRY.register(GalacticraftFluidIds.LOX_FLOWING.identifier().getPath(), () -> new GaseousFluid.Flowing(LOX_PROPERTIES.get()));
+
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> OIL = REGISTRY.register(GalacticraftFluidIds.OIL.identifier().getPath(), () -> new BaseFlowingFluid.Source(OIL_PROPERTIES.get()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> OIL_FLOWING = REGISTRY.register(GalacticraftFluidIds.FLOWING_OIL.identifier().getPath(), () -> new BaseFlowingFluid.Flowing(OIL_PROPERTIES.get()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> FUEL = REGISTRY.register(GalacticraftFluidIds.FUEL.identifier().getPath(), () -> new BaseFlowingFluid.Source(FUEL_PROPERTIES.get()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FUEL_FLOWING = REGISTRY.register(GalacticraftFluidIds.FLOWING_FUEL.identifier().getPath(), () -> new BaseFlowingFluid.Flowing(FUEL_PROPERTIES.get()));
-
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> BACTERIAL_SLUDGE = REGISTRY.register(GalacticraftFluidIds.BACTERIAL_SLUDGE.identifier().getPath(), () -> new BaseFlowingFluid.Source(BACTERIAL_SLUDGE_PROPERTIES.get()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> BACTERIAL_SLUDGE_FLOWING = REGISTRY.register(GalacticraftFluidIds.FLOWING_BACTERIAL_SLUDGE.identifier().getPath(), () -> new BaseFlowingFluid.Flowing(BACTERIAL_SLUDGE_PROPERTIES.get()));
     public static final DeferredHolder<Fluid, SulfuricAcidFluid.Source> SULFURIC_ACID = REGISTRY.register(GalacticraftFluidIds.SULFURIC_ACID.identifier().getPath(), () -> new SulfuricAcidFluid.Source(SULFURIC_ACID_PROPERTIES.get()));

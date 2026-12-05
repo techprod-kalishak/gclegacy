@@ -27,6 +27,10 @@ public class GalacticraftFluidType {
             GalacticraftFluidIds.OXYGEN.identifier().getPath(),
             () -> GaseousFluid.gaseousType("block.galacticraftlegacy.oxygen")
     );
+    public static final DeferredHolder<FluidType, FluidType> LOX = REGISTRY.register(
+            GalacticraftFluidIds.LOX.identifier().getPath(),
+            () -> GaseousFluid.gaseousType("block.galacticraftlegacy.lox")
+    );
     public static final DeferredHolder<FluidType, FluidType> HYDROGEN = REGISTRY.register(
             GalacticraftFluidIds.HYDROGEN.identifier().getPath(),
             () -> GaseousFluid.gaseousType("block.galacticraftlegacy.hydrogen")

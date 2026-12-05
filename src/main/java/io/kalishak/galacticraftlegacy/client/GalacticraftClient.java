@@ -166,26 +166,30 @@ public class GalacticraftClient {
     }
 
     private void registerFluidModels(RegisterFluidModelsEvent event) {
-       event.register(new FluidModel.Unbaked(
-               new Material(Constants.id("block/oxygen")),
-               new Material(Constants.id("block/oxygen")),
+        event.register(new FluidModel.Unbaked(
+                new Material(Constants.id("block/oxygen")),
+                new Material(Constants.id("block/oxygen")),
                 null,
                 _ -> 0xFFAFEEEE
         ), GalacticraftFluids.OXYGEN::value, GalacticraftFluids.OXYGEN_FLOWING::value);
+        event.register(new FluidModel.Unbaked(
+                new Material(Constants.id("block/oxygen")),
+                new Material(Constants.id("block/oxygen")),
+                null,
+                _ -> 0xD76453
+        ), GalacticraftFluids.LOX::value, GalacticraftFluids.LOX_FLOWING::value);
         event.register(new FluidModel.Unbaked(
                 new Material(Constants.id("block/oil_still")),
                 new Material(Constants.id("block/oil_flow")),
                 null,
                 _ -> 0xFF281E15
-                ), GalacticraftFluids.OIL::value, GalacticraftFluids.OIL_FLOWING::value
-        );
+        ), GalacticraftFluids.OIL::value, GalacticraftFluids.OIL_FLOWING::value);
         event.register(new FluidModel.Unbaked(
                 new Material(Constants.id("block/fuel_still")),
                 new Material(Constants.id("block/fuel_flow")),
                 null,
                 _ -> 0xFFECF542
-                ), GalacticraftFluids.FUEL::value, GalacticraftFluids.FUEL_FLOWING::value
-        );
+        ), GalacticraftFluids.FUEL::value, GalacticraftFluids.FUEL_FLOWING::value);
         event.register(new FluidModel.Unbaked(
                 new Material(Constants.id("block/bacterial_sludge_still")),
                 new Material(Constants.id("block/bacterial_sludge_flow")),

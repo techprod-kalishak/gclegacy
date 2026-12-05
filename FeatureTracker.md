@@ -99,7 +99,7 @@ Please note that the following list is a preliminary outline of planned features
 - [ ] Cavernous Vines 
 - [ ] Slimeling Eggs 
 - [ ] Creeper Egg 
-- [ ] Terraformer 
+- [ ] Terraformer ⏳ (partially implemented, dunno why its resource handler have ONLY 1 slot)
 - [ ] Cryogenic Chamber 
 - [ ] Launch Controller 
 - [ ] Gas Liquefier 
@@ -156,12 +156,12 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Shield Controller
 - [ ] Rocket items 
 - [x] Tin Canister 
-- [ ] Copper Canister 
-- [ ] Canisters
+- [x] Copper Canister 
+- [x] Canisters
   - [x] Empty
   - [x] Oil
   - [x] Fuel
-  - [ ] NOX
+  - [x] LOX
 - [ ] Sensor Lens 
 - [x] Oxygen Vent 
 - [ ] Oxygen Fan 

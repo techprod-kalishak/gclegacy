@@ -12,11 +12,13 @@ import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
 import io.kalishak.galacticraftlegacy.component.flag.BuiltinFlagMaterials;
 import io.kalishak.galacticraftlegacy.component.flag.FlagData;
 import io.kalishak.galacticraftlegacy.component.flag.FlagMaterial;
+import io.kalishak.galacticraftlegacy.data.GalacticraftTags;
 import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.references.GalacticraftComponents;
 import io.kalishak.galacticraftlegacy.references.GalacticraftItemIds;
 import io.kalishak.galacticraftlegacy.registry.BuiltinSchematicVariants;
 import io.kalishak.galacticraftlegacy.registry.deferred.DeferredItemRegister;
+import io.kalishak.galacticraftlegacy.transfer.capability.fluid.ConditionalItemAccessFluidHandler;
 import io.kalishak.galacticraftlegacy.transfer.capability.fluid.ItemAccessFluidTank;
 import io.kalishak.galacticraftlegacy.world.entity.GalacticraftEntityTypes;
 import io.kalishak.galacticraftlegacy.world.entity.GearEquipmentSlot;
@@ -53,7 +55,6 @@ import net.neoforged.neoforge.transfer.InfiniteResourceHandler;
 import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler;
 import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
 
 import java.util.List;
 import java.util.Optional;
@@ -464,6 +465,9 @@ public final class GalacticraftItems {
     public static final DeferredItem<Item> TIN_CANISTER = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.TIN_CANISTER
     );
+    public static final DeferredItem<Item> COPPER_CANISTER = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.COPPER_CANISTER
+    );
     public static final DeferredItem<Item> DEHYDRATED_APPLE = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.DEHYDRATED_APPLE,
             () -> CannedFood.createProperties(GalacticraftFoods.DEHYDRATED_APPLE)
@@ -807,7 +811,7 @@ public final class GalacticraftItems {
         );
         event.registerItem(
                 Capabilities.Fluid.ITEM,
-                (_, cxt) -> new ItemAccessFluidHandler(cxt, GalacticraftDataComponents.FLUID_TANK.get(), 8000),
+                (_, cxt) -> new ConditionalItemAccessFluidHandler(cxt, GalacticraftDataComponents.FLUID_TANK.get(), 8000, GalacticraftTags.Fluids.CAN_BE_IN_CANISTER),
                 FLUID_CANISTER
         );
     }

@@ -80,10 +80,11 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.PROTO_SHIELD_CONTROLLER);
         output.accept(GalacticraftItems.SHIELD_CONTROLLER);
         output.accept(GalacticraftItems.TIN_CANISTER);
+        output.accept(GalacticraftItems.COPPER_CANISTER);
         output.accept(GalacticraftItems.FLUID_CANISTER);
-        emptyAndFilled(output, GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.OXYGEN);
         emptyAndFilled(output, GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.OIL);
         emptyAndFilled(output, GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.FUEL);
+        emptyAndFilled(output, GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.LOX);
         output.accept(GalacticraftItems.OXYGEN_VENT);
         output.accept(GalacticraftItems.ROCKET_ENGINE);
         output.accept(GalacticraftItems.ROCKET_BOOSTER);

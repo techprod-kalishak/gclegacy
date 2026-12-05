@@ -428,6 +428,13 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .pattern("###")
                 .unlockedBy(getHasName(GalacticraftItems.TIN_INGOT), has(GalacticraftTags.Items.INGOTS_TIN))
                 .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.COPPER_CANISTER, 2)
+                .define('#', Tags.Items.INGOTS_COPPER)
+                .pattern("# #")
+                .pattern("# #")
+                .pattern("###")
+                .unlockedBy(getHasName(Items.COPPER_INGOT), has(Tags.Items.INGOTS_COPPER))
+                .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.STEEL_POLE, 3)
                 .define('#', GalacticraftTags.Items.PLATE_STEEL)
                 .pattern("#")

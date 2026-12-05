@@ -14,6 +14,8 @@ import net.minecraft.world.level.material.Fluid;
 public class GalacticraftFluidIds {
     public static final ResourceKey<Fluid> NITROGEN = ResourceKey.create(Registries.FLUID, Constants.id("nitrogen"));
     public static final ResourceKey<Fluid> OXYGEN = ResourceKey.create(Registries.FLUID, Constants.id("oxygen"));
+    public static final ResourceKey<Fluid> LOX = ResourceKey.create(Registries.FLUID, Constants.id("lox"));
+    public static final ResourceKey<Fluid> LOX_FLOWING = ResourceKey.create(Registries.FLUID, Constants.id("lox_flowing"));
     public static final ResourceKey<Fluid> FLOWING_OXYGEN = ResourceKey.create(Registries.FLUID, Constants.id("flowing_oxygen"));
     public static final ResourceKey<Fluid> ARGON = ResourceKey.create(Registries.FLUID, Constants.id("argon"));
     public static final ResourceKey<Fluid> CO2 = ResourceKey.create(Registries.FLUID, Constants.id("carbon_dioxide"));
