@@ -9,6 +9,7 @@ package io.kalishak.galacticraftlegacy.world.level.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -28,11 +29,11 @@ public class TerraformableRotatedBlock extends TerraformableBlock {
 
     public TerraformableRotatedBlock(Properties properties) {
         super(properties);
-        registerDefaultState(this.stateDefinition.any().setValue(PERSISTENT, false).setValue(AXIS, Direction.Axis.Y));
+        registerDefaultState(this.stateDefinition.any().setValue(TERRAFORMABLE, true).setValue(AXIS, Direction.Axis.Y));
     }
 
     @Override
-    public @Nullable BlockState getTerraformedBlock(BlockGetter level, BlockPos blockPos) {
+    public @Nullable BlockState getTerraformedBlock(BlockGetter level, BlockPos blockPos, RandomSource random) {
         return level.getBlockState(blockPos.above()).is(Tags.BlockItems.GLASS_BLOCKS.block()) ? Blocks.DIRT.defaultBlockState() : null;
     }
 
@@ -43,11 +44,11 @@ public class TerraformableRotatedBlock extends TerraformableBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(PERSISTENT, AXIS);
+        builder.add(TERRAFORMABLE, AXIS);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(AXIS, context.getClickedFace().getAxis());
+        return defaultBlockState().setValue(TERRAFORMABLE, false).setValue(AXIS, context.getClickedFace().getAxis());
     }
 }

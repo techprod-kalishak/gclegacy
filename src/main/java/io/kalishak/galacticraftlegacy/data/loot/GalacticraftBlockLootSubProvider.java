@@ -73,16 +73,16 @@ public class GalacticraftBlockLootSubProvider extends BlockLootSubProvider {
 
         dropSelf(GalacticraftBlocks.GRATING.get());
         add(GalacticraftBlocks.CHEESE.get(), noDrop());
-        add(GalacticraftBlocks.COAL_GENERATOR.get(), this::createNameableBlockEntityTable);
-        add(GalacticraftBlocks.CIRCUIT_FABRICATOR.get(), this::createNameableBlockEntityTable);
+        add(GalacticraftBlocks.COAL_GENERATOR.get(), this::createSimpleMachineTable);
+        add(GalacticraftBlocks.CIRCUIT_FABRICATOR.get(), this::createSimpleMachineTable);
         add(GalacticraftBlocks.COMPRESSOR.get(), this::createNameableBlockEntityTable);
-        add(GalacticraftBlocks.ELECTRIC_COMPRESSOR.get(), this::createNameableBlockEntityTable);
-        add(GalacticraftBlocks.ADVANCED_COMPRESSOR.get(), this::createNameableBlockEntityTable);
-        add(GalacticraftBlocks.ELECTRIC_FURNACE.get(), this::createNameableBlockEntityTable);
-        add(GalacticraftBlocks.ELECTRIC_ARC_FURNACE.get(), this::createNameableBlockEntityTable);
+        add(GalacticraftBlocks.ELECTRIC_COMPRESSOR.get(), this::createSimpleMachineTable);
+        add(GalacticraftBlocks.ADVANCED_COMPRESSOR.get(), this::createSimpleMachineTable);
+        add(GalacticraftBlocks.ELECTRIC_FURNACE.get(), this::createSimpleMachineTable);
+        add(GalacticraftBlocks.ELECTRIC_ARC_FURNACE.get(), this::createSimpleMachineTable);
         add(GalacticraftBlocks.OXYGEN_COLLECTOR.get(), this::createNameableBlockEntityTable);
-        add(GalacticraftBlocks.BASIC_SOLAR_PANEL.get(), block -> createComponentsBlockEntityTable(block, builder -> builder.include(GalacticraftDataComponents.STORED_ENERGY.get())));
-        add(GalacticraftBlocks.ADVANCED_SOLAR_PANEL.get(), block -> createComponentsBlockEntityTable(block, builder -> builder.include(GalacticraftDataComponents.STORED_ENERGY.get())));
+        add(GalacticraftBlocks.BASIC_SOLAR_PANEL.get(), this::createSimpleMachineTable);
+        add(GalacticraftBlocks.ADVANCED_SOLAR_PANEL.get(), this::createSimpleMachineTable);
         dropSelf(GalacticraftBlocks.OXYGEN_DETECTOR.get());
         dropSelf(GalacticraftBlocks.ALUMINUM_WIRE.get());
         dropSelf(GalacticraftBlocks.HEAVY_ALUMINUM_WIRE.get());
@@ -122,6 +122,7 @@ public class GalacticraftBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(GalacticraftBlocks.UNLIT_LANTERN.get());
         GalacticraftBlocks.UNLIT_COPPER_LANTERN.map(DeferredHolder::get).forEach(this::dropSelf);
         add(GalacticraftBlocks.MAGNETIC_CRAFTING_TABLE.get(), block -> createComponentsBlockEntityTable(block, builder -> builder.include(GalacticraftDataComponents.CRAFTING_MEMORY.get())));
+        add(GalacticraftBlocks.TERRAFORMER.get(), this::createSimpleMachineTable);
         add(GalacticraftBlocks.ASTEROID_ALUMINUM_ORE.get(), block -> createOreDrop(block, GalacticraftItems.RAW_ALUMINUM.get()));
         add(GalacticraftBlocks.FALLEN_METEOR.get(), block -> createOreDrop(block, GalacticraftItems.RAW_METEORIC_IRON.get()));
         dropSelf(GalacticraftBlocks.COMPACT_NASA_WORKBENCH.get());
@@ -164,6 +165,21 @@ public class GalacticraftBlockLootSubProvider extends BlockLootSubProvider {
                                         .add(
                                                 LootItem.lootTableItem(drop)
                                                         .apply(builder.apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)))
+                                        )
+                        )
+                );
+    }
+
+    protected LootTable.Builder createSimpleMachineTable(Block drop) {
+        return LootTable.lootTable()
+                .withPool(
+                        applyExplosionCondition(
+                                drop,
+                                LootPool.lootPool()
+                                        .setRolls(ContextIntProviders.exactly(1))
+                                        .add(
+                                                LootItem.lootTableItem(drop)
+                                                        .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(GalacticraftDataComponents.STORED_ENERGY.get()))
                                         )
                         )
                 );

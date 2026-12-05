@@ -8,6 +8,7 @@
 package io.kalishak.galacticraftlegacy.world.inventory.machine;
 
 import io.kalishak.galacticraftlegacy.transfer.ResourcefulHelper;
+import io.kalishak.galacticraftlegacy.world.inventory.container.CapacitorMenu;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.electric.AbstractMachineBlockEntity;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-public abstract class AbstractMachineRecipeBookMenu<M extends AbstractMachineBlockEntity> extends RecipeBookMenu {
+public abstract class AbstractMachineRecipeBookMenu<M extends AbstractMachineBlockEntity> extends RecipeBookMenu implements CapacitorMenu {
     protected final ContainerData containerData;
     protected final M machine;
     protected final ResourceHandler<ItemResource> resourceHandler;
@@ -44,6 +45,7 @@ public abstract class AbstractMachineRecipeBookMenu<M extends AbstractMachineBlo
         return Container.stillValidBlockEntity(this.machine, player);
     }
 
+    @Override
     public int getEnergyCapacity() {
         return this.energyHandler.getCapacityAsInt();
     }

@@ -45,8 +45,10 @@ import io.kalishak.galacticraftlegacy.world.level.block.GalacticraftBlocks;
 import io.kalishak.galacticraftlegacy.world.level.block.cauldron.GalacticraftCauldronInteractions;
 import io.kalishak.galacticraftlegacy.world.level.block.dispenser.GalacticraftDispenserBehaviors;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.GalacticraftBlockEntityTypes;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.status.MachineStatusRegistry;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.terraformer.function.BuiltinTerraformingFunctionTypes;
+import io.kalishak.galacticraftlegacy.world.level.dimension.transition.BuiltinTransitionType;
 import io.kalishak.galacticraftlegacy.world.level.dimension.transition.LanderPlanetaryTransition;
-import io.kalishak.galacticraftlegacy.world.level.dimension.transition.TransitionType;
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluidType;
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluids;
 import io.kalishak.galacticraftlegacy.world.level.storage.loot.functions.GalacticraftLootFunctions;
@@ -88,6 +90,7 @@ public class Galacticraft {
         GalacticraftItems.init(modEventBus);
         GalacticraftLootItemConditions.init(modEventBus);
         GalacticraftLootFunctions.init(modEventBus);
+        MachineStatusRegistry.init(modEventBus);
         GalacticraftMenuType.init(modEventBus);
         PackedNodeNetworkTypes.init(modEventBus);
         GalacticraftParticleTypes.init(modEventBus);
@@ -99,7 +102,8 @@ public class Galacticraft {
         GalacticraftSensorTypes.init(modEventBus);
         GalacticraftSounds.init(modEventBus);
         GalacticraftSlotDisplays.init(modEventBus);
-        TransitionType.init(modEventBus);
+        BuiltinTerraformingFunctionTypes.init(modEventBus);
+        BuiltinTransitionType.init(modEventBus);
         GalacticraftVillagerProfession.init(modEventBus);
         GalacticraftVillagerTypes.init(modEventBus);
 

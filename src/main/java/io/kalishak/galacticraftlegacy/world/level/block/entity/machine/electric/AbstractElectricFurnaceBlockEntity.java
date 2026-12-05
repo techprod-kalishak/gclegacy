@@ -7,7 +7,6 @@
 
 package io.kalishak.galacticraftlegacy.world.level.block.entity.machine.electric;
 
-import io.kalishak.galacticraftlegacy.world.inventory.container.WorldlyStorage;
 import io.kalishak.galacticraftlegacy.world.item.crafting.recipe.ElectricCookingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,9 +27,10 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-public abstract class AbstractElectricFurnaceBlockEntity<R extends ElectricCookingRecipe> extends RecipeMachineBlockEntity<SingleRecipeInput, R> implements WorldlyStorage {
+public abstract class AbstractElectricFurnaceBlockEntity<R extends ElectricCookingRecipe> extends RecipeMachineBlockEntity<SingleRecipeInput, R> {
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_BATTERY = 1;
     public static final int SLOT_RESULT = 2;
@@ -77,21 +77,21 @@ public abstract class AbstractElectricFurnaceBlockEntity<R extends ElectricCooki
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         this.cookingTimer = input.getIntOr("cooking_time_spent", (short) 0);
         this.cookingTotalTime = input.getIntOr("cooking_total_time", (short) 0);
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("cooking_time_spent", this.cookingTimer);
         output.putInt("cooking_total_time", this.cookingTotalTime);
     }
 
     public static <R extends ElectricCookingRecipe> void serverTick(ServerLevel level, BlockPos pos, BlockState state, AbstractElectricFurnaceBlockEntity<R> entity) {
-        AbstractMachineBlockEntity.extractBattery(entity, false, 250, null);
+        AbstractMachineBlockEntity.extractBattery(entity);
 
         if (entity.cookingTimer > 0) {
             consumeBattery(entity.capacitor, null);
@@ -197,12 +197,12 @@ public abstract class AbstractElectricFurnaceBlockEntity<R extends ElectricCooki
         return entity.quickCheck.getRecipeFor(input, level).map(recipeHolder -> recipeHolder.value().cookingTime()).orElse(100);
     }
 
-    @Override
+
     public boolean canPlaceItemThroughFace(int slot, ItemStack itemStack, @Nullable Direction direction) {
         return isValid(slot, itemStack);
     }
 
-    @Override
+
     public boolean canTakeItemThroughFace(int slot, ItemStack itemStack, Direction direction) {
         return direction == Direction.DOWN;
     }
@@ -221,7 +221,7 @@ public abstract class AbstractElectricFurnaceBlockEntity<R extends ElectricCooki
     }
 
     @Override
-    protected void onItemChange(int slot, ItemStack previousStack) {
+    protected void onItemChange(int slot, @NonNull ItemStack previousStack) {
         ItemResource resource = this.items.getResource(slot);
 
         if (!resource.matches(previousStack) && slot == SLOT_INPUT && this.level instanceof ServerLevel serverLevel) {
@@ -229,14 +229,5 @@ public abstract class AbstractElectricFurnaceBlockEntity<R extends ElectricCooki
             this.cookingTimer = 0;
             setChanged();
         }
-    }
-
-    @Override
-    protected boolean isValid(int slot, ItemStack stack) {
-//        if (slot == getBatterySlotIndex()) {
-//            return ItemAccessEnergyUtils.hasEnergyHandler(stack);
-//        }
-
-        return true;
     }
 }

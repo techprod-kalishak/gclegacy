@@ -8,7 +8,6 @@
 package io.kalishak.galacticraftlegacy.client.gui.screens.inventory;
 
 import io.kalishak.galacticraftlegacy.attachment.GalacticraftAttachments;
-import io.kalishak.galacticraftlegacy.attachment.block.SyncedEnergyHandler;
 import io.kalishak.galacticraftlegacy.world.inventory.machine.AbstractMachineRecipeBookMenu;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.electric.AbstractMachineBlockEntity;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -28,9 +27,7 @@ public abstract class AbstractFluidMachineScreen<BE extends AbstractMachineBlock
 
     @Override
     public int getEnergyStored() {
-        return getMenu().getMachine().getExistingData(GalacticraftAttachments.SYNC_ENERGY_STORAGE)
-                .map(SyncedEnergyHandler::storedEnergy)
-                .orElse(0);
+        return getMenu().getMachine().getData(GalacticraftAttachments.SYNC_ENERGY_STORAGE);
     }
 
 //    @Override

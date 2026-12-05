@@ -10,6 +10,7 @@ package io.kalishak.galacticraftlegacy.world.level.block.entity.machine.oxygen;
 import io.kalishak.galacticraftlegacy.galaxies.celestial.CelestialBodyInstance;
 import io.kalishak.galacticraftlegacy.world.inventory.machine.OxygenCollectorMenu;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.GalacticraftBlockEntityTypes;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.AbstractFluidMachineBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.MachineInstance;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.electric.AbstractMachineBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluids;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 
 public class OxygenCollectorBlockEntity extends AbstractOxygenBlockEntity {
     public static float OXYGEN_PER_PLANT = 0.75F;
@@ -45,14 +47,14 @@ public class OxygenCollectorBlockEntity extends AbstractOxygenBlockEntity {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         AbstractMachineBlockEntity.registerItemCapability(GalacticraftBlockEntityTypes.OXYGEN_COLLECTOR.get(), event);
         AbstractMachineBlockEntity.registerEnergyCapability(GalacticraftBlockEntityTypes.OXYGEN_COLLECTOR.get(), event);
-        AbstractMachineBlockEntity.registerFluidCapability(GalacticraftBlockEntityTypes.OXYGEN_COLLECTOR.get(), event);
+        AbstractFluidMachineBlockEntity.registerFluidCapability(GalacticraftBlockEntityTypes.OXYGEN_COLLECTOR.get(), event);
     }
 
     public static void serverTick(ServerLevel level, BlockPos worldPosition, BlockState ignored, OxygenCollectorBlockEntity blockEntity) {
-        AbstractMachineBlockEntity.extractBattery(blockEntity, false, 25, null);
+        AbstractMachineBlockEntity.extractBattery(blockEntity);
         produce(level, worldPosition, blockEntity, Direction.EAST, null);
 
-        blockEntity.producedLastTick = blockEntity.oxygenHandler.getAmount() < blockEntity.oxygenHandler.getCapacity();
+        blockEntity.producedLastTick = blockEntity.tanks.getAmountAsInt(0) < blockEntity.getTankCapacity();
 
         if (blockEntity.producedLastTick && level.getRandom().nextInt(10) == 0) {
             if (blockEntity.hasEnergyToOperate()) {
@@ -94,7 +96,7 @@ public class OxygenCollectorBlockEntity extends AbstractOxygenBlockEntity {
                 blockEntity.lastOxygenCollected = (int) Math.floor(nearbyLeaves / 10.0F);
 
                 try (Transaction transaction = Transaction.open(null)) {
-                    if (blockEntity.oxygenHandler.insert(FluidResource.of(GalacticraftFluids.OXYGEN), blockEntity.lastOxygenCollected, transaction) > 0) {
+                    if (blockEntity.tanks.insert(FluidResource.of(GalacticraftFluids.OXYGEN), blockEntity.lastOxygenCollected, transaction) > 0) {
                         if (blockEntity.capacitor.extract(300, transaction) > 0) {
                             transaction.commit();
                         }
@@ -108,19 +110,19 @@ public class OxygenCollectorBlockEntity extends AbstractOxygenBlockEntity {
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
         return new OxygenCollectorMenu(containerId, inventory, this);
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         output.putBoolean("NoAtmosphericOxygen", this.noAtmosphericOxygen);
         output.putBoolean("IsInitialised", this.isInitialised);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         this.noAtmosphericOxygen = input.getBooleanOr("NoAtmosphericOxygen", false);
         this.isInitialised = input.getBooleanOr("IsInitialised", false);

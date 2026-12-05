@@ -27,7 +27,7 @@ public class AdvancedCompressorBlockEntity extends ElectricCompressorBlockEntity
     }
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, AdvancedCompressorBlockEntity entity) {
-        AbstractMachineBlockEntity.extractBattery(entity, false, 250, null);
+        AbstractMachineBlockEntity.extractBattery(entity);
         boolean changed = false;
 
         boolean hasFuel = entity.hasEnergyToOperate();

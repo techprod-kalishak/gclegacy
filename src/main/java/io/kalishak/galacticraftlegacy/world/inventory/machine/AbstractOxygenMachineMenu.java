@@ -8,6 +8,8 @@
 package io.kalishak.galacticraftlegacy.world.inventory.machine;
 
 import io.kalishak.galacticraftlegacy.transfer.ResourcefulHelper;
+import io.kalishak.galacticraftlegacy.world.inventory.container.CapacitorMenu;
+import io.kalishak.galacticraftlegacy.world.inventory.container.TankMenu;
 import io.kalishak.galacticraftlegacy.world.item.component.ItemAccessEnergyUtils;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.oxygen.AbstractOxygenBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluids;
@@ -19,12 +21,13 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.IndexModifier;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-public abstract class AbstractOxygenMachineMenu<M extends AbstractOxygenBlockEntity> extends AbstractContainerMenu {
+public abstract class AbstractOxygenMachineMenu<M extends AbstractOxygenBlockEntity> extends AbstractContainerMenu implements CapacitorMenu, TankMenu {
     protected final M machine;
     protected final ResourceHandler<ItemResource> resourceHandler;
     protected final EnergyHandler energyHandler;
@@ -39,13 +42,15 @@ public abstract class AbstractOxygenMachineMenu<M extends AbstractOxygenBlockEnt
         this.fluidResourceHandler = ResourcefulHelper.getResourceHandler(Capabilities.Fluid.BLOCK, FluidResource.EMPTY, machine, null);
         this.player = playerInventory.player;
 
-        addSlots(this.resourceHandler);
+        addSlots(this.resourceHandler, machine::setItem);
     }
 
+    @Override
     public int getEnergyCapacity() {
         return this.energyHandler.getCapacityAsInt();
     }
 
+    @Override
     public int getTankCapacity() {
         return this.fluidResourceHandler.getCapacityAsInt(0, FluidResource.of(GalacticraftFluids.OXYGEN));
     }
@@ -54,7 +59,7 @@ public abstract class AbstractOxygenMachineMenu<M extends AbstractOxygenBlockEnt
         return this.machine;
     }
 
-    public void addSlots(ResourceHandler<ItemResource> resourceHandler) {
+    public void addSlots(ResourceHandler<ItemResource> resourceHandler, IndexModifier<ItemResource> setter) {
 
     }
 

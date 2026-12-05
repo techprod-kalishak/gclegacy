@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -69,7 +70,14 @@ public class Constants {
                         .withStyle(Style.EMPTY.withColor(ItemAccessEnergyUtils.colorFromStorage(stored, capacity))));
     }
 
-    public static void batterySlot(Consumer<Component> tooltipAdder) {
-        tooltipAdder.accept(GalacticraftComponents.TOOLTIP_BATTERY_SLOT.translated());
+    public static Component fluid(FluidStack fluidStack, int capacity) {
+        if (fluidStack.isEmpty()) {
+            return GalacticraftComponents.TOOLTIP_EMPTY_TANK.translated();
+        }
+
+        float perc = Math.clamp((float) fluidStack.amount() / capacity, 0.0F, 100.0F);
+
+        return Component.translatable(fluidStack.getDescriptionId())
+                .append(GalacticraftComponents.TOOLTIP_TANK.translatedArg(String.format("%.1f", perc)));
     }
 }

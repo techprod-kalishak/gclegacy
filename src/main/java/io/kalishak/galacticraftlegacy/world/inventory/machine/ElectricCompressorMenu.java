@@ -7,8 +7,10 @@
 
 package io.kalishak.galacticraftlegacy.world.inventory.machine;
 
+import io.kalishak.galacticraftlegacy.attachment.GalacticraftAttachments;
 import io.kalishak.galacticraftlegacy.transfer.ResourcefulHelper;
 import io.kalishak.galacticraftlegacy.world.inventory.GalacticraftMenuType;
+import io.kalishak.galacticraftlegacy.world.inventory.container.CapacitorMenu;
 import io.kalishak.galacticraftlegacy.world.inventory.slot.CapabilityHandlerSlot;
 import io.kalishak.galacticraftlegacy.world.inventory.slot.ResultResourceHandlerSlot;
 import io.kalishak.galacticraftlegacy.world.item.crafting.recipe.ElectricCompressingRecipe;
@@ -29,15 +31,20 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import org.jspecify.annotations.NonNull;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 
 @ParametersAreNonnullByDefault
-public class ElectricCompressorMenu extends AbstractCompressorMenu {
+public class ElectricCompressorMenu extends AbstractCompressorMenu implements CapacitorMenu {
+    protected final EnergyHandler energyHandler;
+
     public ElectricCompressorMenu(int containerId, Inventory playerInventory, ElectricCompressorBlockEntity compressor, ContainerData dataAccess) {
         super(GalacticraftMenuType.ELECTRIC_COMPRESSOR.get(), containerId, playerInventory, compressor, dataAccess);
+
+        this.energyHandler = ResourcefulHelper.getEnergyHandler(compressor, null);
 
         addCompressorGrid(19, 18);
         addSlot(handler -> new CapabilityHandlerSlot<>(handler, compressor::setItem, Capabilities.Energy.ITEM, AlloyCompressor.FUEL_SLOT, 55, 75));
@@ -51,12 +58,13 @@ public class ElectricCompressorMenu extends AbstractCompressorMenu {
         this(containerId, playerInventory, ResourcefulHelper.readBlockEntity(GalacticraftBlockEntityTypes.ELECTRIC_COMPRESSOR.get(), playerInventory.player.level(), data), new SimpleContainerData(4));
     }
 
+    @Override
     public int getEnergyCapacity() {
-        return ResourcefulHelper.getEnergyHandler((BlockEntity) this.compressor, null).getCapacityAsInt();
+        return this.energyHandler.getCapacityAsInt();
     }
 
-    public ElectricCompressorBlockEntity getMachine() {
-        return (ElectricCompressorBlockEntity) this.compressor;
+    public int getEnergyStored() {
+        return ((BlockEntity) this.compressor).getData(GalacticraftAttachments.SYNC_ENERGY_STORAGE);
     }
 
     @Override

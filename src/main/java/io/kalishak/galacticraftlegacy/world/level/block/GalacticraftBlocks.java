@@ -1265,6 +1265,12 @@ public final class GalacticraftBlocks {
                     .isRedstoneConductor(GalacticraftBlocks::never)
                     .isValidSpawn(GalacticraftBlocks::never)
     );
+    public static final DeferredBlock<TerraformerBlock> TERRAFORMER = REGISTRY.registerBlock(
+            GalacticraftBlockItemIds.TERRAFORMER,
+            TerraformerBlock::new,
+            GalacticraftBlocks::machine
+    );
+
     public static final DeferredBlock<Block> ASTRO_MINER_BASE = REGISTRY.registerSimpleBlock(
             GalacticraftBlockItemIds.ASTRO_MINER_BASE,
             () -> BlockBehaviour.Properties.of()

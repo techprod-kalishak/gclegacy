@@ -9,7 +9,6 @@ package io.kalishak.galacticraftlegacy.world.level.block.entity;
 
 import io.kalishak.galacticraftlegacy.transfer.ResourcefulHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -33,9 +32,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -53,74 +49,25 @@ import java.util.function.BiConsumer;
 public abstract class BaseItemStorageBlockEntity extends BlockEntity implements MenuProvider, Nameable, LootContextProvider {
     private LockCode lockKey = LockCode.NO_LOCK;
     private @Nullable Component name;
-    protected final ItemStacksResourceHandler items;
+    protected final ItemStacksResourceHandler items = new ItemStacksResourceHandler(getSize()) {
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            ItemResource resource = getResource(index);
+            boolean sameResource = !resource.isEmpty() && resource.matches(previousContents);
+
+            if (!sameResource) {
+                onItemChange(index, previousContents);
+            }
+        }
+
+        @Override
+        public boolean isValid(int index, ItemResource resource) {
+            return BaseItemStorageBlockEntity.this.isValid(index, resource.toStack());
+        }
+    };
 
     protected BaseItemStorageBlockEntity(BlockEntityType<?> type, BlockPos worldPosition, BlockState blockState) {
         super(type, worldPosition, blockState);
-        this.items = new ItemStacksResourceHandler(getSize()) {
-            @Override
-            protected void onContentsChanged(int index, ItemStack previousContents) {
-                ItemResource resource = BaseItemStorageBlockEntity.this.items.getResource(index);
-                boolean sameResource = !resource.isEmpty() && resource.matches(previousContents);
-
-                if (!sameResource) {
-                    onItemChange(index, previousContents);
-                }
-            }
-
-            @Override
-            public boolean isValid(int index, ItemResource resource) {
-                return BaseItemStorageBlockEntity.this.isValid(index, ItemUtil.getStack(BaseItemStorageBlockEntity.this.items, index));
-            }
-        };
-    }
-
-    public static <BE extends BaseItemStorageBlockEntity> void registerDirectionalSlots(RegisterCapabilitiesEvent event, BlockEntityType<@NonNull BE> blockEntityType, Direction faceForInput, int inputSlotStart, int inputSlotEnd, Direction faceForOutput, int outputSlotStart, int outputSlotEnd) {
-        event.registerBlockEntity(
-                Capabilities.Item.BLOCK,
-                blockEntityType,
-                (entity, side) -> {
-                    if (side == faceForInput) {
-                        return RangedResourceHandler.of(() -> entity.items, inputSlotStart, inputSlotEnd);
-                    } else if (side == faceForOutput) {
-                        return RangedResourceHandler.of(() -> entity.items, outputSlotStart, outputSlotEnd);
-                    }
-
-                    return entity.items;
-                }
-        );
-    }
-
-    public static <BE extends BaseItemStorageBlockEntity> void registerDirectionalSlots(RegisterCapabilitiesEvent event, BlockEntityType<@NonNull BE> blockEntityType, Direction faceForInput, int inputSlotStart, int inputSlotEnd, Direction faceForOutput, int outputSlot) {
-        event.registerBlockEntity(
-                Capabilities.Item.BLOCK,
-                blockEntityType,
-                (entity, side) -> {
-                    if (side == faceForInput) {
-                        return RangedResourceHandler.of(() -> entity.items, inputSlotStart, inputSlotEnd);
-                    } else if (side == faceForOutput) {
-                        return RangedResourceHandler.ofSingleIndex(() -> entity.items, outputSlot);
-                    }
-
-                    return entity.items;
-                }
-        );
-    }
-
-    public static <BE extends BaseItemStorageBlockEntity> void registerDirectionalSlots(RegisterCapabilitiesEvent event, BlockEntityType<@NonNull BE> blockEntityType, Direction faceForInput, int inputSlot, Direction faceForOutput, int outputSlot) {
-        event.registerBlockEntity(
-                Capabilities.Item.BLOCK,
-                blockEntityType,
-                (entity, side) -> {
-                    if (side == faceForInput) {
-                        return RangedResourceHandler.ofSingleIndex(() -> entity.items, inputSlot);
-                    } else if (side == faceForOutput) {
-                        return RangedResourceHandler.ofSingleIndex(() -> entity.items, outputSlot);
-                    }
-
-                    return entity.items;
-                }
-        );
     }
 
     protected abstract int getSize();
@@ -158,12 +105,12 @@ public abstract class BaseItemStorageBlockEntity extends BlockEntity implements 
     }
 
     @Override
-    public Component getName() {
+    public @NonNull Component getName() {
         return this.name != null ? this.name : getDefaultName();
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NonNull Component getDisplayName() {
         return getName();
     }
 
@@ -236,7 +183,7 @@ public abstract class BaseItemStorageBlockEntity extends BlockEntity implements 
     public @Nullable SlotAccess getSlot(int slot) {
         return slot >= 0 && slot < getSize() ? new SlotAccess() {
             @Override
-            public ItemStack get() {
+            public @NonNull ItemStack get() {
                 return BaseItemStorageBlockEntity.this.getItem(slot);
             }
 
@@ -284,13 +231,6 @@ public abstract class BaseItemStorageBlockEntity extends BlockEntity implements 
         }
 
         ResourcefulHelper.collectContainerComponent(components, this.items);
-    }
-
-    @Override
-    public void removeComponentsFromTag(ValueOutput output) {
-        output.discard("CustomName");
-        output.discard("lock");
-        output.discard("Stacks");
     }
 
     @Override

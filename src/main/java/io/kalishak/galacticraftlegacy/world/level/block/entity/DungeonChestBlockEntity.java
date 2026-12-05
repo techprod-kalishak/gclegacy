@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.blockscan.BlockMatcher;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -103,7 +104,7 @@ public class DungeonChestBlockEntity extends KeyLockedBlockEntity implements Lid
     }
 
     @Override
-    protected @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    protected @Nullable AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
         return new DungeonChestMenu(containerId, inventory, this);
     }
 

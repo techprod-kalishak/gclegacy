@@ -9,14 +9,12 @@ package io.kalishak.galacticraftlegacy.references;
 
 import io.kalishak.galacticraftlegacy.config.ClientConfig;
 import io.kalishak.galacticraftlegacy.sounds.GalacticraftSounds;
-import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.MachineStatus;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 
-import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
@@ -47,6 +45,7 @@ public class GalacticraftComponents {
     public static final KeyComponent CREATIVE_ONLY = KeyComponent.direct("item.galacticraftlegacy.creative_only", ChatFormatting.RED);
     public static final KeyComponent INFINITE = KeyComponent.direct("item.galacticraftlegacy.infinite", ChatFormatting.GREEN);
     public static final KeyComponent TOOLTIP_BATTERY = KeyComponent.direct("item.galacticraftlegacy.battery.tooltip", ChatFormatting.GRAY);
+    public static final KeyComponent TOOLTIP_TANK = KeyComponent.direct("item.galacticraftlegacy.tank.tooltip");
     public static final KeyComponent TOOLTIP_BATTERY_SLOT = KeyComponent.direct("container.galacticraftlegacy.battery_slot.tooltip", ChatFormatting.GRAY);
     public static final KeyComponent TOOLTIP_EMPTY_TANK = KeyComponent.direct("item.galacticraftlegacy.fluid_tank.empty", ChatFormatting.GRAY);
     public static final KeyComponent TOOLTIP_MORE = KeyComponent.direct("item.galacticraftlegacy.press_shift", ChatFormatting.GRAY);
@@ -59,13 +58,14 @@ public class GalacticraftComponents {
     public static final KeyComponent PREVIOUS_PAGE = KeyComponent.direct("container.nasa_workbench.previous_button");
     public static final KeyComponent UNLOCK_SCHEMATIC = KeyComponent.direct("container.nasa_workbench.unlock_schematic");
     public static final KeyComponent NEW_SCHEMATIC = KeyComponent.direct("container.nasa_workbench.add_new_schematic");
-    public static final KeyComponent MACHINE_BUTTON_ENABLED = KeyComponent.direct("container.machine.button.enable");
-    public static final KeyComponent MACHINE_BUTTON_DISABLED = KeyComponent.direct("container.machine.button.disable");
     public static final KeyComponent SUN_VISIBLE = KeyComponent.direct("container.status.sun_visible");
     public static final KeyComponent SUN_NOT_VISIBLE = KeyComponent.direct("container.status.sun_not_visible");
     public static final KeyComponent MACHINE_STATUS = KeyComponent.direct("container.machine_status");
-    public static final Map<MachineStatus.Type, KeyComponent> MACHINE_STATUS_TYPE = KeyComponent.mapKey("container.machine_status", MachineStatus.Type.class);
     public static final KeyComponent ENVIRONMENTAL_BOOST = KeyComponent.direct("container.environmental_boost");
+    public static final KeyComponent.ToggledKey MACHINE_BUTTON = KeyComponent.dispatch("container.machine.button.enable", "container.machine.button.disable");
+    public static final KeyComponent.ToggledKey TERRAFORMER_TREES_BUTTON = KeyComponent.dispatch("container.terraformer.button.trees.enable", "container.terraformer.button.trees.disable");
+    public static final KeyComponent.ToggledKey TERRAFORMER_GRASS_BUTTON = KeyComponent.dispatch("container.terraformer.button.grass.enable", "container.terraformer.button.grass.disable");
+    public static final KeyComponent.ToggledKey TERRAFORMER_BUBBLE_BUTTON = KeyComponent.dispatch("container.terraformer.button.bubble.enable", "container.terraformer.button.bubble.disable");
 
     // Items
     public static final KeyComponent ITEM_DEHYDRATED_APPLE = KeyComponent.direct(GalacticraftItemIds.DEHYDRATED_APPLE, ChatFormatting.YELLOW);
@@ -238,9 +238,5 @@ public class GalacticraftComponents {
     public static Void networkFailureMessage(Consumer<Component> consumer, Throwable throwable) {
         consumer.accept(NETWORK_FAILURE.translatedArg(throwable.getLocalizedMessage()));
         return null;
-    }
-
-    public static Component setToggleButtonMessage(boolean isDisabled) {
-        return isDisabled ? MACHINE_BUTTON_DISABLED.translated() : MACHINE_BUTTON_ENABLED.translated();
     }
 }

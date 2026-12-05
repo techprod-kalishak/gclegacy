@@ -33,6 +33,7 @@ import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public class CircuitFabricatorBlockEntity extends RecipeMachineBlockEntity<CraftingInput, CircuitRecipe> {
@@ -88,7 +89,7 @@ public class CircuitFabricatorBlockEntity extends RecipeMachineBlockEntity<Craft
     }
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, CircuitFabricatorBlockEntity entity) {
-        AbstractMachineBlockEntity.extractBattery(entity, false, 250, null);
+        AbstractMachineBlockEntity.extractBattery(entity);
 
         boolean changed = false;
 
@@ -168,14 +169,14 @@ public class CircuitFabricatorBlockEntity extends RecipeMachineBlockEntity<Craft
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("ProcessProgress", this.processProgress);
         output.putInt("ProcessTotalTime", this.processTimeTotal);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         this.processProgress = input.getIntOr("ProcessProgress", 0);
         this.processTimeTotal = input.getIntOr("ProcessTotalTime", 0);
@@ -199,7 +200,7 @@ public class CircuitFabricatorBlockEntity extends RecipeMachineBlockEntity<Craft
     }
 
     @Override
-    public void setItem(int slot, ItemStack itemStack) {
+    public void setItem(int slot, @NonNull ItemStack itemStack) {
         if (hasRequiredIngredients(this, SLOT_DIAMOND, SLOT_OUTPUT)) {
             if (this.level instanceof ServerLevel serverLevel) {
                 if (checkRecipe(this, serverLevel) && this.processTimeTotal == 0) {
@@ -220,7 +221,7 @@ public class CircuitFabricatorBlockEntity extends RecipeMachineBlockEntity<Craft
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory) {
+    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory playerInventory) {
         return new CircuitFabricatorMenu(containerId, playerInventory, this, this.containerData);
     }
 

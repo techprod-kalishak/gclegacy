@@ -153,7 +153,7 @@ public class SingleTankResourceHandler extends SnapshotJournal<FluidStack> imple
 
     @Override
     public void deserialize(ValueInput input) {
-        input.read(VALUE_IO_KEY, FluidStack.CODEC).ifPresent(this::setFluidStack);
+        setFluidStack(input.read(VALUE_IO_KEY, FluidStack.CODEC).orElse(FluidStack.EMPTY));
     }
 
     @Override

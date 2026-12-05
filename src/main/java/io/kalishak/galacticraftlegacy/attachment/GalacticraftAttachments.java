@@ -8,8 +8,6 @@
 package io.kalishak.galacticraftlegacy.attachment;
 
 import io.kalishak.galacticraftlegacy.Galacticraft;
-import io.kalishak.galacticraftlegacy.attachment.block.SyncedEnergyHandler;
-import io.kalishak.galacticraftlegacy.attachment.block.SyncedFluidResource;
 import io.kalishak.galacticraftlegacy.attachment.entity.AdvancedMovement;
 import io.kalishak.galacticraftlegacy.attachment.entity.EntityGearInventory;
 import io.kalishak.galacticraftlegacy.attachment.entity.PlayerSpaceData;
@@ -18,8 +16,10 @@ import io.kalishak.galacticraftlegacy.component.flag.BuiltinFlagMaterials;
 import io.kalishak.galacticraftlegacy.component.flag.FlagData;
 import io.kalishak.galacticraftlegacy.registry.BuiltinSchematicVariants;
 import io.kalishak.galacticraftlegacy.world.item.component.HotContent;
-import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.MachineStatus;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.status.MachineStatus;
 import net.minecraft.core.Holder;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -27,7 +27,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import org.jetbrains.annotations.ApiStatus;
 
 public final class GalacticraftAttachments {
     private static final DeferredRegister<AttachmentType<?>> REGISTRY = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Galacticraft.MODID);
@@ -42,30 +41,27 @@ public final class GalacticraftAttachments {
     );
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<MachineStatus>> MACHINE_STATUS = REGISTRY.register(
             "machine_status",
-            () -> AttachmentType.builder(() -> new MachineStatus(MachineStatus.Type.IDLE))
+            () -> AttachmentType.builder(() -> MachineStatus.IDLE)
                     .serialize(MachineStatus.MAP_CODEC)
                     .sync(MachineStatus.STREAM_CODEC)
                     .build()
     );
-    @ApiStatus.Internal
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<SyncedEnergyHandler>> SYNC_ENERGY_STORAGE = REGISTRY.register(
-            "energy_storage",
-            () -> AttachmentType.builder(SyncedEnergyHandler::fromBlockEntity)
-                    .sync(SyncedEnergyHandler.STREAM_CODEC)
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> SYNC_ENERGY_STORAGE = REGISTRY.register(
+            "sync_energy",
+            () -> AttachmentType.builder(() -> 0)
+                    .sync(ByteBufCodecs.INT)
                     .build()
     );
-    @ApiStatus.Internal
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<SyncedFluidResource>> SYNC_FLUID_STORAGE = REGISTRY.register(
-            "fluid_storage",
-            () -> AttachmentType.builder(SyncedFluidResource::fromBlockEntity)
-                    .sync(SyncedFluidResource.STREAM_CODEC)
-                    .build()
-    );
-
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<FluidStack>> SYNC_FLUID_STACK = REGISTRY.register(
-            "fluidstack",
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<FluidStack>> SYNC_SINGLE_FLUID = REGISTRY.register(
+            "sync_single_fluid",
             () -> AttachmentType.builder(() -> FluidStack.EMPTY)
                     .sync(FluidStack.OPTIONAL_STREAM_CODEC)
+                    .build()
+    );
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<NonNullList<FluidStack>>> SYNC_FLUIDS = REGISTRY.register(
+            "sync_fluids",
+            () -> AttachmentType.builder(() -> NonNullList.withSize(1, FluidStack.EMPTY))
+                    .sync(FluidStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.collection(size -> NonNullList.withSize(size, FluidStack.EMPTY))))
                     .build()
     );
 

@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 
@@ -41,13 +42,13 @@ public abstract class KeyLockedBlockEntity extends RandomizableStorageBlockEntit
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         KeyLock.fromTag(input, this::setKeyLock);
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         this.keyLock.addToTag(output);
     }
@@ -57,7 +58,7 @@ public abstract class KeyLockedBlockEntity extends RandomizableStorageBlockEntit
     }
 
     @Override
-    public boolean canOpen(Player player) {
+    public boolean canOpen(@NonNull Player player) {
         return super.canOpen(player) && isLocked();
     }
 
@@ -69,16 +70,16 @@ public abstract class KeyLockedBlockEntity extends RandomizableStorageBlockEntit
         this.keyLock = KeyLock.UNLOCKED;
     }
 
-    protected abstract @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory);
+    protected abstract @Nullable AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory);
 
     @Override
-    protected void applyImplicitComponents(DataComponentGetter componentGetter) {
+    protected void applyImplicitComponents(@NonNull DataComponentGetter componentGetter) {
         super.applyImplicitComponents(componentGetter);
         this.keyLock = componentGetter.getOrDefault(GalacticraftDataComponents.KEY_LOCK, KeyLock.UNLOCKED);
     }
 
     @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+    protected void collectImplicitComponents(DataComponentMap.@NonNull Builder components) {
         super.collectImplicitComponents(components);
 
         if (isLocked()) {

@@ -39,7 +39,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.level.storage.SavedDataStorage;
 import net.minecraft.world.phys.Vec2;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.NeoForge;
@@ -104,13 +103,13 @@ public class CelestialSelectionScreen extends Screen {
         this.canPlayerLeave = canPlayerLeave;
         this.possibleBodies = possibleBodies;
         this.canCreateStations = canCreateStations;
-        this.selectedParent = worldCelestials.get(this.registryAccess.getOrThrow(BuiltinGalaxies.SOL));
+        this.selectedParent = worldCelestials.getOrDefault(this.registryAccess.getOrThrow(BuiltinGalaxies.SOL));
     }
 
-    public static CelestialSelectionScreen create(RegistryAccess registryAccess, SavedDataStorage savedDataStorage, boolean canPlayerLeave, boolean canCreateStations) {
-        WorldCelestials worldCelestials = WorldCelestials.get(savedDataStorage);
-        List<CelestialBodyInstance> celestialBodies = registryAccess.lookupOrThrow(GalacticraftRegistries.Keys.CELESTIAL).registryKeySet().stream().map(registryAccess::getOrThrow).map(worldCelestials::get).toList();
-        return new CelestialSelectionScreen(worldCelestials, registryAccess, canPlayerLeave, celestialBodies, canCreateStations);
+    public static CelestialSelectionScreen create(MinecraftServer server, boolean canPlayerLeave, boolean canCreateStations) {
+        WorldCelestials worldCelestials = WorldCelestials.get(server);
+        List<CelestialBodyInstance> celestialBodies = server.registryAccess().lookupOrThrow(GalacticraftRegistries.Keys.CELESTIAL).registryKeySet().stream().map(server.registryAccess()::getOrThrow).map(worldCelestials::getOrDefault).toList();
+        return new CelestialSelectionScreen(worldCelestials, server.registryAccess(), canPlayerLeave, celestialBodies, canCreateStations);
     }
 
     @Override
@@ -128,7 +127,7 @@ public class CelestialSelectionScreen extends Screen {
                     .registryKeySet()
                     .stream()
                     .map(this.registryAccess::getOrThrow)
-                    .forEach(body -> this.bodiesToRender.add(worldCelestials.get(body)));
+                    .forEach(body -> this.bodiesToRender.add(worldCelestials.getOrDefault(body)));
         }
     }
 
@@ -740,7 +739,7 @@ public class CelestialSelectionScreen extends Screen {
                 selectedParent = nextParent;
             }
         } else {
-            selectedParent = this.worldCelestials.get(this.registryAccess.getOrThrow(BuiltinGalaxies.SOL));
+            selectedParent = this.worldCelestials.getOrDefault(this.registryAccess.getOrThrow(BuiltinGalaxies.SOL));
         }
 
         if (this.selectedParent != selectedParent) {

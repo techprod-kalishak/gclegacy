@@ -14,13 +14,17 @@ import io.kalishak.galacticraftlegacy.references.GalacticraftBlockItemIds;
 import io.kalishak.galacticraftlegacy.references.GalacticraftComponents;
 import io.kalishak.galacticraftlegacy.references.GalacticraftItemIds;
 import io.kalishak.galacticraftlegacy.registry.BuiltinSchematicVariants;
+import io.kalishak.galacticraftlegacy.registry.GalacticraftRegistries;
 import io.kalishak.galacticraftlegacy.world.entity.GalacticraftEntityTypes;
 import io.kalishak.galacticraftlegacy.world.entity.ai.attributes.GalacticraftAttributes;
 import io.kalishak.galacticraftlegacy.world.item.GalacticraftItems;
 import io.kalishak.galacticraftlegacy.world.level.block.GalacticraftBlocks;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.status.MachineStatusRegistry;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.status.MachineStatusType;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Util;
 import net.minecraft.world.level.ItemLike;
 
 public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
@@ -45,6 +49,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         GalacticraftComponents.CREATIVE_ONLY.translate(this::add, "Creative Only");
         GalacticraftComponents.INFINITE.translate(this::add, "Infinite");
         GalacticraftComponents.TOOLTIP_BATTERY.translate(this::add, "Energy Stored:");
+        GalacticraftComponents.TOOLTIP_TANK.translate(this::add, " Tank: %s");
         GalacticraftComponents.TOOLTIP_BATTERY_SLOT.translate(this::add, "Battery slot, place battery here or use a connected power source");
         GalacticraftComponents.TOOLTIP_EMPTY_TANK.translate(this::add, "Tank is empty");
         GalacticraftComponents.TOOLTIP_MORE.translate(this::add, "Press LSHIFT for more info");
@@ -56,18 +61,17 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         GalacticraftComponents.PREVIOUS_PAGE.translate(this::add, "Back");
         GalacticraftComponents.UNLOCK_SCHEMATIC.translate(this::add, "Unlock Schematic");
         GalacticraftComponents.NEW_SCHEMATIC.translate(this::add, "Add New Schematic");
-        GalacticraftComponents.MACHINE_BUTTON_DISABLED.translate(this::add, "Disabled");
-        GalacticraftComponents.MACHINE_BUTTON_ENABLED.translate(this::add, "Enabled");
+        GalacticraftComponents.MACHINE_BUTTON.translateEnabled(this::add, "Enabled");
+        GalacticraftComponents.MACHINE_BUTTON.translateDisabled(this::add, "Disabled");
+        GalacticraftComponents.TERRAFORMER_TREES_BUTTON.translateEnabled(this::add, "Enable Trees");
+        GalacticraftComponents.TERRAFORMER_TREES_BUTTON.translateDisabled(this::add, "Disable Trees");
+        GalacticraftComponents.TERRAFORMER_GRASS_BUTTON.translateEnabled(this::add, "Enable Grass");
+        GalacticraftComponents.TERRAFORMER_GRASS_BUTTON.translateDisabled(this::add, "Disable Grass");
+        GalacticraftComponents.TERRAFORMER_BUBBLE_BUTTON.translateEnabled(this::add, "Bubble Visible");
+        GalacticraftComponents.TERRAFORMER_BUBBLE_BUTTON.translateDisabled(this::add, "Bubble Invisible");
         GalacticraftComponents.SUN_VISIBLE.translate(this::add, "Sun is Visible");
         GalacticraftComponents.SUN_NOT_VISIBLE.translate(this::add, "Sun Is Not visible");
         GalacticraftComponents.MACHINE_STATUS.translate(this::add, "Status: ");
-        GalacticraftComponents.MACHINE_STATUS_TYPE.forEach((type, key) -> {
-            String localized = switch (type) {
-                case IDLE, GENERATING, COLLECTING, DISABLED, BLOCKED -> capitalizeFirstChar(type.getSerializedName());
-                default -> capitalizeFirstCharForAll(type.getSerializedName().split("_"));
-            };
-            add(key.asString(), localized);
-        });
         GalacticraftComponents.ENVIRONMENTAL_BOOST.translate(this::add, "Environmental Boost: %s");
         GalacticraftComponents.FREQUENCY_MODULE_DESC.translate(this::add, "Can receive weak sound, waves and distant signals");
         GalacticraftComponents.FREQUENCY_MODULE_WARNING.translate(this::add, "I'll probably need a if I want to hear properly here.");
@@ -222,6 +226,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         //addWithDescription(GalacticraftBlocks.CLEAR_VACCUM_GLASS, "Vaccum Glass (Clear)", "Clear glass for great views of space, can also provide a great view underwater");
         //addWithDescription(GalacticraftBlocks.FRAMED_CLEAR_VACCUM_GLASS, "Vaccum Glass (Clear)", "Clear glass for great views of space, can also provide a great view underwater");
         addWithDescription(GalacticraftBlocks.MAGNETIC_CRAFTING_TABLE, "Magnetic Crafting Table", "Items placed won't fall off - it holds its inventory! Can shift-click items in. Hoppers can insert and remove items, it will attempt to automatically create the last recipe crafted.");
+        addWithDescription(GalacticraftBlocks.TERRAFORMER, "Terraformer", "Terraformers are used to add some greenery to distant planets, adding grass, trees and water when given the correct materials.");
         addBlock(GalacticraftBlocks.PARACHEST, "Parachest");
         addWithDescription(GalacticraftBlocks.ALUMINUM_WIRE, "Aluminum Wire", "Aluminum Wire is used to connect energy sources to energy consuming machines.");
         addWithDescription(GalacticraftBlocks.HEAVY_ALUMINUM_WIRE, "Heavy Aluminum Wire", "Heavy Aluminum Wire is used to connect energy sources to energy consuming machines. Its higher capacity boosts efficiency for Tier 2 machines.");
@@ -476,6 +481,17 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addWithSuffix(BuiltinSchematicVariants.TIER_2_ROCKET, "title", "Rocket Tier 2");
         addWithSuffix(BuiltinSchematicVariants.TIER_3_ROCKET, "title", "Rocket Tier 3");
 
+        addMachineStatus(MachineStatusRegistry.IDLE, "None");
+        addMachineStatus(MachineStatusRegistry.GENERATING, "Generating");
+        addMachineStatus(MachineStatusRegistry.COLLECTING, "Collecting");
+        addMachineStatus(MachineStatusRegistry.NOT_ENOUGH_POWER, "Not Enough Power");
+        addMachineStatus(MachineStatusRegistry.NOT_ENOUGH_OXYGEN, "Not Enough Oxygen");
+        addMachineStatus(MachineStatusRegistry.EMPTY_TANK, "Empty Tank");
+        addMachineStatus(MachineStatusRegistry.NEEDS_REDSTONE_SIGNAL, "Needs Redstone Signal");
+        addMachineStatus(MachineStatusRegistry.BLOCKED, "Blocked");
+        addMachineStatus(MachineStatusRegistry.SUN_NOT_VISIBLE, "Sun Not Visible");
+        addMachineStatus(MachineStatusRegistry.DISABLED, "Disabled");
+
         add(GalacticraftTags.BlockItems.MACHINE.block(), "Machine");
         add(GalacticraftTags.BlockItems.MACHINE_BASIC.block(), "Basic machine");
         add(GalacticraftTags.BlockItems.MACHINE_ADVANCED.block(), "Advanced machine");
@@ -530,5 +546,9 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
     protected <R extends ItemLike> void addWithDescription(Holder<R> entry, String name, String description) {
         add(entry.value().asItem(), name);
         add(entry.unwrapKey().orElseThrow().identifier().toLanguageKey("item", "desc"), description);
+    }
+
+    protected void addMachineStatus(Holder<MachineStatusType> entry, String description) {
+        add(Util.makeDescriptionId(GalacticraftRegistries.Keys.MACHINE_STATUS_TYPE.identifier().getPath(), entry.key().identifier()), description);
     }
 }

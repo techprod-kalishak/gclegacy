@@ -1,6 +1,5 @@
 package io.kalishak.galacticraftlegacy.references;
 
-import io.kalishak.galacticraftlegacy.Galacticraft;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -13,7 +12,6 @@ import net.minecraft.util.Util;
 
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public sealed interface KeyComponent {
@@ -43,6 +41,10 @@ public sealed interface KeyComponent {
 
     static <T extends Enum<T> & StringRepresentable> Map<T, KeyComponent> mapKey(String baseKey, Class<T> enumClass) {
         return Util.makeEnumMap(enumClass, type -> direct(baseKey + "." + type.getSerializedName()));
+    }
+
+    static ToggledKey dispatch(String firstKey, String secondKey) {
+        return new ToggledKey(direct(firstKey), direct(secondKey));
     }
 
     static KeyComponent sound(String prefix, Holder<SoundEvent> holder) {
@@ -91,38 +93,25 @@ public sealed interface KeyComponent {
         }
     }
 
-    record Mapped<T extends Enum<T> & StringRepresentable>(Map<T, KeyComponent> components, Class<T> enumClass) implements KeyComponent {
-        @Override
-        public String asString() {
-            return this.components.get(this.enumClass.getEnumConstants()[0]).asString();
+    record ToggledKey(KeyComponent enabledKey, KeyComponent disabledKey) {
+        String asString(boolean isEnabled) {
+            return isEnabled ? this.enabledKey.asString() : this.disabledKey.asString();
         }
 
-        @Override
-        public MutableComponent translated() {
-            throw new IllegalStateException("Called KeyComponent$Supplied#asComponent() without key argument, this will return null");
+        public MutableComponent translated(boolean isEnabled) {
+            return isEnabled ? this.enabledKey.translated() : this.disabledKey.translated();
         }
 
-        @Override
-        @SuppressWarnings("unchecked")
-        public MutableComponent translatedArg(Object... arg) {
-            if (arg != null && arg.length > 0) {
-                if (this.enumClass.isInstance(arg[0])) {
-                    T castKey = (T) arg[0];
-
-                    return this.components.get(castKey).translatedArg(castKey.getSerializedName());
-                }
-            }
-
-            throw new IllegalArgumentException(String.format("args are either null or not an instance of %s", this.enumClass.getName()));
+        public MutableComponent translatedArg(boolean isEnabled, Object... args) {
+            return isEnabled ? this.enabledKey.translatedArg(args) : this.disabledKey.translatedArg(args);
         }
 
-        @Override
-        public void translate(BiConsumer<String, String> dataProvider, String text) {
-            Galacticraft.LOGGER.debug("DataProvider runs a Mapped instance of KeyComponent, use forEach instead");
+        public void translateEnabled(BiConsumer<String, String> dataProvider, String text) {
+            dataProvider.accept(asString(true), text);
         }
 
-        public void forEach(BiConsumer<String, String> dataProvider, Function<T, String> text) {
-            this.components.forEach((type, key) -> key.translate(dataProvider, text.apply(type)));
+        public void translateDisabled(BiConsumer<String, String> dataProvider, String text) {
+            dataProvider.accept(asString(false), text);
         }
     }
 

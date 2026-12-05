@@ -58,10 +58,10 @@ public interface RandomizableStorage {
     int getSize();
 
     default boolean tryLoadLootTable(ValueInput base) {
-        ResourceKey<LootTable> lootTable = base.read("LootTable", LootTable.KEY_CODEC).orElse(null);
+        ResourceKey<LootTable> lootTable = base.read(LOOT_TABLE_TAG, LootTable.KEY_CODEC).orElse(null);
 
         setLootTable(lootTable);
-        setLootTableSeed(base.getLongOr("LootTableSeed", 0L));
+        setLootTableSeed(base.getLongOr(LOOT_TABLE_SEED_TAG, 0L));
 
         return lootTable != null;
     }
@@ -73,12 +73,12 @@ public interface RandomizableStorage {
             return false;
         }
 
-        base.store("LootTable", LootTable.KEY_CODEC, lootTable);
+        base.store(LOOT_TABLE_TAG, LootTable.KEY_CODEC, lootTable);
 
         long lootTableSeed = getLootTableSeed();
 
         if (lootTableSeed != 0L) {
-            base.putLong("LootTableSeed", lootTableSeed);
+            base.putLong(LOOT_TABLE_SEED_TAG, lootTableSeed);
         }
 
         return true;

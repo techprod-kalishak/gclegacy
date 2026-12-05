@@ -27,6 +27,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public abstract class RandomizableStorageBlockEntity extends BaseItemStorageBlockEntity implements RandomizableStorage {
@@ -76,7 +77,7 @@ public abstract class RandomizableStorageBlockEntity extends BaseItemStorageBloc
     }
 
     @Override
-    public void setItem(int slot, ItemStack stack) {
+    public void setItem(int slot, @NonNull ItemStack stack) {
         unpackLootTable(null);
         super.setItem(slot, stack);
     }
@@ -107,7 +108,7 @@ public abstract class RandomizableStorageBlockEntity extends BaseItemStorageBloc
     }
 
     @Override
-    public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+    public @Nullable AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory, @NonNull Player player) {
         if (canOpen(player)) {
             unpackLootTable(inventory.player);
             return createMenu(containerId, inventory);
@@ -121,7 +122,7 @@ public abstract class RandomizableStorageBlockEntity extends BaseItemStorageBloc
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentGetter components) {
+    protected void applyImplicitComponents(@NonNull DataComponentGetter components) {
         super.applyImplicitComponents(components);
         SeededContainerLoot loot = components.get(DataComponents.CONTAINER_LOOT);
 
@@ -132,7 +133,7 @@ public abstract class RandomizableStorageBlockEntity extends BaseItemStorageBloc
     }
 
     @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+    protected void collectImplicitComponents(DataComponentMap.@NonNull Builder components) {
         super.collectImplicitComponents(components);
 
         if (this.lootTable != null) {
@@ -141,7 +142,7 @@ public abstract class RandomizableStorageBlockEntity extends BaseItemStorageBloc
     }
 
     @Override
-    public void removeComponentsFromTag(ValueOutput output) {
+    public void removeComponentsFromTag(@NonNull ValueOutput output) {
         super.removeComponentsFromTag(output);
         output.discard("LootTable");
         output.discard("LootTableSeed");

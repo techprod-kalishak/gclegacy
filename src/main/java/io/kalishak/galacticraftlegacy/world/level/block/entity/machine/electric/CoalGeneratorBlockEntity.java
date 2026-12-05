@@ -29,6 +29,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 
 public class CoalGeneratorBlockEntity extends AbstractMachineBlockEntity implements EnergyProducer {
     public static final int MIN_ENERGY_PER_HEAT = 30;
@@ -119,12 +120,12 @@ public class CoalGeneratorBlockEntity extends AbstractMachineBlockEntity impleme
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory) {
+    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory playerInventory) {
         return new CoalGeneratorMenu(containerId, playerInventory, this, this.heatData);
     }
 
     @Override
-    protected void onItemChange(int slot, ItemStack previousStack) {
+    protected void onItemChange(int slot, @NonNull ItemStack previousStack) {
         if (this.level instanceof ServerLevel serverLevel) {
             ItemStack setStack = getItem(slot);
             int cookingTime = LootContextProvider.getFuelTime(serverLevel, this, setStack);
@@ -143,7 +144,7 @@ public class CoalGeneratorBlockEntity extends AbstractMachineBlockEntity impleme
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("LitTimeRemaining", this.litTimeRemaining);
         output.putInt("LitTotalTime", this.litTotalTime);
@@ -151,7 +152,7 @@ public class CoalGeneratorBlockEntity extends AbstractMachineBlockEntity impleme
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         this.litTimeRemaining = input.getIntOr("LitTimeRemaining", 0);
         this.litTotalTime = input.getIntOr("LitTotalTime", 0);

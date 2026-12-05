@@ -17,6 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
 
 public class ElectricFurnaceBlockEntity extends AbstractElectricFurnaceBlockEntity<HeatingRecipe> {
     private static final Properties PROPERTIES = MachineInstance.Properties.of()
@@ -28,7 +29,7 @@ public class ElectricFurnaceBlockEntity extends AbstractElectricFurnaceBlockEnti
         super(GalacticraftBlockEntityTypes.ELECTRIC_FURNACE.get(), pos, blockState, GalacticraftRecipeType.HEATING.get());
     }
 
-    @Override
+
     public int[] getSlotsForFace(Direction direction) {
         if (direction == Direction.DOWN) {
             return SLOTS_FOR_DOWN;
@@ -38,7 +39,7 @@ public class ElectricFurnaceBlockEntity extends AbstractElectricFurnaceBlockEnti
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory) {
+    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory playerInventory) {
         return new ElectricFurnaceMenu(containerId, playerInventory, this, this.dataAccess);
     }
 

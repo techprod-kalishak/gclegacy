@@ -10,6 +10,7 @@ package io.kalishak.galacticraftlegacy.registry;
 import io.kalishak.galacticraftlegacy.component.ChecklistEntry;
 import io.kalishak.galacticraftlegacy.data.GalacticraftTags;
 import io.kalishak.galacticraftlegacy.galaxies.celestial.Celestial;
+import io.kalishak.galacticraftlegacy.galaxies.celestial.SimpleCelestialBody;
 import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.world.entity.GalacticraftEntityTypes;
 import io.kalishak.galacticraftlegacy.world.item.FeatureTier;
@@ -46,6 +47,8 @@ public class BuiltinGalaxies {
         HolderGetter<Celestial> self = context.lookup(GalacticraftRegistries.Keys.CELESTIAL);
         HolderGetter<DimensionType> dimensions = context.lookup(Registries.DIMENSION_TYPE);
         HolderGetter<ChecklistEntry> checklists = context.lookup(GalacticraftRegistries.Keys.CHECKLIST);
+
+        context.register(SimpleCelestialBody.DUMMY_KEY, SimpleCelestialBody.DUMMY);
 
         context.register(
                 SUN,

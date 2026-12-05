@@ -285,6 +285,7 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.MARS_BRICK_STAIRS);
         output.accept(GalacticraftItems.MARS_BRICK_WALL);
         output.accept(GalacticraftItems.RAW_DESH_BLOCK);
+        output.accept(GalacticraftItems.TERRAFORMER);
         output.accept(GalacticraftItems.DESH_BLOCK);
         output.accept(GalacticraftItems.ASTEROID_ROCK);
         output.accept(GalacticraftItems.ASTEROID_ROCK_SLAB);

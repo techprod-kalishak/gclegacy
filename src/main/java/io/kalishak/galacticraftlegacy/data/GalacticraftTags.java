@@ -71,6 +71,9 @@ public final class GalacticraftTags {
         public static final TagKey<Block> SEALABLE = tagKey(Registries.BLOCK, "sealable");
         public static final TagKey<Block> SEALABLE_FROM_BOTTOM = tagKey(Registries.BLOCK, "sealable/from_bottom");
         public static final TagKey<Block> LIT_TORCHES_WALL = tagKey(Registries.BLOCK, "lit_torches/wall");
+
+        public static final TagKey<Block> TERRAFORMS_TO_GRASS = tagKey(Registries.BLOCK, "terraforms_to_grass");
+        public static final TagKey<Block> TERRAFORMS_TO_WATER = tagKey(Registries.BLOCK, "terraforms_to_water");
     }
 
     public static class BlockItems {

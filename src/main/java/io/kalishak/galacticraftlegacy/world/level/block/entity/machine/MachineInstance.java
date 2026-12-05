@@ -8,12 +8,18 @@
 package io.kalishak.galacticraftlegacy.world.level.block.entity.machine;
 
 public interface MachineInstance {
+    int BASIC_MACHINE_ENERGY_CAPACITY = 25000;
+    int BASIC_MACHINE_MAX_TRANSFER_RATE = 500;
+    int ADVANCED_MACHINE_ENERGY_CAPACITY = 50000;
+    int ADVANCED_MACHINE_MAX_TRANSFER_RATE = 750;
+    int MACHINE_ENERGY_LEAK = 5;
+
     Properties getProperties();
 
     class Properties {
-        private int energyCapacity = 25000;
-        private int energyExtractionRate = 25;
-        private int energyInsertionRate = 25;
+        private int energyCapacity = BASIC_MACHINE_ENERGY_CAPACITY;
+        private int energyExtractionRate = BASIC_MACHINE_MAX_TRANSFER_RATE;
+        private int energyInsertionRate = BASIC_MACHINE_MAX_TRANSFER_RATE;
         private int inventorySize;
         private int batterySlotIndex;
         private int tankCount = 1;

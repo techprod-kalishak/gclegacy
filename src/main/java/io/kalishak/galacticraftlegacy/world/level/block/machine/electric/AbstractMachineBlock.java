@@ -7,6 +7,7 @@
 
 package io.kalishak.galacticraftlegacy.world.level.block.machine.electric;
 
+import io.kalishak.galacticraftlegacy.attachment.GalacticraftAttachments;
 import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
 import io.kalishak.galacticraftlegacy.transfer.ResourcefulHelper;
 import io.kalishak.galacticraftlegacy.world.item.component.FluidTankContents;
@@ -15,6 +16,7 @@ import io.kalishak.galacticraftlegacy.world.level.block.machine.RotatedByToolBlo
 import io.kalishak.galacticraftlegacy.world.level.block.wire.ConnectingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -55,11 +57,20 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock implements Co
             BlockEntity blockEntity = level.getBlockEntity(pos);
 
             if (blockEntity instanceof MenuProvider menuProvider) {
-                player.openMenu(menuProvider, pos);
+                player.openMenu(menuProvider, data -> onMenuOpened(blockEntity, level, pos, state, data));
             }
         }
 
         return InteractionResult.SUCCESS;
+    }
+
+    protected void onMenuOpened(BlockEntity entity, Level level, BlockPos pos, BlockState state, RegistryFriendlyByteBuf data) {
+        data.writeBlockPos(pos);
+
+        EnergyHandler energyHandler = level.getCapability(Capabilities.Energy.BLOCK, pos, state, entity, null);
+        if (energyHandler != null) {
+            entity.setData(GalacticraftAttachments.SYNC_ENERGY_STORAGE, energyHandler.getAmountAsInt());
+        }
     }
 
     @Override

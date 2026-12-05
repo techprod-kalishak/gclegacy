@@ -7,53 +7,38 @@
 
 package io.kalishak.galacticraftlegacy.world.level.block;
 
-import io.kalishak.galacticraftlegacy.data.GalacticraftTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.neoforged.neoforge.common.Tags;
 import org.jspecify.annotations.Nullable;
 
 public class TerraformableBlock extends Block implements EarthTurnableBlock {
-    public static final BooleanProperty PERSISTENT = BlockStateProperties.PERSISTENT;
-
     public TerraformableBlock(Properties properties) {
         super(properties);
-        registerDefaultState(this.stateDefinition.any().setValue(PERSISTENT, false));
-    }
-
-    @Override
-    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(PERSISTENT, true);
+        registerDefaultState(this.stateDefinition.any().setValue(TERRAFORMABLE, true));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(PERSISTENT);
+        builder.add(TERRAFORMABLE);
     }
 
     @Override
-    public @Nullable BlockState getTerraformedBlock(BlockGetter level, BlockPos blockPos) {
-        if (level.getBlockState(blockPos).getValue(PERSISTENT)) {
-            return null;
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(TERRAFORMABLE, false);
+    }
+
+    @Override
+    public @Nullable BlockState getTerraformedBlock(BlockGetter level, BlockPos blockPos, RandomSource random) {
+        if (EarthTurnableBlock.adjacentToOrNearWater(level, blockPos)) {
+            return Blocks.GRASS_BLOCK.defaultBlockState();
         }
 
-        BlockState stateAbove = level.getBlockState(blockPos.above());
-
-        if (stateAbove.is(GalacticraftTags.Blocks.BREATHABLE_AIR)) {
-            if (EarthTurnableBlock.adjacentToOrNearWater(level, blockPos, Tags.BlockItems.GLASS_BLOCKS.block())) {
-                return Blocks.GRASS_BLOCK.defaultBlockState();
-            }
-
-            return Blocks.DIRT.defaultBlockState();
-        }
-
-        return null;
+        return Blocks.DIRT.defaultBlockState();
     }
 }

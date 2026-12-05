@@ -15,11 +15,14 @@ import io.kalishak.galacticraftlegacy.component.ChecklistEntry;
 import io.kalishak.galacticraftlegacy.component.ScalableDistance;
 import io.kalishak.galacticraftlegacy.component.TransferableDimension;
 import io.kalishak.galacticraftlegacy.galaxies.environment.AtmosphereInfo;
+import io.kalishak.galacticraftlegacy.references.Constants;
+import io.kalishak.galacticraftlegacy.registry.GalacticraftRegistries;
 import io.kalishak.galacticraftlegacy.world.level.dimension.SpaceStationRecipe;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
@@ -42,6 +45,8 @@ public record SimpleCelestialBody(Optional<Holder<Celestial>> parent, Vec3 posit
             CelestialBodyIcon.CODEC.fieldOf("icon").forGetter(SimpleCelestialBody::icon),
             SpaceStationRecipe.CODEC.optionalFieldOf("recipe").forGetter(SimpleCelestialBody::recipe)
     ).apply(instance, SimpleCelestialBody::new));
+    public static final ResourceKey<Celestial> DUMMY_KEY = Constants.key(GalacticraftRegistries.Keys.CELESTIAL, "dummy");
+    public static final SimpleCelestialBody DUMMY = Celestial.Builder.of().create(DUMMY_KEY);
     
     @Override
     public MapCodec<SimpleCelestialBody> type() {

@@ -16,6 +16,7 @@ import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.LaunchCon
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.OxygenDetectorBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.electric.*;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.oxygen.OxygenCollectorBlockEntity;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.terraformer.TerraformerBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.spawner.SkeletonBossSpawnerBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.wire.ColoredPipeBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.wire.DenseWireBlockEntity;
@@ -160,11 +161,15 @@ public final class GalacticraftBlockEntityTypes {
             NasaWorkbenchBlockEntity::new,
             GalacticraftBlocks.NASA_WORKBENCH
     );
-
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SkeletonBossSpawnerBlockEntity>> SKELETON_BOSS_SPAWNER = REGISTRY.registerBlockEntity(
             "skeleton_boss_spawner",
             SkeletonBossSpawnerBlockEntity::new,
             Set.of()
+    );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerraformerBlockEntity>> TERRAFORMER = REGISTRY.registerBlockEntity(
+            GalacticraftBlockEntityIds.TERRAFORMER,
+            TerraformerBlockEntity::new,
+            GalacticraftBlocks.TERRAFORMER
     );
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -183,6 +188,7 @@ public final class GalacticraftBlockEntityTypes {
         MagneticCraftingBlockEntity.registerCapabilities(event);
         ParachestBlockEntity.registerCapabilities(event);
         OxygenCollectorBlockEntity.registerCapabilities(event);
+        TerraformerBlockEntity.registerCapabilities(event);
         WireBlockEntity.registerCapabilities(event, WIRE.get());
         WireBlockEntity.registerCapabilities(event, DENSE_WIRE.get());
     }

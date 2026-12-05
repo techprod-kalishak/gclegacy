@@ -8,18 +8,12 @@
 package io.kalishak.galacticraftlegacy.world.level.block.entity.machine.electric;
 
 import io.kalishak.galacticraftlegacy.attachment.GalacticraftAttachments;
-import io.kalishak.galacticraftlegacy.attachment.block.SyncedEnergyHandler;
 import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
-import io.kalishak.galacticraftlegacy.transfer.capability.fluid.TankWrapper;
-import io.kalishak.galacticraftlegacy.transfer.capability.fluid.WorldlyTankWrapper;
 import io.kalishak.galacticraftlegacy.transfer.node.NodeNetwork;
-import io.kalishak.galacticraftlegacy.world.inventory.container.Tank;
-import io.kalishak.galacticraftlegacy.world.inventory.container.WorldlyStorage;
-import io.kalishak.galacticraftlegacy.world.inventory.container.WorldlyTank;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.BaseItemStorageBlockEntity;
-import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.AbstractFluidTankMachineBlockEntity;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.AbstractFluidMachineBlockEntity;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.MachineInstance;
-import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.MachineStatus;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.status.MachineStatus;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.wire.network.NetworkType;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.wire.network.TransmitterBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -42,37 +36,25 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.transfer.CombinedResourceHandler;
-import net.neoforged.neoforge.transfer.RangedResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.SequencedCollection;
+import javax.annotation.ParametersAreNonnullByDefault;
 
-@SuppressWarnings("unused")
+@ParametersAreNonnullByDefault
 public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEntity implements TransmitterBlockEntity, MachineInstance {
-    public static final int BASIC_MACHINE_ENERGY_CAPACITY = 25000;
-    public static final int BASIC_MACHINE_MAX_TRANSFER_RATE = 500;
-    public static final int ADVANCED_MACHINE_ENERGY_CAPACITY = 50000;
-    public static final int ADVANCED_MACHINE_MAX_TRANSFER_RATE = 750;
-    public static final int MACHINE_ENERGY_LEAK = 5;
     protected final SimpleEnergyHandler capacitor = new SimpleEnergyHandler(getProperties().getEnergyCapacity(), getProperties().getEnergyInsertionRate(), getProperties().getEnergyExtractionRate()) {
         @Override
         protected void onEnergyChanged(int previousAmount) {
-            if (!AbstractMachineBlockEntity.this.isRemoved()) {
-                AbstractMachineBlockEntity.this.setData(GalacticraftAttachments.SYNC_ENERGY_STORAGE, new SyncedEnergyHandler(previousAmount));
-            }
+            AbstractMachineBlockEntity.this.onCapacitorChange(previousAmount);
+            AbstractMachineBlockEntity.this.setChanged();
         }
     };
-    protected MachineStatus machineStatus;
 
     protected AbstractMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
         super(type, pos, blockState);
@@ -82,40 +64,7 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK,
                 type,
-                (entity, side) -> {
-                    if (side == null) {
-                        return entity.items;
-                    }
-
-                    if (entity instanceof WorldlyStorage worldlyStorage) {
-                        SequencedCollection<ResourceHandler<ItemResource>> collection = new ArrayList<>();
-                        int[] slotsForFace = worldlyStorage.getSlotsForFace(side);
-
-                        for (int i : slotsForFace) {
-                            collection.add(RangedResourceHandler.ofSingleIndex(() -> entity.items, i));
-                        }
-
-                        return new CombinedResourceHandler<>(collection);
-                    }
-
-                    return entity.items;
-                }
-        );
-    }
-
-    protected static <M extends AbstractMachineBlockEntity> void registerFluidCapability(BlockEntityType<M> type, RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(
-                Capabilities.Fluid.BLOCK,
-                type,
-                (blockEntity, context) -> {
-                    if (blockEntity instanceof WorldlyTank worldlyTank) {
-                        return new WorldlyTankWrapper(worldlyTank, context);
-                    } else if (blockEntity instanceof Tank tank) {
-                        return new TankWrapper(tank);
-                    }
-
-                    return null;
-                }
+                (entity, _) -> entity.items
         );
     }
 
@@ -127,9 +76,8 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
         );
     }
 
-    protected static <M extends AbstractMachineBlockEntity> boolean extractBattery(M machine, boolean enableLeak, int energyBasePerOperation, @Nullable Transaction tx) {
+    protected static <M extends AbstractMachineBlockEntity> void extractBattery(M machine) {
         ItemStack battery = machine.getItem(machine.getProperties().getBatterySlotIndex());
-        boolean doCommit = false;
 
         if (!battery.isEmpty()) {
             EnergyHandler itemCapacitor = battery.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(battery));
@@ -137,38 +85,33 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
             if (itemCapacitor != null && itemCapacitor.getAmountAsInt() > 0) {
                 int toMove = Math.min(itemCapacitor.getAmountAsInt(), machine.getProperties().getEnergyInsertionRate());
 
-                try (Transaction childTx = Transaction.open(tx)) {
+                try (Transaction childTx = Transaction.open(null)) {
                     if (EnergyHandlerUtil.move(itemCapacitor, machine.capacitor, toMove, childTx) > 0) {
                         childTx.commit();
-                        doCommit = true;
                     }
                 }
             }
         }
 
-        return doCommit;
     }
 
-    protected static <M extends AbstractMachineBlockEntity> boolean chargeBattery(M machine, int energyBasePerOperation, @Nullable Transaction tx) {
+    protected static <M extends AbstractMachineBlockEntity> void chargeBattery(M machine) {
         ItemStack battery = machine.getItem(machine.getProperties().getBatterySlotIndex());
-        boolean doCommit = false;
 
         if (!battery.isEmpty()) {
             EnergyHandler itemCapacitor = battery.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(battery));
 
             if (itemCapacitor != null && itemCapacitor.getAmountAsInt() > 0) {
-                int toMove = Math.min(machine.capacitor.getAmountAsInt(), energyBasePerOperation);
+                int toMove = Math.min(machine.capacitor.getAmountAsInt(), machine.getProperties().getEnergyInsertionRate());
 
-                try (Transaction childTx = Transaction.open(tx)) {
+                try (Transaction childTx = Transaction.open(null)) {
                     if (EnergyHandlerUtil.move(machine.capacitor, itemCapacitor, toMove, childTx) > 0) {
                         childTx.commit();
-                        doCommit = true;
                     }
                 }
             }
         }
 
-        return doCommit;
     }
 
     /**
@@ -212,13 +155,25 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
         return null;
     }
 
-    protected void setMachineStatus(MachineStatus machineStatus) {
-        this.machineStatus = machineStatus;
-        setData(GalacticraftAttachments.MACHINE_STATUS, machineStatus);
+    /**
+     * @param machineStatus new status
+     * @return whether status was changed
+     */
+    protected boolean setMachineStatus(MachineStatus machineStatus) {
+        MachineStatus current = getMachineStatus();
+
+        if (!current.equals(machineStatus)) {
+            setData(GalacticraftAttachments.MACHINE_STATUS, machineStatus);
+            setChanged();
+
+            return true;
+        }
+
+        return false;
     }
 
     public MachineStatus getMachineStatus() {
-        return this.machineStatus;
+        return getData(GalacticraftAttachments.MACHINE_STATUS);
     }
 
     protected boolean hasEnergyToOperate() {
@@ -230,13 +185,8 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
         return getProperties().getInventorySize();
     }
 
-    @Override
-    public void onLoad() {
-        super.onLoad();
-
-        if (this.level != null && !this.level.isClientSide()) {
-            setData(GalacticraftAttachments.SYNC_ENERGY_STORAGE, new SyncedEnergyHandler(this.capacitor.getAmountAsInt()));
-        }
+    public void onCapacitorChange(int previousAmount) {
+        setData(GalacticraftAttachments.SYNC_ENERGY_STORAGE, this.capacitor.getAmountAsInt());
     }
 
     @Override
@@ -246,6 +196,8 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
 
     @Override
     public boolean hasNetwork() {
+        if (this.level == null) return false;
+
         NodeNetwork network = getNetwork(this.level, this.worldPosition);
         return network != null;
     }
@@ -267,6 +219,7 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
 
     @Override
     public NodeNetwork getNetwork(@Nullable Direction side) {
+        assert this.level != null;
         return getNetwork(this.level, this.worldPosition);
     }
 
@@ -274,7 +227,7 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
     public boolean canConnect(Direction direction, NetworkType networkType) {
         return switch (networkType) {
             case POWER -> direction == Direction.EAST;
-            case FLUID -> this instanceof AbstractFluidTankMachineBlockEntity && direction == Direction.DOWN;
+            case FLUID -> this instanceof AbstractFluidMachineBlockEntity && direction == Direction.DOWN;
             default -> false;
         };
     }
@@ -283,14 +236,12 @@ public abstract class AbstractMachineBlockEntity extends BaseItemStorageBlockEnt
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.capacitor.deserialize(input);
-        MachineStatus.deserialize(input, this::setMachineStatus);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         this.capacitor.serialize(output);
-        MachineStatus.serialize(output, getMachineStatus());
     }
 
     @Override

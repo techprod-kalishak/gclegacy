@@ -25,7 +25,7 @@ public class OpenGalaxySelectionScreenClientHandler {
                 IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
 
                 if (server != null) {
-                    Minecraft.getInstance().setScreenAndShow(CelestialSelectionScreen.create(server.registryAccess(), server.getDataStorage(), !payload.canTransit(), true));
+                    Minecraft.getInstance().setScreenAndShow(CelestialSelectionScreen.create(server, !payload.canTransit(), true));
                 }
             }
 

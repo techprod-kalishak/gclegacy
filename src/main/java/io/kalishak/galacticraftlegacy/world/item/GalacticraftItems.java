@@ -700,6 +700,7 @@ public final class GalacticraftItems {
     public static final DeferredItem<BlockItem> UNLIT_LANTERN = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.UNLIT_LANTERN);
     public static final WeatheringCopperCollection<DeferredItem<BlockItem>> UNLIT_COPPER_LANTERN = REGISTRY.registerWeatheringCopperItems(GalacticraftBlocks.UNLIT_COPPER_LANTERN);
     public static final DeferredItem<BlockItem> MAGNETIC_CRAFTING_TABLE = REGISTRY.registerSimpleBlockItemWithDescription(GalacticraftBlocks.MAGNETIC_CRAFTING_TABLE);
+    public static final DeferredItem<BlockItem> TERRAFORMER = REGISTRY.registerSimpleBlockItemWithDescription(GalacticraftBlocks.TERRAFORMER);
     public static final DeferredItem<BlockItem> ASTEROID_ROCK = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.ASTEROID_ROCK);
     public static final DeferredItem<BlockItem> ASTEROID_ROCK_SLAB = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.ASTEROID_ROCK_SLAB);
     public static final DeferredItem<BlockItem> ASTEROID_ROCK_STAIRS = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.ASTEROID_ROCK_STAIRS);

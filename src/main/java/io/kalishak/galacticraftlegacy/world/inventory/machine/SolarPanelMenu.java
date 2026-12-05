@@ -9,6 +9,7 @@ package io.kalishak.galacticraftlegacy.world.inventory.machine;
 
 import io.kalishak.galacticraftlegacy.transfer.ResourcefulHelper;
 import io.kalishak.galacticraftlegacy.world.inventory.GalacticraftMenuType;
+import io.kalishak.galacticraftlegacy.world.inventory.container.CapacitorMenu;
 import io.kalishak.galacticraftlegacy.world.inventory.slot.CapabilityHandlerSlot;
 import io.kalishak.galacticraftlegacy.world.item.component.ItemAccessEnergyUtils;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.electric.AbstractSolarPanelBlockEntity;
@@ -26,7 +27,7 @@ import org.jspecify.annotations.NonNull;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
-public class SolarPanelMenu extends AbstractContainerMenu {
+public class SolarPanelMenu extends AbstractContainerMenu implements CapacitorMenu {
     private final AbstractSolarPanelBlockEntity solarPanel;
     private final DataSlot solarStrengthSlot;
 
@@ -49,6 +50,7 @@ public class SolarPanelMenu extends AbstractContainerMenu {
         return solarPanel;
     }
 
+    @Override
     public int getEnergyCapacity() {
         return this.solarPanel.getProperties().getEnergyCapacity();
     }

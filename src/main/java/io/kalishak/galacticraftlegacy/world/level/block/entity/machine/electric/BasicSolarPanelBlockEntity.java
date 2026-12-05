@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BasicSolarPanelBlockEntity extends AbstractSolarPanelBlockEntity {
     private static final MachineInstance.Properties PROPERTIES = Properties.of()
+            .inventorySize(1)
             .energyExtractionRate(200);
 
     public BasicSolarPanelBlockEntity(BlockPos pos, BlockState blockState) {

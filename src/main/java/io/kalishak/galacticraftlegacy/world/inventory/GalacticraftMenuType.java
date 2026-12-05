@@ -38,6 +38,7 @@ public final class GalacticraftMenuType {
     public static final DeferredHolder<MenuType<?>, MenuType<ParachestMenu>> PARACHEST = REGISTRY.register("parachest", () -> IMenuTypeExtension.create(ParachestMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<OxygenCollectorMenu>> OXYGEN_COLLECTOR = REGISTRY.register("oxygen_collector", () -> IMenuTypeExtension.create(OxygenCollectorMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<SolarPanelMenu>> SOLAR_PANEL = REGISTRY.register("solar_panel", () -> IMenuTypeExtension.create(SolarPanelMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<TerraformerMenu>> TERRAFORMER = REGISTRY.register("terraformer", () -> IMenuTypeExtension.create(TerraformerMenu::new));
 
     public static void init(IEventBus bus) {
         REGISTRY.register(bus);

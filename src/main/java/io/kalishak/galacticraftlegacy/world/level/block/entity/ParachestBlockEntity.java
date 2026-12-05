@@ -113,7 +113,7 @@ public class ParachestBlockEntity extends BaseItemStorageBlockEntity implements 
     }
 
     @Override
-    public void setItem(int index, ItemStack itemStack) {
+    public void setItem(int index, @NonNull ItemStack itemStack) {
         if (itemStack.has(GalacticraftDataComponents.FLUID_TANK)) {
             SingleTankResourceHandler thisHandler = new SingleTankResourceHandler(this.tank, 6000);
 
@@ -131,7 +131,7 @@ public class ParachestBlockEntity extends BaseItemStorageBlockEntity implements 
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         this.tank = input.read("FluidStack", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY);
         input.read("Owner", PlayerOwnable.CODEC).ifPresent(owner -> this.owner = owner);
@@ -139,7 +139,7 @@ public class ParachestBlockEntity extends BaseItemStorageBlockEntity implements 
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
 
         output.store("FluidStack", FluidStack.OPTIONAL_CODEC, this.tank);
@@ -192,7 +192,7 @@ public class ParachestBlockEntity extends BaseItemStorageBlockEntity implements 
     }
 
     @Override
-    public boolean canOpen(Player player) {
+    public boolean canOpen(@NonNull Player player) {
         return this.owner == null ? super.canOpen(player) : this.owner.isOwnedBy(player);
     }
 
@@ -235,19 +235,19 @@ public class ParachestBlockEntity extends BaseItemStorageBlockEntity implements 
     }
 
     @Override
-    protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    protected AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
         return new ParachestMenu(containerId, inventory, this);
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentGetter componentGetter) {
+    protected void applyImplicitComponents(@NonNull DataComponentGetter componentGetter) {
         super.applyImplicitComponents(componentGetter);
         this.owner = componentGetter.get(GalacticraftDataComponents.PLAYER_OWNABLE);
         this.tank = componentGetter.getOrDefault(GalacticraftDataComponents.FLUID_TANK, SimpleFluidContent.EMPTY).copy();
     }
 
     @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+    protected void collectImplicitComponents(DataComponentMap.@NonNull Builder components) {
         super.collectImplicitComponents(components);
 
         if (this.owner != null) {

@@ -37,6 +37,7 @@ import io.kalishak.galacticraftlegacy.world.item.crafting.recipe.rocket.VehicleC
 import io.kalishak.galacticraftlegacy.world.item.crafting.recipe.rocket.VehicleCraftingSlotTypes;
 import io.kalishak.galacticraftlegacy.world.item.equipment.trim.GalacticraftTrimMaterials;
 import io.kalishak.galacticraftlegacy.world.level.biome.GalacticraftBiomes;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.terraformer.BuiltinTerraformerFunctions;
 import io.kalishak.galacticraftlegacy.world.level.dimension.GalacticraftDimensionTypes;
 import io.kalishak.galacticraftlegacy.world.level.dimension.GalacticraftLevelStem;
 import io.kalishak.galacticraftlegacy.world.level.dimension.SpaceStationRecipe;
@@ -126,6 +127,7 @@ public class GalacticraftData {
         event.add(GalacticraftRegistries.Keys.VEHICLE_CRAFTING_PAGE, VehicleCraftingPages::bootstrap);
         event.add(GalacticraftRegistries.Keys.SCHEMATIC, BuiltinSchematicVariants::bootstrap);
         event.add(GalacticraftRegistries.Keys.SPACE_STATION_RECIPE, SpaceStationRecipe::bootstrap);
+        event.add(GalacticraftRegistries.Keys.TERRAFORM_FUNCTION, BuiltinTerraformerFunctions::bootstrap);
         event.advancement(GalacticraftAdvancements::new);
         event.lootTable(
                 new LootTableProvider.SubProviderEntry(GalacticraftBlockLootSubProvider::new, LootContextParamSets.BLOCK),

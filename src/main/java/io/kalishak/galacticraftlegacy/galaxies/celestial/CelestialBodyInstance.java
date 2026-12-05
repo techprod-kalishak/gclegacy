@@ -50,7 +50,7 @@ public final class CelestialBodyInstance implements Nameable, DataComponentHolde
                 return celestial.isEmpty() ? Optional.empty() : Optional.of(celestial);
             });
     public static final StreamCodec<RegistryFriendlyByteBuf, CelestialBodyInstance> STREAM_CODEC = createOptionalStreamCodec();
-    public static final CelestialBodyInstance EMPTY = new CelestialBodyInstance(null, DataComponentMap.EMPTY);
+    public static final CelestialBodyInstance EMPTY = new CelestialBodyInstance(Holder.direct(SimpleCelestialBody.DUMMY), DataComponentMap.EMPTY);
     private final Holder<Celestial> typeHolder;
     private final PatchedDataComponentMap components;
 
@@ -114,7 +114,7 @@ public final class CelestialBodyInstance implements Nameable, DataComponentHolde
     }
 
     public CelestialBodyInstance parent(WorldCelestials worldCelestials) {
-        return this.typeHolder.value().parent().map(worldCelestials::get).orElse(EMPTY);
+        return this.typeHolder.value().parent().map(worldCelestials::getOrDefault).orElse(EMPTY);
     }
 
     public <T> void set(DataComponentType<T> type, T value) {
@@ -239,7 +239,7 @@ public final class CelestialBodyInstance implements Nameable, DataComponentHolde
                 .filter(child -> celestialBody.typeHolder.unwrapKey()
                         .filter(bodyId -> child.value().parent().filter(celestialHolder -> bodyId.equals(celestialHolder.key())).isPresent())
                         .isPresent())
-                .map(worldCelestials::get)
+                .map(worldCelestials::getOrDefault)
                 .toList();
     }
 
@@ -250,7 +250,7 @@ public final class CelestialBodyInstance implements Nameable, DataComponentHolde
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .filter(body -> body.value().parent().isPresent())
-                .map(worldCelestials::get)
+                .map(worldCelestials::getOrDefault)
                 .filter(body -> haveSameParent(celestialBody, body, worldCelestials))
                 .toList();
     }
@@ -275,7 +275,7 @@ public final class CelestialBodyInstance implements Nameable, DataComponentHolde
         CelestialBodyInstance solarSystem = getLastParent(body, worldCelestials);
 
         if (solarSystem.typeHolder.value() instanceof SolarSystem system) {
-            return worldCelestials.get(system.getStar());
+            return worldCelestials.getOrDefault(system.getStar());
         }
 
         return null;

@@ -342,6 +342,14 @@ public class GalacticraftBlockTagsProvider extends BlockTagsProvider {
         tag(GalacticraftTags.BlockItems.LIT_TORCHES)
                 .addTag(GalacticraftTags.BlockItems.LIT_TORCHES_STANDING.block())
                 .addTag(GalacticraftTags.Blocks.LIT_TORCHES_WALL);
+        tag(GalacticraftTags.Blocks.TERRAFORMS_TO_GRASS)
+                .addTag(GalacticraftTags.BlockItems.BASE_STONE_MOON.block())
+                .addTag(GalacticraftTags.BlockItems.BASE_STONE_MARS.block());
+        tag(GalacticraftTags.Blocks.TERRAFORMS_TO_WATER)
+                .add(GalacticraftBlockItemIds.MOON_DIRT.block())
+                .add(GalacticraftBlockItemIds.MOON_TURF.block())
+                .add(GalacticraftBlockItemIds.MARS_REGOLITH.block())
+                .add(GalacticraftBlockItemIds.MARS_FINE_REGOLITH.block());
     }
 
 }

@@ -31,7 +31,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -43,12 +42,11 @@ import java.util.Set;
 
 public class ColoredPipeBlockEntity extends AbstractConnectableBlockEntity implements ResourceTransmitter {
     private ConnectionState connectionState = ConnectionState.DEFAULT;
-    private FluidStack stack = FluidStack.EMPTY;
     private DyeColor color = DyeColor.WHITE;
     private final SingleTankResourceHandler fluidHandler = new LimitedFluidResourceHandler(250, 250) {
         @Override
         protected void notifyChange() {
-            ColoredPipeBlockEntity.this.setData(GalacticraftAttachments.SYNC_FLUID_STACK, getFluidStack());
+            ColoredPipeBlockEntity.this.setData(GalacticraftAttachments.SYNC_SINGLE_FLUID, getFluidStack());
         }
     };
 
@@ -100,12 +98,12 @@ public class ColoredPipeBlockEntity extends AbstractConnectableBlockEntity imple
 
     @Override
     public FluidResource getResource() {
-        return FluidResource.of(this.stack);
+        return this.fluidHandler.getResource();
     }
 
     @Override
     public int getAmount() {
-        return this.stack.getAmount();
+        return this.fluidHandler.getAmount();
     }
 
     @Override

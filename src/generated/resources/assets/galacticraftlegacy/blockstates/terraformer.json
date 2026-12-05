@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "galacticraftlegacy:block/terraformer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "galacticraftlegacy:block/terraformer"
+    },
+    "facing=south": {
+      "model": "galacticraftlegacy:block/terraformer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "galacticraftlegacy:block/terraformer",
+      "y": 270
+    }
+  }
+}

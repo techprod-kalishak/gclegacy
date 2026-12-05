@@ -14,6 +14,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
@@ -37,6 +38,11 @@ public class GalacticraftDataMaps {
             Registries.BLOCK,
             Extinguishable.CODEC
     ).build();
+    public static final DataMapType<Block, Terraformable> TERRAFORMABLE = DataMapType.builder(
+            Constants.id("terraformable"),
+            Registries.BLOCK,
+            Terraformable.CODEC
+    ).synced(Terraformable.TERRAFORMABLE_CODEC, true).build();
     public static final DataMapType<EntityType<?>, AcceptableVillagerDistance> ACCEPTABLE_ALIEN_VILLAGER_DISTANCES = DataMapType.builder(
             Constants.id("acceptable_alien_villager_distances"),
             Registries.ENTITY_TYPE,
@@ -50,6 +56,7 @@ public class GalacticraftDataMaps {
 
     public static void registerDataMaps(RegisterDataMapTypesEvent event) {
         event.register(EXTINGUISHED_WITHOUT_OXYGEN);
+        event.register(TERRAFORMABLE);
         event.register(ACCEPTABLE_ALIEN_VILLAGER_DISTANCES);
         event.register(DISABLED_IN_BOSS_FIGHT);
     }
@@ -78,6 +85,8 @@ public class GalacticraftDataMaps {
             buildExtinguishable(extinguishableBuilder, Blocks.COPPER_LANTERN.waxed().exposed(), GalacticraftBlocks.UNLIT_COPPER_LANTERN.waxed().exposed().get());
             buildExtinguishable(extinguishableBuilder, Blocks.COPPER_LANTERN.waxed().weathered(), GalacticraftBlocks.UNLIT_COPPER_LANTERN.waxed().weathered().get());
             buildExtinguishable(extinguishableBuilder, Blocks.COPPER_LANTERN.waxed().oxidized(), GalacticraftBlocks.UNLIT_COPPER_LANTERN.waxed().oxidized().get());
+            builder(TERRAFORMABLE)
+                    .add(BlockItemIds.SAND.block(), new Terraformable(Blocks.DIRT.defaultBlockState()), false);
 
             builder(ACCEPTABLE_ALIEN_VILLAGER_DISTANCES)
                     .add(GalacticraftEntityIds.EVOLVED_ZOMBIE, new AcceptableVillagerDistance(8.0F), false)

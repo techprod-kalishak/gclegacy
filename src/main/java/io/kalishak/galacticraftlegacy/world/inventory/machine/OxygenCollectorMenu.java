@@ -15,6 +15,7 @@ import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.oxygen.Ox
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.IndexModifier;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
@@ -29,7 +30,7 @@ public class OxygenCollectorMenu extends AbstractOxygenMachineMenu<OxygenCollect
     }
 
     @Override
-    public void addSlots(ResourceHandler<ItemResource> resourceHandler) {
-        addSlot(new CapabilityHandlerSlot<>(resourceHandler, this.machine::setItem, Capabilities.Energy.ITEM, 0, 32, 22));
+    public void addSlots(ResourceHandler<ItemResource> resourceHandler, IndexModifier<ItemResource> setter) {
+        addSlot(new CapabilityHandlerSlot<>(resourceHandler, setter, Capabilities.Energy.ITEM, 0, 32, 22));
     }
 }

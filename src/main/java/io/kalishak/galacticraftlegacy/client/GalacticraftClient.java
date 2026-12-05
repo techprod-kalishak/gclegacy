@@ -11,7 +11,11 @@ import com.google.common.reflect.TypeToken;
 import io.kalishak.galacticraftlegacy.Galacticraft;
 import io.kalishak.galacticraftlegacy.client.gui.SensorGlassesOverlay;
 import io.kalishak.galacticraftlegacy.client.gui.TanksLayer;
-import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.*;
+import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.DungeonChestScreen;
+import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.GearInventoryScreen;
+import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.MagneticCraftingTableScreen;
+import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.ParachestScreen;
+import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.machine.*;
 import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.workbench.NasaWorkbenchEmptyPageScreen;
 import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.workbench.NasaWorkbenchPageScreen;
 import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.workbench.NasaWorkbenchScreen;
@@ -253,6 +257,7 @@ public class GalacticraftClient {
         event.registerBlockEntityRenderer(GalacticraftBlockEntityTypes.PARACHEST.get(), ParachestBlockRenderer::new);
         event.registerBlockEntityRenderer(GalacticraftBlockEntityTypes.BASIC_SOLAR_PANEL.get(), SolarPanelBlockRenderer::new);
         event.registerBlockEntityRenderer(GalacticraftBlockEntityTypes.ADVANCED_SOLAR_PANEL.get(), SolarPanelBlockRenderer::new);
+        event.registerBlockEntityRenderer(GalacticraftBlockEntityTypes.TERRAFORMER.get(), BubbleDistributorBlockRenderer::new);
     }
 
     private void registerOverlays(RegisterGuiLayersEvent event) {
@@ -304,6 +309,7 @@ public class GalacticraftClient {
         event.register(GalacticraftMenuType.PARACHEST.get(), ParachestScreen::new);
         event.register(GalacticraftMenuType.OXYGEN_COLLECTOR.get(), OxygenCollectorScreen::new);
         event.register(GalacticraftMenuType.SOLAR_PANEL.get(), SolarPanelScreen::new);
+        event.register(GalacticraftMenuType.TERRAFORMER.get(), TerraformerScreen::new);
 
         event.register(GalacticraftMenuType.NASA_WORKBENCH.get(), NasaWorkbenchScreen::new);
         event.register(GalacticraftMenuType.NASA_WORKBENCH_PAGE.get(), NasaWorkbenchPageScreen::new);

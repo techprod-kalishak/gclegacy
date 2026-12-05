@@ -33,4 +33,5 @@ public class GalacticraftBlockEntityIds {
     public static final String WIRE = "wire";
     public static final String DENSE_WIRE = "dense_wire";
     public static final String NASA_WORKBENCH = GalacticraftBlockItemIds.NASA_WORKBENCH.block().identifier().getPath();
+    public static final String TERRAFORMER = GalacticraftBlockItemIds.TERRAFORMER.block().identifier().getPath();
 }

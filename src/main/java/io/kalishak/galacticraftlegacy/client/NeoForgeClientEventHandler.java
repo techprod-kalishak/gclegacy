@@ -55,7 +55,7 @@ public class NeoForgeClientEventHandler {
                 IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
 
                 if (server != null) {
-                    Minecraft.getInstance().setScreenAndShow(CelestialSelectionScreen.create(server.registryAccess(), server.getDataStorage(), true, false));
+                    Minecraft.getInstance().setScreenAndShow(CelestialSelectionScreen.create(server, true, false));
                 }
             }
         }

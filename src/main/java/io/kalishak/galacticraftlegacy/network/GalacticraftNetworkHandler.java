@@ -64,5 +64,10 @@ public final class GalacticraftNetworkHandler {
                 ToggleMachineButtonPayload.STREAM_CODEC,
                 ToggleMachineButtonServerHandler::handle
         );
+        registrar.playToServer(
+                ToggleTerraformerButtonPayload.TYPE,
+                ToggleTerraformerButtonPayload.STREAM_CODEC,
+                ToggleTerraformerButtonServerHandler::handle
+        );
     }
 }

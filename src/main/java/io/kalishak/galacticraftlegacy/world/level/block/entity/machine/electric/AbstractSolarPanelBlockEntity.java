@@ -26,6 +26,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 
 public abstract class AbstractSolarPanelBlockEntity extends AbstractMachineBlockEntity implements EnergyProducer, ToggledMachine {
     protected boolean isDisabled = false;
@@ -57,12 +58,12 @@ public abstract class AbstractSolarPanelBlockEntity extends AbstractMachineBlock
         if (!entity.isDisabled()) {
             entity.updateEnergy(level, blockPos);
 
-            chargeBattery(entity, 200, null);
+            chargeBattery(entity);
         }
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         output.putBoolean("IsDisabled", this.isDisabled);
         output.putFloat("SolarStrength", this.solarStrength);
@@ -71,17 +72,12 @@ public abstract class AbstractSolarPanelBlockEntity extends AbstractMachineBlock
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         this.isDisabled = input.getBooleanOr("IsDisabled", false);
         this.solarStrength = input.getFloatOr("SolarStrength", 0.0F);
         this.targetAngle = input.getFloatOr("TargetAngle", 77.5F);
         this.currentAngle = input.getFloatOr("CurrentAngle", 0.0F);
-    }
-
-    @Override
-    protected int getSize() {
-        return 1;
     }
 
     @Override
@@ -183,7 +179,7 @@ public abstract class AbstractSolarPanelBlockEntity extends AbstractMachineBlock
     }
 
     @Override
-    protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    protected AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
         return new SolarPanelMenu(containerId, inventory, this, this.solarStrengthSlot);
     }
 

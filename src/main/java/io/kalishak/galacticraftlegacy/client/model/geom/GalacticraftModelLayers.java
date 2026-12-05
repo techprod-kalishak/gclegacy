@@ -51,6 +51,7 @@ public class GalacticraftModelLayers {
     public static final ModelLayerLocation TIER_2_ROCKET = createLocation("tier_2_rocket");
     public static final ModelLayerLocation TIER_3_ROCKET = createLocation("tier_3_rocket");
     public static final ModelLayerLocation ASTRO_MINER = createLocation("astro_miner");
+    public static final ModelLayerLocation BUBBLE = createLocation("bubble");
 
     private static ModelLayerLocation createLocation(String path, String model) {
         return new ModelLayerLocation(Constants.id(path), model);

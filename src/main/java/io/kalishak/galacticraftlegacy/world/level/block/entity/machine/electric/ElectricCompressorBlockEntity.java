@@ -29,6 +29,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -90,7 +91,7 @@ public class ElectricCompressorBlockEntity extends RecipeMachineBlockEntity<Craf
     }
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, ElectricCompressorBlockEntity entity) {
-        AbstractMachineBlockEntity.extractBattery(entity, false, 250, null);
+        AbstractMachineBlockEntity.extractBattery(entity);
         boolean changed = false;
 
         boolean hasFuel = entity.hasEnergyToOperate();
@@ -146,7 +147,7 @@ public class ElectricCompressorBlockEntity extends RecipeMachineBlockEntity<Craf
     }
 
     @Override
-    public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    public @Nullable AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
         return new ElectricCompressorMenu(containerId, inventory, this, this.dataAccess);
     }
 

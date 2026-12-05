@@ -11,7 +11,8 @@
           "modifier": {
             "type": "minecraft:copy_components",
             "include": [
-              "minecraft:custom_name"
+              "minecraft:custom_name",
+              "galacticraftlegacy:stored_energy"
             ],
             "source": "block_entity"
           },

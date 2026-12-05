@@ -50,6 +50,7 @@ import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -220,7 +221,7 @@ public class CompressorBlockEntity extends BaseItemStorageBlockEntity implements
     }
 
     @Override
-    public void setItem(int slot, ItemStack itemStack) {
+    public void setItem(int slot, @NonNull ItemStack itemStack) {
         ItemStack currentStack = this.getItem(slot);
         boolean same = !itemStack.isEmpty() && ItemStack.isSameItemSameComponents(currentStack, itemStack);
         super.setItem(slot, itemStack);
@@ -238,7 +239,7 @@ public class CompressorBlockEntity extends BaseItemStorageBlockEntity implements
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         this.fuelTimeRemaining = input.getIntOr("FuelTimeRemaining", (short) 0);
         this.fuelTotalTime = input.getIntOr("FuelTotalTime", (short) 0);
@@ -249,7 +250,7 @@ public class CompressorBlockEntity extends BaseItemStorageBlockEntity implements
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("FuelTimeRemaining", this.fuelTimeRemaining);
         output.putInt("FuelTotalTime", this.fuelTotalTime);
@@ -306,7 +307,7 @@ public class CompressorBlockEntity extends BaseItemStorageBlockEntity implements
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
         return new CompressorMenu(containerId, inventory, this, this.dataAccess);
     }
 
