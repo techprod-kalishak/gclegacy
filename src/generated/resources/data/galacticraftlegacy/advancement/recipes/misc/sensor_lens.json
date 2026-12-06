@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_compressed_meteoric_iron": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/meteoric_iron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "galacticraftlegacy:sensor_lens"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_compressed_meteoric_iron"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftlegacy:sensor_lens"
+    ]
+  }
+}

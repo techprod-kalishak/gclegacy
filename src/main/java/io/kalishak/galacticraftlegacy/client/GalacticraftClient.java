@@ -7,7 +7,6 @@
 
 package io.kalishak.galacticraftlegacy.client;
 
-import com.google.common.reflect.TypeToken;
 import io.kalishak.galacticraftlegacy.Galacticraft;
 import io.kalishak.galacticraftlegacy.client.gui.SensorGlassesOverlay;
 import io.kalishak.galacticraftlegacy.client.gui.TanksLayer;
@@ -61,6 +60,7 @@ import io.kalishak.galacticraftlegacy.world.level.dimension.GalacticraftDimensio
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluidType;
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluids;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshTransformer;
@@ -68,10 +68,11 @@ import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.entity.ArmorModelSet;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
-import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Avatar;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -82,6 +83,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
+import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.NonNull;
@@ -110,6 +112,7 @@ public class GalacticraftClient {
         bus.addListener(this::registerRangedItemModelProperty);
         bus.addListener(this::registerConditionalItemModelProperty);
         bus.addListener(this::addRenderStates);
+
         bus.addListener(this::registerSelectItemModelProperty);
         bus.addListener(this::registerSpecialRenderers);
         bus.addListener(this::registerDimensionTransitionScreen);
@@ -354,9 +357,13 @@ public class GalacticraftClient {
     }
 
     private void addRenderStates(RegisterRenderStateModifiersEvent event) {
-        event.registerEntityModifier(
-                new TypeToken<AvatarRenderer<?>>() {},
-                GearRenderState::appendPlayerRenderStates
+        event.registerAvatarEntityModifier(
+                new AvatarRenderStateModifier() {
+                    @Override
+                    public <T extends Avatar & ClientAvatarEntity> void accept(@NonNull T avatar, @NonNull AvatarRenderState renderState) {
+                        GearRenderState.appendPlayerRenderStates(avatar, renderState);
+                    }
+                }
         );
     }
 

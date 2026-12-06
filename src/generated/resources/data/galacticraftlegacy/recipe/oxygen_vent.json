@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:plates/tin",
+    "#c:plates/tin",
+    "#c:plates/tin",
+    "#c:plates/steel"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:oxygen_vent"
+  }
+}

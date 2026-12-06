@@ -27,7 +27,7 @@ public class GalacticraftItemIds {
     public static final ResourceKey<Item> TIN_CANISTER = create("tin_canister");
     public static final ResourceKey<Item> COPPER_CANISTER = create("copper_canister");
     public static final ResourceKey<Item> FLUID_CANISTER = create("fluid_canister");
-    public static final ResourceKey<Item> SENSOR_LEN = create("sensor_len");
+    public static final ResourceKey<Item> SENSOR_LENS = create("sensor_lens");
     public static final ResourceKey<Item> SENSOR_GLASSES = create("sensor_glasses");
     public static final ResourceKey<Item> OXYGEN_VENT = create("oxygen_vent");
     public static final ResourceKey<Item> OXYGEN_FAN = create("oxygen_fan");

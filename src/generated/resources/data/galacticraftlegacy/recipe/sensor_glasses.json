@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "#c:gems/diamond",
+    "L": "galacticraftlegacy:sensor_lens",
+    "M": "#c:ingots/iridium",
+    "S": "#c:strings"
+  },
+  "pattern": [
+    "SDS",
+    "S S",
+    "LML"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:sensor_glasses"
+  }
+}

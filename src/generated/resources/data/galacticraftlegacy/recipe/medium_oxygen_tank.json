@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:plates/tin",
+    "S": "minecraft:orange_wool",
+    "T": "galacticraftlegacy:tin_canister"
+  },
+  "pattern": [
+    "SS",
+    "TT",
+    "CC"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:medium_oxygen_tank"
+  }
+}

@@ -85,7 +85,10 @@ public final class GalacticraftCreativeModeTabs {
         emptyAndFilled(output, GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.OIL);
         emptyAndFilled(output, GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.FUEL);
         emptyAndFilled(output, GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.LOX);
+        output.accept(GalacticraftItems.SENSOR_LENS);
         output.accept(GalacticraftItems.OXYGEN_VENT);
+        output.accept(GalacticraftItems.OXYGEN_FAN);
+        output.accept(GalacticraftItems.OXYGEN_CONCENTRATOR);
         output.accept(GalacticraftItems.ROCKET_ENGINE);
         output.accept(GalacticraftItems.ROCKET_BOOSTER);
         output.accept(GalacticraftItems.HEAVY_DUTY_PLATE);
@@ -110,6 +113,10 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.DEHYDRATED_BEETROOT);
         output.accept(GalacticraftItems.CANNED_BEEF);
         output.accept(GalacticraftItems.CHEESE_SLICE);
+        output.accept(GalacticraftItems.BURGER_BUN);
+        output.accept(GalacticraftItems.RAW_GROUND_BEEF);
+        output.accept(GalacticraftItems.BEEF_PATTY);
+        output.accept(GalacticraftItems.CHEESEBURGER);
         emptyAndCharged(output);
         output.accept(GalacticraftItems.INFINITE_BATTERY);
         output.accept(GalacticraftItems.CHEESE_CHUNK);

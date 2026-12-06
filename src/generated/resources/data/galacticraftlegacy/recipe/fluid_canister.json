@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "galacticraftlegacy:tin_canister",
+    "G": "#c:glass_blocks",
+    "S": "#c:plates/steel",
+    "T": "#c:plates/tin"
+  },
+  "pattern": [
+    "TST",
+    "TGT",
+    "TCT"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:fluid_canister"
+  }
+}

@@ -8,7 +8,6 @@
 package io.kalishak.galacticraftlegacy.world.level.block.entity;
 
 import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
-import io.kalishak.galacticraftlegacy.data.TriStateBoolean;
 import io.kalishak.galacticraftlegacy.transfer.capability.item.MemorableResourceHandler;
 import io.kalishak.galacticraftlegacy.world.inventory.container.CraftingStorage;
 import io.kalishak.galacticraftlegacy.world.inventory.container.memory.MemorableContainer;
@@ -20,6 +19,7 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.TriState;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -51,7 +51,7 @@ import java.util.function.Consumer;
 public class MagneticCraftingBlockEntity extends BlockEntity implements MenuProvider, CraftingStorage, MemorableContainer {
     private final MemorableResourceHandler items;
     private NonNullList<ItemResource> memories = NonNullList.withSize(9, ItemResource.EMPTY);
-    private @NonNull TriStateBoolean isMemoryOverridden = TriStateBoolean.NONE;
+    private @NonNull TriState isMemoryOverridden = TriState.DEFAULT;
     private @NonNull ItemStack lastRecipeResult = ItemStack.EMPTY;
     private @Nullable RecipeHolder<?> recipeUsed;
 
@@ -211,8 +211,8 @@ public class MagneticCraftingBlockEntity extends BlockEntity implements MenuProv
 
     @Override
     public boolean isMemoryOverridden() {
-        if (this.isMemoryOverridden.isBound()) {
-            return this.isMemoryOverridden.value();
+        if (!this.isMemoryOverridden.isDefault()) {
+            return this.isMemoryOverridden.isTrue();
         }
 
         if (this.level instanceof ServerLevel serverLevel) {
@@ -223,25 +223,25 @@ public class MagneticCraftingBlockEntity extends BlockEntity implements MenuProv
                     ItemResource resource = this.items.getResource(i);
 
                     if (!resource.isEmpty() && !resource.matches(this.memories.get(i).toStack())) {
-                        this.isMemoryOverridden = TriStateBoolean.TRUE;
+                        this.isMemoryOverridden = TriState.TRUE;
                         return true;
                     }
                 }
             }
         }
 
-        this.isMemoryOverridden = TriStateBoolean.FALSE;
+        this.isMemoryOverridden = TriState.FALSE;
         return false;
     }
 
     @Override
     public void setMemoryOverridden(boolean isMemoryOverridden) {
-        this.isMemoryOverridden = TriStateBoolean.of(isMemoryOverridden);
+        this.isMemoryOverridden = TriState.from(isMemoryOverridden);
     }
 
     @Override
     public void updateOverrideStatus() {
-        this.isMemoryOverridden = TriStateBoolean.NONE;
+        this.isMemoryOverridden = TriState.DEFAULT;
     }
 
     @Override

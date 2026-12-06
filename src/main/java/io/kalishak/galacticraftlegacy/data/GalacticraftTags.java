@@ -80,6 +80,7 @@ public final class GalacticraftTags {
         public static final BlockItemTagId BASE_STONE_ASTEROID = combinedTagKey("base_stone_asteroid");
         public static final BlockItemTagId BASE_STONE_MOON = combinedTagKey("base_stone_moon");
         public static final BlockItemTagId BASE_STONE_MARS = combinedTagKey("base_stone_mars");
+        public static final BlockItemTagId FLUID_PIPES = combinedTagKey("fluid_pipes");
         public static final BlockItemTagId MOON_CARVER_REPLACEABLES = combinedTagKey("moon_carver_replaceables");
         public static final BlockItemTagId MACHINE = combinedTagKey("machine");
         public static final BlockItemTagId MACHINE_BASIC = combinedTagKey("machine/basic");

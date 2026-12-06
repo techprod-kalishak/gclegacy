@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "V": "galacticraftlegacy:oxygen_vent",
+    "W": {
+      "neoforge:ingredient_type": "galacticraftlegacy:contains_fluid",
+      "fluid": "galacticraftlegacy:fuel",
+      "fluid_amount": 8000,
+      "item": "galacticraftlegacy:fluid_canister"
+    },
+    "X": "#c:plates/heavy_duty",
+    "Y": "minecraft:yellow_wool",
+    "Z": "#c:plates/meteoric_iron"
+  },
+  "pattern": [
+    "ZYZ",
+    "ZWZ",
+    "XVX"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:rocket_booster"
+  }
+}

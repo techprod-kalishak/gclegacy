@@ -10,11 +10,11 @@ package io.kalishak.galacticraftlegacy.world.inventory.container.memory;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
-import io.kalishak.galacticraftlegacy.data.TriStateBoolean;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.TriState;
 import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.item.ItemStack;
@@ -57,7 +57,11 @@ public interface MemorableContainer extends RecipeCraftingHolder {
 
         if (craftingMemory != null && !craftingMemory.memories().isEmpty()) {
             setMemories(craftingMemory.memories());
-            craftingMemory.isOverridden().asOptional().ifPresent(this::setMemoryOverridden);
+
+            if (!craftingMemory.isOverridden().isDefault()) {
+                setMemoryOverridden(craftingMemory.isOverridden().isTrue());
+            }
+
             setLastResult(craftingMemory.lastResult());
             craftingMemory.lastRecipe().ifPresent(this::setRecipeUsed);
         }
@@ -70,7 +74,7 @@ public interface MemorableContainer extends RecipeCraftingHolder {
         if (!memories.isEmpty()) {
             return new CraftingMemory(
                     memories,
-                    TriStateBoolean.of(isMemoryOverridden()),
+                    TriState.from(isMemoryOverridden()),
                     getLastResult(),
                     Optional.ofNullable(getRecipeUsed())
             );

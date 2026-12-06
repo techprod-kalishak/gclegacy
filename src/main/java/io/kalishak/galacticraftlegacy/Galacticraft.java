@@ -38,6 +38,7 @@ import io.kalishak.galacticraftlegacy.world.item.GalacticraftItems;
 import io.kalishak.galacticraftlegacy.world.item.crafting.GalacticraftRecipeBookCategories;
 import io.kalishak.galacticraftlegacy.world.item.crafting.display.GalacticraftRecipeDisplay;
 import io.kalishak.galacticraftlegacy.world.item.crafting.display.GalacticraftSlotDisplays;
+import io.kalishak.galacticraftlegacy.world.item.crafting.ingredient.GalacticraftIngredientTypes;
 import io.kalishak.galacticraftlegacy.world.item.crafting.recipe.GalacticraftRecipeSerializer;
 import io.kalishak.galacticraftlegacy.world.item.crafting.recipe.GalacticraftRecipeType;
 import io.kalishak.galacticraftlegacy.world.level.GalacticraftParticleTypes;
@@ -88,6 +89,7 @@ public class Galacticraft {
         GalacticraftFluids.init(modEventBus);
         GalacticraftCelestialTypes.init(modEventBus);
         GalacticraftItems.init(modEventBus);
+        GalacticraftIngredientTypes.init(modEventBus);
         GalacticraftLootItemConditions.init(modEventBus);
         GalacticraftLootFunctions.init(modEventBus);
         MachineStatusRegistry.init(modEventBus);

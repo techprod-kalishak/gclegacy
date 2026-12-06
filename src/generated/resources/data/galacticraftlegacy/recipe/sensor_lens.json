@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "#c:glass_panes",
+    "M": "#c:plates/meteoric_iron",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "RGR",
+    "GMG",
+    "RGR"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:sensor_lens"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "#c:plates/heavy_duty",
+    "Y": "minecraft:redstone_torch"
+  },
+  "pattern": [
+    " Y ",
+    " X ",
+    "X X"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:rocket_nose_cone"
+  }
+}

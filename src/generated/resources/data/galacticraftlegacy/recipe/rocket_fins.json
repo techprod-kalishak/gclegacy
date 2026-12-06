@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "H": "#c:plates/heavy_duty",
-    "S": "#c:plates/steel"
+    "X": "#c:plates/heavy_duty",
+    "Y": "#c:plates/steel"
   },
   "pattern": [
-    " S ",
-    "HSH",
-    "H H"
+    " Y ",
+    "XYX",
+    "X X"
   ],
   "result": {
     "id": "galacticraftlegacy:rocket_fins"

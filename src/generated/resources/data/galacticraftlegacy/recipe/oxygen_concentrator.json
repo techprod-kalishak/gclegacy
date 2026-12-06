@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "galacticraftlegacy:tin_canister",
+    "F": "galacticraftlegacy:oxygen_fan",
+    "S": "#c:plates/steel",
+    "T": "#c:plates/tin"
+  },
+  "pattern": [
+    "STS",
+    "TCT",
+    "SFS"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:oxygen_concentrator"
+  }
+}

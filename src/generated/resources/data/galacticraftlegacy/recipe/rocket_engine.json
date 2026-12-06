@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "V": "minecraft:stone_button",
+    "W": "galacticraftlegacy:tin_canister",
+    "X": "#c:plates/heavy_duty",
+    "Y": "minecraft:flint_and_steel",
+    "Z": "galacticraftlegacy:oxygen_vent"
+  },
+  "pattern": [
+    " YV",
+    "XWX",
+    "XZX"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:rocket_engine"
+  }
+}

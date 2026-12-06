@@ -38,6 +38,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -209,6 +210,7 @@ public final class GalacticraftItems {
                                     .build()
                     )
     );
+    public static final DeferredItem<Item> SENSOR_LENS = REGISTRY.registerSimpleItem(GalacticraftItemIds.SENSOR_LENS);
     public static final DeferredItem<Item> SENSOR_GLASSES = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.SENSOR_GLASSES,
             properties -> properties
@@ -239,6 +241,8 @@ public final class GalacticraftItems {
     public static final DeferredItem<Item> SINGLE_SOLAR_MODULE = REGISTRY.registerSimpleItem(GalacticraftItemIds.SINGLE_SOLAR_MODULE);
     public static final DeferredItem<Item> FULL_SOLAR_PANEL = REGISTRY.registerSimpleItem(GalacticraftItemIds.FULL_SOLAR_PANEL);
     public static final DeferredItem<Item> OXYGEN_VENT = REGISTRY.registerSimpleItem(GalacticraftItemIds.OXYGEN_VENT);
+    public static final DeferredItem<Item> OXYGEN_FAN = REGISTRY.registerSimpleItem(GalacticraftItemIds.OXYGEN_FAN);
+    public static final DeferredItem<Item> OXYGEN_CONCENTRATOR = REGISTRY.registerSimpleItem(GalacticraftItemIds.OXYGEN_CONCENTRATOR);
     public static final DeferredItem<Item> THERMAL_CONTROLLER = REGISTRY.registerSimpleItem(GalacticraftItemIds.THERMAL_CONTROLLER);
     public static final DeferredItem<Item> CANVAS = REGISTRY.registerSimpleItem(GalacticraftItemIds.CANVAS);
     public static final DeferredItem<Item> FLAG = REGISTRY.registerItem(
@@ -264,6 +268,7 @@ public final class GalacticraftItems {
             () -> new Item.Properties()
                     .stacksTo(1)
                     .component(GalacticraftDataComponents.FLUID_TANK, SimpleFluidContent.EMPTY)
+                    .craftRemainder(new ItemStackTemplate(GalacticraftItems.FLUID_CANISTER))
     );
     public static final DeferredItem<BucketItem> OIL_BUCKET = REGISTRY.registerItem(
             GalacticraftItemIds.OIL_BUCKET,
@@ -449,6 +454,24 @@ public final class GalacticraftItems {
     public static final DeferredItem<Item> CHEESE_SLICE = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.CHEESE_SLICE,
             properties -> properties.food(GalacticraftFoods.CHEESE)
+    );
+    public static final DeferredItem<Item> BURGER_BUN = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.BURGER_BUN,
+            properties -> properties.food(GalacticraftFoods.BURGER_BUN)
+    );
+    public static final DeferredItem<Item> RAW_GROUND_BEEF = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.RAW_GROUND_BEEF,
+            properties -> properties.food(GalacticraftFoods.RAW_BEEF_PATTY)
+    );
+    public static final DeferredItem<Item> BEEF_PATTY = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.BEEF_PATTY,
+            properties -> properties.food(GalacticraftFoods.BEEF_PATTY)
+    );
+    public static final DeferredItem<Item> CHEESEBURGER = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.CHEESEBURGER,
+            properties -> properties
+                    .food(GalacticraftFoods.CHEESEBURGER)
+                    .component(GalacticraftDataComponents.ITEM_WITH_DESCRIPTION, new ItemWithDescription("item.galacticraftlegacy.cheeseburger.desc", 0, Optional.of(Style.EMPTY.withColor(TextColor.GREEN))))
     );
     public static final DeferredItem<Item> MOON_DUNGEON_KEY = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.MOON_DUNGEON_KEY,

@@ -44,6 +44,8 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
         copy(GalacticraftTags.BlockItems.STORAGE_BLOCKS_RAW_SILICON);
         copy(GalacticraftTags.BlockItems.STORAGE_BLOCKS_TIN);
         copy(GalacticraftTags.BlockItems.STORAGE_BLOCKS_RAW_TIN);
+        copy(GalacticraftTags.BlockItems.NASA_WORKBENCHES);
+        copy(GalacticraftTags.BlockItems.FLUID_PIPES);
 
         tag(ItemTags.SULFUR_CUBE_SWALLOWABLE)
                 .addTag(GalacticraftTags.BlockItems.SULFUR_CUBE_ARCHETYPE_SPACY.item());

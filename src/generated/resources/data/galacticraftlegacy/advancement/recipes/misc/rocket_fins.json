@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "galacticraftlegacy:nasa_workbench"
+            "items": "#galacticraftlegacy:nasa_workbenches"
           }
         ]
       },

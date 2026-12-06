@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:plates/steel",
+    "S": "minecraft:red_wool",
+    "T": "galacticraftlegacy:tin_canister"
+  },
+  "pattern": [
+    "SSS",
+    "TTT",
+    "CCC"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:heavy_oxygen_tank"
+  }
+}

@@ -162,10 +162,10 @@ Please note that the following list is a preliminary outline of planned features
   - [x] Oil
   - [x] Fuel
   - [x] LOX
-- [ ] Sensor Lens 
+- [x] Sensor Lens 
 - [x] Oxygen Vent 
-- [ ] Oxygen Fan 
-- [ ] Oxygen Concentrator 
+- [x] Oxygen Fan 
+- [x] Oxygen Concentrator 
 - [x] Tier 1 Rocket Engine 
 - [x] Tier 1 Booster 
 - [x] Heavy-Duty Plate 
@@ -192,10 +192,10 @@ Please note that the following list is a preliminary outline of planned features
   - [x] Dehydrated Beetroot 
   - [x] Dehydrated Beef 
 - [x] Cheese Slice 
-- [ ] Burger Bun 
-- [ ] Raw Ground Beef 
-- [ ] Beef Patty 
-- [ ] Cheeseburger 
+- [x] Burger Bun 
+- [x] Raw Ground Beef 
+- [x] Beef Patty 
+- [x] Cheeseburger 
 - [x] Battery 
 - [ ] Throwable Meteor Chunk (missing render)
 - [x] Cheese Curd 

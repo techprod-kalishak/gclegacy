@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "galacticraftlegacy:rocket_booster"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tier2_rocket_schematic": {
+      "conditions": {
+        "schematics": [
+          "galacticraftlegacy:tier_2_rocket"
+        ]
+      },
+      "trigger": "galacticraftlegacy:unlocked_schematic"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tier2_rocket_schematic"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftlegacy:rocket_booster"
+    ]
+  }
+}

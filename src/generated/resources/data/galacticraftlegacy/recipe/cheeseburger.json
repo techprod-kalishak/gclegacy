@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "galacticraftlegacy:cheese_slice",
+    "galacticraftlegacy:burger_bun",
+    "galacticraftlegacy:beef_patty"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:cheeseburger"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:plates/copper",
+    "S": "minecraft:lime_wool",
+    "T": "galacticraftlegacy:tin_canister"
+  },
+  "pattern": [
+    "S",
+    "T",
+    "C"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:light_oxygen_tank"
+  }
+}

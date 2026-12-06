@@ -176,6 +176,7 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.SHIELD_CONTROLLER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.WRENCH.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         GalacticraftItems.PARACHUTE.forEach(parachute -> itemModels.generateFlatItem(parachute.get(), ModelTemplates.FLAT_ITEM));
+        itemModels.generateFlatItem(GalacticraftItems.SENSOR_LENS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.SENSOR_GLASSES.get(), ModelTemplates.FLAT_ITEM);
         itemModels.createDungeonLocator(GalacticraftItems.DUNGEON_LOCATOR.get());
         itemModels.generateFlatItem(GalacticraftItems.RAW_ALUMINUM.get(), ModelTemplates.FLAT_ITEM);
@@ -190,6 +191,8 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.SINGLE_SOLAR_MODULE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.FULL_SOLAR_PANEL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.OXYGEN_VENT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.OXYGEN_FAN.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.OXYGEN_CONCENTRATOR.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.THERMAL_CONTROLLER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.CANVAS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.FLAG.get(), ModelTemplates.FLAT_ITEM);
@@ -257,6 +260,10 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.LEAD_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.CHEESE_CHUNK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.CHEESE_SLICE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.BURGER_BUN.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.RAW_GROUND_BEEF.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.BEEF_PATTY.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.CHEESEBURGER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.createKey(GalacticraftItems.MOON_DUNGEON_KEY.get(), FeatureTier.TIER_1);
         itemModels.createKey(GalacticraftItems.MARS_DUNGEON_KEY.get(), FeatureTier.TIER_2);
         itemModels.createKey(GalacticraftItems.VENUS_DUNGEON_KEY.get(), FeatureTier.TIER_3);

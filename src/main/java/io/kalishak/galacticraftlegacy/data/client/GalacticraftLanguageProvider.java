@@ -111,7 +111,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
 
         add("item.galacticraftlegacy.fluid_tank.tooltip", "Fluid in tank %s: %s");
         add("block.galacticraftlegacy.oxygen", "Oxygen");
-        add("block.galacticraftlegacy.nox", "NOX");
+        add("block.galacticraftlegacy.lox", "LOX");
         add("item.galacticraftlegacy.crafting_memory.tooltip", "Last recipe: %s");
         add("space_race.galacticraftlegacy.team_flag", "%s team's flag");
         add("item.galacticraftlegacy.team_flag", "Owned by: %s");
@@ -354,6 +354,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addColorCollection(GalacticraftItemIds.PARACHUTE, ResourceKey::identifier, "item");
         addItem(GalacticraftItems.PROTO_SHIELD_CONTROLLER, "Prototype Shield Controller");
         addWithDescription(GalacticraftItems.SHIELD_CONTROLLER, "Shield Controller", "Shield Controller protects armor from ALL forms of damage - including atmospheric corrosion!");
+        addItem(GalacticraftItems.SENSOR_LENS, "Sensor Lens");
         addItem(GalacticraftItems.SENSOR_GLASSES, "Sensor Glasses");
         addItem(GalacticraftItems.WRENCH, "Standard Wrench");
         addItem(GalacticraftItems.ALUMINUM_INGOT, "Aluminum Ingot");
@@ -370,6 +371,8 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.SINGLE_SOLAR_MODULE, "Single Solar Module");
         addItem(GalacticraftItems.FULL_SOLAR_PANEL, "Full Solar Module");
         addItem(GalacticraftItems.OXYGEN_VENT, "Oxygen Vent");
+        addItem(GalacticraftItems.OXYGEN_FAN, "Oxygen Fan");
+        addItem(GalacticraftItems.OXYGEN_CONCENTRATOR, "Oxygen Concentrator");
         addItem(GalacticraftItems.THERMAL_CONTROLLER, "Ambient Thermal Controller");
         addItem(GalacticraftItems.CANVAS, "Canvas");
         addItem(GalacticraftItems.FLAG, "Flag");
@@ -425,6 +428,10 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.LEAD_INGOT, "Lead Ingot");
         addItem(GalacticraftItems.CHEESE_CHUNK, "Cheese Chunk");
         addItem(GalacticraftItems.CHEESE_SLICE, "Cheese Slice");
+        addItem(GalacticraftItems.BURGER_BUN, "Burger Bun");
+        addItem(GalacticraftItems.RAW_GROUND_BEEF, "Ground Beef (Raw)");
+        addItem(GalacticraftItems.BEEF_PATTY, "Beef Patty (Cooked)");
+        addWithDescription(GalacticraftItems.CHEESEBURGER, "Cheeseburger", "Astronauts love cheeseburgers! A very satisfying food.");
         addItem(GalacticraftItems.MOON_DUNGEON_KEY, "Moon Dungeon Key");
         addItem(GalacticraftItems.MARS_DUNGEON_KEY, "Mars Dungeon Key");
         addItem(GalacticraftItems.VENUS_DUNGEON_KEY, "Venus Dungeon Key");

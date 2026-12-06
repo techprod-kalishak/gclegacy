@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "R": "#c:dusts/redstone",
+    "S": "#c:plates/steel",
+    "W": "galacticraftlegacy:basic_wafer"
+  },
+  "pattern": [
+    "S S",
+    " W ",
+    "SRS"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:oxygen_fan"
+  }
+}

@@ -59,6 +59,8 @@ public class GalacticraftBlockTagsProvider extends BlockTagsProvider {
                 .add(GalacticraftBlockItemIds.MOON_ROCK);
         tag(GalacticraftTags.BlockItems.BASE_STONE_MARS)
                 .add(GalacticraftBlockItemIds.MARS_STONE.block());
+        BlockItemTagAppender<Block> pipes = tag(GalacticraftTags.BlockItems.FLUID_PIPES);
+        GalacticraftBlockItemIds.FLUID_PIPE.forEach(pipes::add);
         tag(GalacticraftTags.BlockItems.MOON_CARVER_REPLACEABLES)
                 .addTag(GalacticraftTags.BlockItems.BASE_STONE_MOON.block())
                 .add(GalacticraftBlockItemIds.MOON_DIRT);
