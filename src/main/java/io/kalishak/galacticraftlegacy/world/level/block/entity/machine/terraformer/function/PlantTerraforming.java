@@ -14,6 +14,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -26,24 +27,28 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public record PlantTerraforming(HolderSet<Block> accepts, Holder<Item> requiredItem, int requiredFluidAmount, boolean canReplaceFluids, float fullGrowthChance, Optional<BlockState> plant) implements TerraformingFunction {
+public record PlantTerraforming(HolderSet<Block> acceptedGround, int requiredWaterAmount, boolean canReplaceFluids, float fullGrowthChance, Optional<BlockState> plant) implements TerraformingFunction {
     public static final MapCodec<PlantTerraforming> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("accepts").forGetter(PlantTerraforming::accepts),
-            Item.CODEC.fieldOf("required_items").forGetter(PlantTerraforming::requiredItem),
-            Codec.INT.fieldOf("required_fluid_amount").forGetter(PlantTerraforming::requiredFluidAmount),
+            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("accepts").forGetter(PlantTerraforming::acceptedGround),
+            Codec.INT.fieldOf("required_fluid_amount").forGetter(PlantTerraforming::requiredWaterAmount),
             Codec.BOOL.optionalFieldOf("can_replace_fluids", false).forGetter(PlantTerraforming::canReplaceFluids),
             Codec.FLOAT.optionalFieldOf("full_growth_chance", 0.0F).forGetter(PlantTerraforming::fullGrowthChance),
             BlockState.CODEC.optionalFieldOf("plant").forGetter(PlantTerraforming::plant)
     ).apply(i, PlantTerraforming::new));
 
     @Override
-    public HolderSet<Item> requiredItems() {
-        return HolderSet.direct(this.requiredItem);
-    }
+    public WeightedList<BlockState> getResultFromStack(ItemStack stack) {
+        if (this.plant.isPresent()) {
+            return WeightedList.of(this.plant.get());
+        }
 
-    @Override
-    public WeightedList<BlockState> terraformResult() {
-        return this.plant.map(WeightedList::of).orElseGet(WeightedList::of);
+        Item item = stack.getItem();
+
+        if (item instanceof BlockItem blockItem) {
+            return WeightedList.of(blockItem.getBlock().defaultBlockState());
+        }
+
+        return WeightedList.of();
     }
 
     @Override
@@ -52,10 +57,10 @@ public record PlantTerraforming(HolderSet<Block> accepts, Holder<Item> requiredI
     }
 
     @Override
-    public @Nullable BlockState terraform(TerraformerBlockEntity terraformer, LevelAccessor level, BlockPos pos, RandomSource random) {
+    public @Nullable BlockState terraform(TerraformerBlockEntity terraformer, ItemStack stack, LevelAccessor level, BlockPos pos, RandomSource random) {
         Holder<Block> blockHolder = level.getBlockState(pos).typeHolder();
 
-        if (accepts().contains(blockHolder)) {
+        if (acceptedGround().contains(blockHolder)) {
             BlockPos abovePos = pos.above();
             BlockState aboveState = level.getBlockState(abovePos);
 
@@ -66,7 +71,7 @@ public record PlantTerraforming(HolderSet<Block> accepts, Holder<Item> requiredI
                     if (this.plant.isPresent()) {
                         placedPlant = this.plant.get();
                     } else {
-                        if (this.requiredItem.value() instanceof BlockItem blockItem) {
+                        if (stack.getItem() instanceof BlockItem blockItem) {
                             if (blockItem.getBlock() instanceof SaplingBlock saplingBlock) {
                                 placedPlant = saplingBlock.defaultBlockState();
                             }
@@ -94,8 +99,8 @@ public record PlantTerraforming(HolderSet<Block> accepts, Holder<Item> requiredI
     }
 
     @Override
-    public boolean extractItem(TerraformerBlockEntity terraformer, @Nullable Transaction transaction) {
-        return TerraformingFunction.extractResource(terraformer.getResourceHandler(), ItemResource::of, this.requiredItem, 1, transaction);
+    public boolean extractItem(TerraformerBlockEntity terraformer, ItemStack stack, @Nullable Transaction transaction) {
+        return TerraformingFunction.extractResource(terraformer.getResourceHandler(), ItemResource::of, stack, 1, transaction);
     }
 
     private static void growPlant(ServerLevel serverLevel, BlockPos pos, BlockState blockState, RandomSource random) {

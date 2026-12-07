@@ -18,6 +18,8 @@ import io.kalishak.galacticraftlegacy.world.item.FeatureTier;
 import io.kalishak.galacticraftlegacy.world.item.KeyLock;
 import io.kalishak.galacticraftlegacy.world.item.VehicleComponentType;
 import io.kalishak.galacticraftlegacy.world.item.component.*;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.terraformer.BuiltinTerraformingFunctions;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.terraformer.function.TerraformingFunction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
@@ -119,6 +121,10 @@ public final class GalacticraftDataComponents {
             "structure_pos",
             builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC)
     );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Holder<TerraformingFunction>>> TERRAFORMING_FUNCTION = REGISTRY.registerComponentType(
+            "terraforming_function",
+            builder -> builder.persistent(TerraformingFunction.CODEC).networkSynchronized(TerraformingFunction.STREAM_CODEC)
+    );
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> VEHICLE_STORAGE = REGISTRY.registerComponentType(
             "vehicle_storage",
             builder -> builder.persistent(ExtraCodecs.intRange(0, 4)).networkSynchronized(ByteBufCodecs.INT)
@@ -147,6 +153,27 @@ public final class GalacticraftDataComponents {
                 item,
                 (components, _, _) -> components.set(GalacticraftDataComponents.ROCKET_PART, storage)
         ));
+
+        event.modify(
+                Items.WHEAT_SEEDS,
+                (components, context, _) -> components.set(GalacticraftDataComponents.TERRAFORMING_FUNCTION, context.getOrThrow(BuiltinTerraformingFunctions.GRASS_REPLACED_SURFACE))
+        );
+        event.modify(
+                Items.SWEET_BERRIES,
+                (components, context, _) -> components.set(GalacticraftDataComponents.TERRAFORMING_FUNCTION, context.getOrThrow(BuiltinTerraformingFunctions.PLANT_BERRY_BUSH))
+        );
+        event.modify(
+                Items.OAK_SAPLING,
+                (components, context, _) -> components.set(GalacticraftDataComponents.TERRAFORMING_FUNCTION, context.getOrThrow(BuiltinTerraformingFunctions.PLANT_OAK_SAPLING))
+        );
+        event.modify(
+                Items.BIRCH_SAPLING,
+                (components, context, _) -> components.set(GalacticraftDataComponents.TERRAFORMING_FUNCTION, context.getOrThrow(BuiltinTerraformingFunctions.PLANT_BIRCH_SAPLING))
+        );
+        event.modify(
+                Items.SPRUCE_SAPLING,
+                (components, context, _) -> components.set(GalacticraftDataComponents.TERRAFORMING_FUNCTION, context.getOrThrow(BuiltinTerraformingFunctions.PLANT_SPRUCE_SAPLING))
+        );
     }
 
     @SubscribeEvent

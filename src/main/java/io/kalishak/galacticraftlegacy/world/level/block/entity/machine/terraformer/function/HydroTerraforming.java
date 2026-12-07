@@ -7,24 +7,19 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.random.WeightedList;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-public record HydroTerraforming(HolderSet<Block> accepts, int requiredFluidAmount) implements TerraformingFunction {
+public record HydroTerraforming(HolderSet<Block> acceptedGround, int requiredWaterAmount) implements TerraformingFunction {
     public static final MapCodec<HydroTerraforming> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("accepts").forGetter(HydroTerraforming::accepts),
-            Codec.INT.optionalFieldOf("required_fluid_amount", 1000).forGetter(HydroTerraforming::requiredFluidAmount)
+            RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("accepts").forGetter(HydroTerraforming::acceptedGround),
+            Codec.INT.optionalFieldOf("required_fluid_amount", 1000).forGetter(HydroTerraforming::requiredWaterAmount)
     ).apply(i, HydroTerraforming::new));
 
     @Override
-    public HolderSet<Item> requiredItems() {
-        return HolderSet.empty();
-    }
-
-    @Override
-    public WeightedList<BlockState> terraformResult() {
+    public WeightedList<BlockState> getResultFromStack(ItemStack stack) {
         return WeightedList.of(Blocks.WATER.defaultBlockState());
     }
 
