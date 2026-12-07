@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "#c:ingots/desh",
+    "Y": "galacticraftlegacy:oxygen_vent"
+  },
+  "pattern": [
+    "XYX",
+    " X "
+  ],
+  "result": {
+    "id": "galacticraftlegacy:atmospheric_valve"
+  }
+}

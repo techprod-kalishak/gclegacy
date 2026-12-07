@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "#c:dusts/redstone",
+    "Y": "#c:plates/iron",
+    "Z": "#c:glass_panes"
+  },
+  "pattern": [
+    "XYX",
+    "YZY",
+    "XYX"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:beam_core"
+  }
+}

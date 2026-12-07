@@ -230,6 +230,8 @@ public class GalacticraftBlockTagsProvider extends BlockTagsProvider {
                 .add(GalacticraftBlockItemIds.SILICON_ORE)
                 .add(GalacticraftBlockItemIds.DEEPSLATE_SILICON_ORE)
                 .add(GalacticraftBlockItemIds.VENUS_SILICON_ORE);
+        tag(GalacticraftTags.BlockItems.ORES_ILMENITE)
+                .addOptional(GalacticraftBlockItemIds.ASTEROID_TITANIUM_ORE.block());
         tag(GalacticraftTags.BlockItems.ORES_LEAD)
                 .add(GalacticraftBlockItemIds.VENUS_LEAD_ORE);
         tag(GalacticraftTags.BlockItems.ORES_SOLAR)
@@ -264,6 +266,7 @@ public class GalacticraftBlockTagsProvider extends BlockTagsProvider {
                 .addTag(GalacticraftTags.BlockItems.ORES_ALUMINUM.block())
                 .addTag(GalacticraftTags.BlockItems.ORES_CHEESE.block())
                 .addTag(GalacticraftTags.BlockItems.ORES_DESH.block())
+                .addTag(GalacticraftTags.BlockItems.ORES_ILMENITE.block())
                 .addTag(GalacticraftTags.BlockItems.ORES_LEAD.block())
                 .addTag(GalacticraftTags.BlockItems.ORES_SAPPHIRE.block())
                 .addTag(GalacticraftTags.BlockItems.ORES_SILICON.block())

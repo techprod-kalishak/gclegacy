@@ -37,7 +37,7 @@ public class GalacticraftItemIds {
     public static final ResourceKey<Item> ROCKET_BOOSTER = create("rocket_booster");
     public static final ResourceKey<Item> HEAVY_DUTY_PLATE = create("heavy_duty_plate");
     public static final ResourceKey<Item> ROCKET_NOSE_CONE = create("rocket_nose_cone");
-    public static final ResourceKey<Item> ROCKET_FIN = create("rocket_fins");
+    public static final ResourceKey<Item> ROCKET_FINS = create("rocket_fins");
     public static final ResourceKey<Item> TIER_1_ROCKET = create("tier_1_rocket");
     public static final ResourceKey<Item> TIER_2_ROCKET = create("tier_2_rocket");
     public static final ResourceKey<Item> CARGO_ROCKET = create("cargo_rocket");
@@ -85,7 +85,7 @@ public class GalacticraftItemIds {
     public static final ResourceKey<Item> GRAPPLE_GUN = create("grapple_gun");
     public static final ResourceKey<Item> ASTRO_MINER = create("astro_miner");
     public static final ResourceKey<Item> HEAVY_ROCKET_ENGINE = create("heavy_rocket_engine");
-    public static final ResourceKey<Item> HEAVY_FIN = create("heavy_rocket_fins");
+    public static final ResourceKey<Item> HEAVY_ROCKET_FINS = create("heavy_rocket_fins");
     public static final ResourceKey<Item> IRON_SHARD = create("iron_shard");
     public static final ResourceKey<Item> TITANIUM_SHARD = create("titanium_shard");
     public static final ResourceKey<Item> THERMAL_CLOTH = create("thermal_cloth");

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "group": "titanium_ingot",
+  "ingredient": "galacticraftlegacy:titanium_shard",
+  "result": {
+    "id": "galacticraftlegacy:titanium_ingot"
+  }
+}

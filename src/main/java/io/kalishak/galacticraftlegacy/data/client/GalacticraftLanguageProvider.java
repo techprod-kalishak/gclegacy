@@ -337,6 +337,12 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.DUNGEON_LOCATOR, "Dungeon Locator");
         addItem(GalacticraftItems.FRAGMENTED_CARBON, "Fragmented Carbon");
         addColorCollection(GalacticraftItemIds.SLIMELING_BAGS, ResourceKey::identifier, "item");
+        addItem(GalacticraftItems.FLUID_MANIPULATOR, "Fluid Manipulator");
+        addItem(GalacticraftItems.IRON_SHARD, "Iron Shard");
+        addItem(GalacticraftItems.TITANIUM_SHARD, "Titanium Shard");
+        addItem(GalacticraftItems.BEAM_CORE, "Beam Core");
+        addItem(GalacticraftItems.TITANIUM_DUST, "Titanium Dust");
+        addItem(GalacticraftItems.ATMOSPHERIC_VALVE, "Atmospheric Valve");
         addItem(GalacticraftItems.THERMAL_CLOTH, "Thermal Cloth");
         addItem(GalacticraftItems.ISOTHERMAL_FABRIC, "Isothermal Fabric");
         addItem(GalacticraftItems.THERMAL_PADDING_HELM, "Thermal Padding Helm");
@@ -463,11 +469,11 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addWithDescription(GalacticraftItems.SPACE_EMERGENCY_KIT, "Space Emergency Kit", "Right click to equip Oxygen Gear and other essential items. Warning: One time use!");
         addItem(GalacticraftItems.THROWABLE_METEOR_CHUNK, "Throwable Meteor Chunk");
         addItem(GalacticraftItems.ROCKET_NOSE_CONE, "Rocket Nose Cone");
-        addItem(GalacticraftItems.ROCKET_FIN, "Rocket Fins");
+        addItem(GalacticraftItems.ROCKET_FINS, "Rocket Fins");
         addItem(GalacticraftItems.ROCKET_ENGINE, "Rocket Engine");
         addItem(GalacticraftItems.ROCKET_BOOSTER, "Rocket Booster");
         addItem(GalacticraftItems.HEAVY_NOSE_CONE, "Heavy Nose Cone");
-        addItem(GalacticraftItems.HEAVY_FIN, "Heavy Rocket Fins");
+        addItem(GalacticraftItems.HEAVY_ROCKET_FINS, "Heavy Rocket Fins");
         addItem(GalacticraftItems.HEAVY_ROCKET_ENGINE, "Heavy Rocket Engine");
         addItem(GalacticraftItems.BUGGY_SEAT, "Buggy Seat");
         addItem(GalacticraftItems.BUGGY_WHEEL, "Buggy Wheel");

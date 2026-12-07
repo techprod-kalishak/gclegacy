@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_schematic": {
+    "has_moon_buggy": {
       "conditions": {
         "schematics": [
           "galacticraftlegacy:moon_buggy"
@@ -19,7 +19,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_schematic"
+      "has_moon_buggy"
     ]
   ],
   "rewards": {

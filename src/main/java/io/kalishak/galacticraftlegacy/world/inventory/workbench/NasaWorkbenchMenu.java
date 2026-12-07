@@ -28,6 +28,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -51,7 +52,7 @@ public class NasaWorkbenchMenu extends AbstractNasaWorkbenchMenu {
     }
 
     @Override
-    public void slotsChanged(Container container) {
+    public void slotsChanged(@NonNull Container container) {
         super.slotsChanged(container);
         this.access.execute((level, _) -> {
             if (level instanceof ServerLevel serverLevel) {
@@ -61,7 +62,7 @@ public class NasaWorkbenchMenu extends AbstractNasaWorkbenchMenu {
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NonNull ItemStack quickMoveStack(@NonNull Player player, int index) {
         ItemStack returnedStack = ItemStack.EMPTY;
         final Slot slot = this.slots.get(index);
 
@@ -81,11 +82,11 @@ public class NasaWorkbenchMenu extends AbstractNasaWorkbenchMenu {
                 if (!this.moveItemStackTo(stack, 1, 2, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (returnedStack.is(GalacticraftTags.Items.PLATE_HEAVY_DUTY)) {
+            } else if (returnedStack.is(GalacticraftTags.Items.PLATES_HEAVY_DUTY)) {
                 if (!this.moveItemStackTo(stack, 2, 10, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (returnedStack.is(GalacticraftItems.ROCKET_FIN)) {
+            } else if (returnedStack.is(GalacticraftItems.ROCKET_FINS)) {
                 if (!this.moveItemStackTo(stack, 10, 12, false) && !this.moveItemStackTo(stack, 13, 15, false)) {
                     return ItemStack.EMPTY;
                 }

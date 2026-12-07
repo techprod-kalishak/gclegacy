@@ -57,6 +57,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
+@SuppressWarnings("all")
 public class GalacticraftRecipeProvider extends RecipeProvider {
     private static final List<ItemLike> ALUMINUM_SMELTABLE = List.of(
             GalacticraftItems.RAW_ALUMINUM,
@@ -71,6 +72,10 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
     );
     private static final List<ItemLike> DESH_SMELTABLE = List.of(
             GalacticraftItems.RAW_DESH
+    );
+    private static final List<ItemLike> IRON_SMELTABLE = List.of(
+            GalacticraftItems.MARS_IRON_ORE,
+            GalacticraftItems.IRON_SHARD
     );
     private static final List<ItemLike> LEAD_SMELTABLE = List.of(
             GalacticraftItems.RAW_LEAD,
@@ -92,7 +97,8 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
             GalacticraftItems.VENUS_TIN_ORE
     );
     private static final List<ItemLike> TITANIUM_SMELTABLE = List.of(
-            GalacticraftItems.RAW_TITANIUM
+            GalacticraftItems.RAW_TITANIUM,
+            GalacticraftItems.TITANIUM_SHARD
     );
 
     public GalacticraftRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
@@ -110,15 +116,15 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
     }
 
     private void buildVehicleCrafting() {
-        HolderSet<Item> heavyDutyPlates = this.items.getOrThrow(GalacticraftTags.Items.PLATE_HEAVY_DUTY);
+        HolderSet<Item> heavyDutyPlates = this.items.getOrThrow(GalacticraftTags.Items.PLATES_HEAVY_DUTY);
 
         VehicleCraftingRecipeBuilder.rocket(VehicleCraftingDataRecipes.TIER_1_ROCKET, GalacticraftItems.TIER_1_ROCKET)
                 .unlockedBy(getHasName(GalacticraftItems.NASA_WORKBENCH), has(GalacticraftItems.NASA_WORKBENCH))
                 .withIngredient(GalacticraftItems.ROCKET_NOSE_CONE)
                 .withIngredients(heavyDutyPlates, 8)
-                .withIngredients(GalacticraftItems.ROCKET_FIN, 2)
+                .withIngredients(GalacticraftItems.ROCKET_FINS, 2)
                 .withIngredient(GalacticraftItems.ROCKET_ENGINE)
-                .withIngredients(GalacticraftItems.ROCKET_FIN, 2)
+                .withIngredients(GalacticraftItems.ROCKET_FINS, 2)
                 .save(this.output);
         VehicleCraftingRecipeBuilder.rocket(VehicleCraftingDataRecipes.MOON_BUGGY, GalacticraftItems.BUGGY)
                 .hasSchematic(BuiltinSchematicVariants.MOON_BUGGY)
@@ -130,30 +136,30 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         VehicleCraftingRecipeBuilder.rocket(VehicleCraftingDataRecipes.TIER_2_ROCKET, GalacticraftItems.TIER_2_ROCKET)
                 .hasSchematic(BuiltinSchematicVariants.TIER_2_ROCKET)
                 .withIngredient(GalacticraftItems.ROCKET_NOSE_CONE)
-                .withIngredients(this.items.getOrThrow(GalacticraftTags.Items.PLATE_HEAVY_DUTY_2), 10)
+                .withIngredients(this.items.getOrThrow(GalacticraftTags.Items.PLATES_HEAVY_DUTY_2), 10)
                 .withIngredient(GalacticraftItems.ROCKET_BOOSTER)
-                .withIngredients(GalacticraftItems.ROCKET_FIN, 2)
+                .withIngredients(GalacticraftItems.ROCKET_FINS, 2)
                 .withIngredient(GalacticraftItems.ROCKET_ENGINE)
                 .withIngredient(GalacticraftItems.ROCKET_BOOSTER)
-                .withIngredients(GalacticraftItems.ROCKET_FIN, 2)
+                .withIngredients(GalacticraftItems.ROCKET_FINS, 2)
                 .save(this.output);
         VehicleCraftingRecipeBuilder.rocket(VehicleCraftingDataRecipes.CARGO_ROCKET, GalacticraftItems.CARGO_ROCKET)
                 .hasSchematic(BuiltinSchematicVariants.CARGO_ROCKET)
                 .withIngredient(GalacticraftItems.ROCKET_NOSE_CONE)
                 .withIngredients(heavyDutyPlates, 11)
-                .withIngredients(GalacticraftItems.ROCKET_FIN, 2)
+                .withIngredients(GalacticraftItems.ROCKET_FINS, 2)
                 .withIngredient(GalacticraftItems.ROCKET_ENGINE)
-                .withIngredients(GalacticraftItems.ROCKET_FIN, 2)
+                .withIngredients(GalacticraftItems.ROCKET_FINS, 2)
                 .save(this.output);
         VehicleCraftingRecipeBuilder.rocket(VehicleCraftingDataRecipes.TIER_3_ROCKET, GalacticraftItems.TIER_3_ROCKET)
                 .hasSchematic(BuiltinSchematicVariants.TIER_3_ROCKET)
                 .withIngredient(GalacticraftItems.HEAVY_NOSE_CONE)
-                .withIngredients(this.items.getOrThrow(GalacticraftTags.Items.PLATE_HEAVY_DUTY_3), 10)
+                .withIngredients(this.items.getOrThrow(GalacticraftTags.Items.PLATES_HEAVY_DUTY_3), 10)
                 .withIngredient(GalacticraftItems.ROCKET_BOOSTER)
-                .withIngredients(GalacticraftItems.HEAVY_FIN, 2)
+                .withIngredients(GalacticraftItems.HEAVY_ROCKET_FINS, 2)
                 .withIngredient(GalacticraftItems.HEAVY_ROCKET_ENGINE)
                 .withIngredient(GalacticraftItems.ROCKET_BOOSTER)
-                .withIngredients(GalacticraftItems.HEAVY_FIN, 2)
+                .withIngredients(GalacticraftItems.HEAVY_ROCKET_FINS, 2)
                 .save(this.output);
         VehicleCraftingRecipeBuilder.rocket(VehicleCraftingDataRecipes.ASTRO_MINER, GalacticraftItems.ASTRO_MINER)
                 .hasSchematic(BuiltinSchematicVariants.ASTRO_MINER)
@@ -169,7 +175,7 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .withIngredient(GalacticraftItems.ORION_DRIVE)
                 .withIngredient(heavyDutyPlates)
                 .withIngredient(GalacticraftItems.ORION_DRIVE)
-                .withIngredient(this.items.getOrThrow(GalacticraftTags.Items.PLATE_ALUMINUM))
+                .withIngredient(this.items.getOrThrow(GalacticraftTags.Items.PLATES_ALUMINUM))
                 .withIngredient(GalacticraftItems.STEEL_POLE)
                 .withIngredient(GalacticraftItems.ADVANCED_WAFER)
                 .save(this.output);
@@ -180,7 +186,7 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .define('L', Items.LEVER)
                 .define('T', Items.REDSTONE_TORCH)
                 .define('A', GalacticraftItems.ADVANCED_WAFER)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .define('C', Items.CRAFTING_TABLE)
                 .pattern("SCS")
                 .pattern("LAL")
@@ -188,8 +194,8 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(GalacticraftItems.ADVANCED_WAFER), has(GalacticraftItems.ADVANCED_WAFER))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.TOOLS, GalacticraftItems.WRENCH)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
-                .define('B', GalacticraftTags.Items.PLATE_BRONZE)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
+                .define('B', GalacticraftTags.Items.PLATES_BRONZE)
                 .pattern("  S")
                 .pattern(" B ")
                 .pattern("B  ")
@@ -224,8 +230,8 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.TOOLS, GalacticraftItems.FREQUENCY_MODULE)
                 .define('P', Items.REPEATER)
                 .define('W', GalacticraftItems.BASIC_WAFER)
-                .define('A', GalacticraftTags.Items.PLATE_ALUMINUM)
-                .define('I', GalacticraftTags.Items.PLATE_IRON)
+                .define('A', GalacticraftTags.Items.PLATES_ALUMINUM)
+                .define('I', GalacticraftTags.Items.PLATES_IRON)
                 .define('R', Items.REDSTONE)
                 .pattern(" A ")
                 .pattern("IPI")
@@ -235,8 +241,8 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.THERMAL_CONTROLLER)
                 .define('V', GalacticraftItems.OXYGEN_VENT)
                 .define('R', Items.REDSTONE)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
-                .define('B', GalacticraftTags.Items.PLATE_BRONZE)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
+                .define('B', GalacticraftTags.Items.PLATES_BRONZE)
                 .define('W', GalacticraftItems.BASIC_WAFER)
                 .pattern("RVR")
                 .pattern("BSB")
@@ -245,23 +251,23 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(GalacticraftItems.OXYGEN_VENT), has(GalacticraftItems.OXYGEN_VENT))
                 .save(this.output);
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.MISC, GalacticraftItems.OXYGEN_VENT)
-                .requires(Ingredient.of(this.items.getOrThrow(GalacticraftTags.Items.PLATE_TIN)), 3)
-                .requires(GalacticraftTags.Items.PLATE_STEEL)
+                .requires(Ingredient.of(this.items.getOrThrow(GalacticraftTags.Items.PLATES_TIN)), 3)
+                .requires(GalacticraftTags.Items.PLATES_STEEL)
                 .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_TIN), has(GalacticraftItems.COMPRESSED_TIN))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.OXYGEN_FAN)
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('W', GalacticraftItems.BASIC_WAFER)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .pattern("S S")
                 .pattern(" W ")
                 .pattern("SRS")
                 .unlockedBy(getHasName(GalacticraftItems.BASIC_WAFER), has(GalacticraftItems.BASIC_WAFER))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.OXYGEN_CONCENTRATOR)
-                .define('T', GalacticraftTags.Items.PLATE_TIN)
+                .define('T', GalacticraftTags.Items.PLATES_TIN)
                 .define('F', GalacticraftItems.OXYGEN_FAN)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .define('C', GalacticraftItems.TIN_CANISTER)
                 .pattern("STS")
                 .pattern("TCT")
@@ -270,28 +276,28 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.BUGGY_WHEEL)
                 .define('L', Items.LEATHER)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .pattern(" L ")
                 .pattern("LSL")
                 .pattern(" L ")
-                .unlockedBy("has_schematic", hasUnlockedSchematic(BuiltinSchematicVariants.MOON_BUGGY))
+                .unlockedBy("has_moon_buggy", hasUnlockedSchematic(BuiltinSchematicVariants.MOON_BUGGY))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.BUGGY_SEAT)
-                .define('I', GalacticraftTags.Items.PLATE_IRON)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('I', GalacticraftTags.Items.PLATES_IRON)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .pattern("  S")
                 .pattern(" IS")
                 .pattern("SSS")
-                .unlockedBy("has_schematic", hasUnlockedSchematic(BuiltinSchematicVariants.MOON_BUGGY))
+                .unlockedBy("has_moon_buggy", hasUnlockedSchematic(BuiltinSchematicVariants.MOON_BUGGY))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.BUGGY_STORAGE_BOX)
-                .define('I', GalacticraftTags.Items.PLATE_IRON)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('I', GalacticraftTags.Items.PLATES_IRON)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .define('C', Tags.BlockItems.CHESTS.item())
                 .pattern("SSS")
                 .pattern("ICI")
                 .pattern("SSS")
-                .unlockedBy("has_schematic", hasUnlockedSchematic(BuiltinSchematicVariants.MOON_BUGGY))
+                .unlockedBy("has_moon_buggy", hasUnlockedSchematic(BuiltinSchematicVariants.MOON_BUGGY))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.CANVAS)
                 .define('S', Items.STICK)
@@ -310,7 +316,7 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
 
         toolSet(Items.STICK,
                 GalacticraftItems.COMPRESSED_STEEL,
-                GalacticraftTags.Items.PLATE_STEEL,
+                GalacticraftTags.Items.PLATES_STEEL,
                 GalacticraftItems.STEEL_SWORD,
                 GalacticraftItems.STEEL_SPEAR,
                 GalacticraftItems.STEEL_SHOVEL,
@@ -319,7 +325,7 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 GalacticraftItems.STEEL_HOE
         );
         armorSet(GalacticraftItems.COMPRESSED_STEEL,
-                GalacticraftTags.Items.PLATE_STEEL,
+                GalacticraftTags.Items.PLATES_STEEL,
                 GalacticraftItems.STEEL_HELMET,
                 GalacticraftItems.STEEL_CHESTPLATE,
                 GalacticraftItems.STEEL_LEGGINGS,
@@ -398,11 +404,11 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         );
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, GalacticraftItems.MAGNETIC_CRAFTING_TABLE)
                 .define('#', Items.CRAFTING_TABLE)
-                .define('I', GalacticraftTags.Items.PLATE_IRON)
+                .define('I', GalacticraftTags.Items.PLATES_IRON)
                 .pattern("I")
                 .pattern("#")
                 .unlockedBy(getHasName(Items.CRAFTING_TABLE), has(Items.CRAFTING_TABLE))
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_IRON), has(GalacticraftTags.Items.PLATE_IRON))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_IRON), has(GalacticraftTags.Items.PLATES_IRON))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.THERMAL_CLOTH)
                 .define('W', ItemTags.WOOL)
@@ -454,11 +460,11 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(Items.COPPER_INGOT), has(Tags.Items.INGOTS_COPPER))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.STEEL_POLE, 3)
-                .define('#', GalacticraftTags.Items.PLATE_STEEL)
+                .define('#', GalacticraftTags.Items.PLATES_STEEL)
                 .pattern("#")
                 .pattern("#")
                 .pattern("#")
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_STEEL), has(GalacticraftTags.Items.PLATE_STEEL))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_STEEL), has(GalacticraftTags.Items.PLATES_STEEL))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.PARACHUTE.white())
                 .define('C', GalacticraftItems.CANVAS)
@@ -467,18 +473,18 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .pattern("S S")
                 .pattern(" S ")
                 .unlockedBy("discovered_gravity", discoveredGravityTrigger())
-                .unlockedBy("has_rocket", has(GalacticraftItems.TIER_1_ROCKET))
+                .unlockedBy("has_tier1_rocket", has(GalacticraftItems.TIER_1_ROCKET))
                 .save(this.output);
         colorItemWithDye(Items.DYE.asList(), GalacticraftItems.PARACHUTE.map(DeferredItem::asItem).asList(), "dye_parachute", RecipeCategory.TOOLS);
         GalacticraftBlockFamilies.getFamilies().forEach(blockFamily -> generateRecipes(blockFamily, FeatureFlags.DEFAULT_FLAGS));
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.SENSOR_LENS)
                 .define('G', Tags.BlockItems.GLASS_PANES.item())
-                .define('M', GalacticraftTags.Items.PLATE_METEORIC_IRON)
+                .define('M', GalacticraftTags.Items.PLATES_METEORIC_IRON)
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .pattern("RGR")
                 .pattern("GMG")
                 .pattern("RGR")
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_METEORIC_IRON), has(GalacticraftTags.Items.PLATE_METEORIC_IRON))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_METEORIC_IRON), has(GalacticraftTags.Items.PLATES_METEORIC_IRON))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.SENSOR_GLASSES)
                 .define('D', Tags.Items.GEMS_DIAMOND)
@@ -511,7 +517,7 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.LIGHT_TANK)
                 .define('S', Items.WOOL.lime())
                 .define('T', GalacticraftItems.TIN_CANISTER)
-                .define('C', GalacticraftTags.Items.PLATE_COPPER)
+                .define('C', GalacticraftTags.Items.PLATES_COPPER)
                 .pattern("S")
                 .pattern("T")
                 .pattern("C")
@@ -520,7 +526,7 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.MEDIUM_TANK)
                 .define('S', Items.WOOL.orange())
                 .define('T', GalacticraftItems.TIN_CANISTER)
-                .define('C', GalacticraftTags.Items.PLATE_TIN)
+                .define('C', GalacticraftTags.Items.PLATES_TIN)
                 .pattern("SS")
                 .pattern("TT")
                 .pattern("CC")
@@ -529,15 +535,15 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.HEAVY_TANK)
                 .define('S', Items.WOOL.red())
                 .define('T', GalacticraftItems.TIN_CANISTER)
-                .define('C', GalacticraftTags.Items.PLATE_STEEL)
+                .define('C', GalacticraftTags.Items.PLATES_STEEL)
                 .pattern("SSS")
                 .pattern("TTT")
                 .pattern("CCC")
                 .unlockedBy(getHasName(GalacticraftItems.TIN_CANISTER), has(GalacticraftItems.TIN_CANISTER))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.FLUID_CANISTER)
-                .define('T', GalacticraftTags.Items.PLATE_TIN)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('T', GalacticraftTags.Items.PLATES_TIN)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('C', GalacticraftItems.TIN_CANISTER)
                 .pattern("TST")
@@ -548,7 +554,7 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ROCKET_ENGINE)
                 .define('V', Items.STONE_BUTTON)
                 .define('W', GalacticraftItems.TIN_CANISTER)
-                .define('X', GalacticraftTags.Items.PLATE_HEAVY_DUTY)
+                .define('X', GalacticraftTags.Items.PLATES_HEAVY_DUTY)
                 .define('Y', Items.FLINT_AND_STEEL)
                 .define('Z', GalacticraftItems.OXYGEN_VENT)
                 .pattern(" YV")
@@ -559,25 +565,25 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ROCKET_BOOSTER)
                 .define('V', GalacticraftItems.OXYGEN_VENT)
                 .define('W', new ContainsFluidIngredient(GalacticraftItems.FLUID_CANISTER, GalacticraftFluids.FUEL, 8000).toVanilla())
-                .define('X', GalacticraftTags.Items.PLATE_HEAVY_DUTY)
+                .define('X', GalacticraftTags.Items.PLATES_HEAVY_DUTY)
                 .define('Y', Items.WOOL.yellow())
-                .define('Z', GalacticraftTags.Items.PLATE_METEORIC_IRON)
+                .define('Z', GalacticraftTags.Items.PLATES_METEORIC_IRON)
                 .pattern("ZYZ")
                 .pattern("ZWZ")
                 .pattern("XVX")
-                .unlockedBy("has_tier2_rocket_schematic", hasUnlockedSchematic(BuiltinSchematicVariants.TIER_2_ROCKET))
+                .unlockedBy("has_tier2_rocket", hasUnlockedSchematic(BuiltinSchematicVariants.TIER_2_ROCKET))
                 .save(this.output);
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ROCKET_NOSE_CONE)
-                .define('X', GalacticraftTags.Items.PLATE_HEAVY_DUTY)
+                .define('X', GalacticraftTags.Items.PLATES_HEAVY_DUTY)
                 .define('Y', Items.REDSTONE_TORCH)
                 .pattern(" Y ")
                 .pattern(" X ")
                 .pattern("X X")
                 .unlockedBy(getHasName(GalacticraftItems.NASA_WORKBENCH), has(GalacticraftTags.BlockItems.NASA_WORKBENCHES.item()))
                 .save(this.output);
-        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ROCKET_FIN)
-                .define('X', GalacticraftTags.Items.PLATE_HEAVY_DUTY)
-                .define('Y', GalacticraftTags.Items.PLATE_STEEL)
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ROCKET_FINS)
+                .define('X', GalacticraftTags.Items.PLATES_HEAVY_DUTY)
+                .define('Y', GalacticraftTags.Items.PLATES_STEEL)
                 .pattern(" Y ")
                 .pattern("XYX")
                 .pattern("X X")
@@ -608,6 +614,47 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.MISC, GalacticraftItems.FRAGMENTED_CARBON, 8)
                 .requires(Items.COAL)
                 .unlockedBy(getHasName(Items.COAL), has(Items.COAL))
+                .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.FLUID_MANIPULATOR)
+                .define('S', Tags.Items.SLIME_BALLS)
+                .define('W', GalacticraftItems.ADVANCED_WAFER)
+                .define('X', GalacticraftItems.OXYGEN_FAN)
+                .define('M', GalacticraftTags.Items.INGOTS_IRIDIUM)
+                .pattern("MXM")
+                .pattern("SWS")
+                .pattern("MXM")
+                .unlockedBy(getHasName(GalacticraftItems.OXYGEN_FAN), has(GalacticraftItems.OXYGEN_FAN)) // change to liquid synthesizer
+                .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ORION_DRIVE)
+                .define('A', Tags.BlockItems.ORES_DIAMOND.item())
+                .define('B', Tags.BlockItems.ORES_LAPIS.item())
+                .define('C', Tags.BlockItems.ORES_GOLD.item())
+                .define('D', Tags.BlockItems.ORES_REDSTONE.item())
+                .define('E', Tags.BlockItems.ORES_COAL.item())
+                .define('F', GalacticraftTags.BlockItems.ORES_CHEESE.item())
+                .define('G', GalacticraftTags.BlockItems.ORES_DESH.item())
+                .define('H', GalacticraftTags.BlockItems.ORES_ILMENITE.item())
+                .define('O', GalacticraftItems.BEAM_CORE)
+                .pattern("ABC")
+                .pattern("DEF")
+                .pattern("GHO")
+                .unlockedBy(getHasName(GalacticraftItems.BEAM_CORE), has(GalacticraftItems.BEAM_CORE))
+                .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.BEAM_CORE)
+                .define('X', Tags.Items.DUSTS_REDSTONE)
+                .define('Y', GalacticraftTags.Items.PLATES_IRON)
+                .define('Z', Tags.BlockItems.GLASS_PANES.item())
+                .pattern("XYX")
+                .pattern("YZY")
+                .pattern("XYX")
+                .unlockedBy("has_astro_miner", hasUnlockedSchematic(BuiltinSchematicVariants.ASTRO_MINER))
+                .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ATMOSPHERIC_VALVE)
+                .define('X', GalacticraftTags.Items.INGOTS_DESH)
+                .define('Y', GalacticraftItems.OXYGEN_VENT)
+                .pattern("XYX")
+                .pattern(" X ")
+                .unlockedBy(getHasName(GalacticraftItems.OXYGEN_VENT), has(GalacticraftItems.OXYGEN_VENT)) //change to liquifier
                 .save(this.output);
     }
 
@@ -762,6 +809,8 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         oreBlasting(ALUMINUM_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.ALUMINUM_INGOT, 0.1F, 100, "aluminum_ingot");
         oreSmelting(DESH_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.DESH_INGOT, 0.1F, 200, "desh_ingot");
         oreBlasting(DESH_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.DESH_INGOT, 0.1F, 100, "desh_ingot");
+        oreSmelting(IRON_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, Items.IRON_INGOT, 0.5F, 200, "iron_ingot");
+        oreBlasting(IRON_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, Items.IRON_INGOT, 0.5F, 100, "iron_ingot");
         oreSmelting(LEAD_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.LEAD_INGOT, 0.2F, 200, "lead_ingot");
         oreBlasting(LEAD_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.LEAD_INGOT, 0.2F, 100, "lead_ingot");
         oreSmelting(METEORIC_IRON_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.METEORIC_IRON_INGOT, 0.2F, 200, "meteoric_iron_ingot");
@@ -777,8 +826,8 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         oreBlasting(SILICON_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.RAW_SILICON, 0.1F, 100, "raw_silicon");
         oreSmelting(TIN_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.TIN_INGOT, 0.1F, 200, "tin_ingot");
         oreBlasting(TIN_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.TIN_INGOT, 0.1F, 100, "tin_ingot");
-        oreSmelting(TITANIUM_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.TITANIUM_INGOT, 0.2F, 200, "titanium_ingot");
-        oreBlasting(TITANIUM_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.TITANIUM_INGOT, 0.2F, 100, "titanium_ingot");
+        oreSmelting(TITANIUM_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.TITANIUM_INGOT, 0.5F, 200, "titanium_ingot");
+        oreBlasting(TITANIUM_SMELTABLE, RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.TITANIUM_INGOT, 0.5F, 100, "titanium_ingot");
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(GalacticraftItems.MOON_SAPPHIRE_ORE), RecipeCategory.MISC, CookingBookCategory.MISC, GalacticraftItems.SAPPHIRE, 0.1F, 200)
                 .unlockedBy(getHasName(GalacticraftItems.MOON_SAPPHIRE_ORE), has(GalacticraftItems.MOON_SAPPHIRE_ORE))
                 .save(this.output, Constants.key(Registries.RECIPE, getSmeltingRecipeName(GalacticraftItems.SAPPHIRE)));
@@ -832,11 +881,11 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
 //                .unlockedBy("has_bronze_ingot", has(GalacticraftTags.Items.INGOTS_BRONZE))
 //        );
         compressing(GalacticraftItems.COMPRESSED_BRONZE, 2, 0.1F, builder -> builder
-                        .define('#', GalacticraftTags.Items.PLATE_COPPER)
-                        .define('X', GalacticraftTags.Items.PLATE_TIN)
+                        .define('#', GalacticraftTags.Items.PLATES_COPPER)
+                        .define('X', GalacticraftTags.Items.PLATES_TIN)
                         .pattern("#X")
-                        .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_COPPER), has(GalacticraftTags.Items.PLATE_COPPER))
-                        .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_TIN), has(GalacticraftTags.Items.PLATE_TIN)),
+                        .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_COPPER), has(GalacticraftTags.Items.PLATES_COPPER))
+                        .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_TIN), has(GalacticraftTags.Items.PLATES_TIN)),
                 "_from_alloying"
         );
         compressing(GalacticraftItems.COMPRESSED_COPPER, 0.1F, builder -> builder
@@ -875,36 +924,36 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(GalacticraftItems.STEEL_INGOT), has(GalacticraftTags.Items.INGOTS_STEEL))
         );
         compressing(GalacticraftItems.COMPRESSED_STEEL, 0.1F, builder -> builder
-                        .define('#', GalacticraftTags.Items.PLATE_IRON)
+                        .define('#', GalacticraftTags.Items.PLATES_IRON)
                         .define('X', Items.COAL)
                         .pattern("#X")
-                        .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_IRON), has(GalacticraftTags.Items.PLATE_IRON))
+                        .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_IRON), has(GalacticraftTags.Items.PLATES_IRON))
                         .unlockedBy(getHasName(Items.COAL), has(Items.COAL)),
                 "_from_alloying"
         );
         compressing(GalacticraftItems.HEAVY_DUTY_PLATE, 2, 0.3F, builder -> builder
-                .define('A', GalacticraftTags.Items.PLATE_ALUMINUM)
-                .define('B', GalacticraftTags.Items.PLATE_BRONZE)
-                .define('S', GalacticraftTags.Items.PLATE_STEEL)
+                .define('A', GalacticraftTags.Items.PLATES_ALUMINUM)
+                .define('B', GalacticraftTags.Items.PLATES_BRONZE)
+                .define('S', GalacticraftTags.Items.PLATES_STEEL)
                 .pattern("SAB")
                 .pattern("SAB")
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_ALUMINUM), has(GalacticraftTags.Items.PLATE_ALUMINUM))
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_BRONZE), has(GalacticraftTags.Items.PLATE_BRONZE))
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_STEEL), has(GalacticraftTags.Items.PLATE_STEEL))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_ALUMINUM), has(GalacticraftTags.Items.PLATES_ALUMINUM))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_BRONZE), has(GalacticraftTags.Items.PLATES_BRONZE))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_STEEL), has(GalacticraftTags.Items.PLATES_STEEL))
         );
         compressing(GalacticraftItems.HEAVY_DUTY_PLATE_TIER_2, 1, 0.3F, builder -> builder
-                .define('#', GalacticraftTags.Items.PLATE_HEAVY_DUTY)
-                .define('M', GalacticraftTags.Items.PLATE_METEORIC_IRON)
+                .define('#', GalacticraftTags.Items.PLATES_HEAVY_DUTY)
+                .define('M', GalacticraftTags.Items.PLATES_METEORIC_IRON)
                 .pattern("#M")
-                .unlockedBy(getHasName(GalacticraftItems.HEAVY_DUTY_PLATE), has(GalacticraftTags.Items.PLATE_HEAVY_DUTY))
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_METEORIC_IRON), has(GalacticraftTags.Items.PLATE_METEORIC_IRON))
+                .unlockedBy(getHasName(GalacticraftItems.HEAVY_DUTY_PLATE), has(GalacticraftTags.Items.PLATES_HEAVY_DUTY))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_METEORIC_IRON), has(GalacticraftTags.Items.PLATES_METEORIC_IRON))
         );
         compressing(GalacticraftItems.HEAVY_DUTY_PLATE_TIER_3, 1, 0.3F, builder -> builder
-                .define('#', GalacticraftTags.Items.PLATE_HEAVY_DUTY)
-                .define('D', GalacticraftTags.Items.PLATE_DESH)
+                .define('#', GalacticraftTags.Items.PLATES_HEAVY_DUTY)
+                .define('D', GalacticraftTags.Items.PLATES_DESH)
                 .pattern("#D")
-                .unlockedBy(getHasName(GalacticraftItems.HEAVY_DUTY_PLATE_TIER_2), has(GalacticraftTags.Items.PLATE_HEAVY_DUTY_2))
-                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_DESH), has(GalacticraftTags.Items.PLATE_DESH))
+                .unlockedBy(getHasName(GalacticraftItems.HEAVY_DUTY_PLATE_TIER_2), has(GalacticraftTags.Items.PLATES_HEAVY_DUTY_2))
+                .unlockedBy(getHasName(GalacticraftItems.COMPRESSED_DESH), has(GalacticraftTags.Items.PLATES_DESH))
         );
     }
 

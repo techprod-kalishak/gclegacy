@@ -268,6 +268,12 @@ public final class GalacticraftItems {
                         .stacksTo(1);
             }
     );
+    public static final DeferredItem<Item> FLUID_MANIPULATOR = REGISTRY.registerSimpleItem(GalacticraftItemIds.FLUID_MANIPULATOR);
+    public static final DeferredItem<Item> IRON_SHARD = REGISTRY.registerSimpleItem(GalacticraftItemIds.IRON_SHARD);
+    public static final DeferredItem<Item> TITANIUM_SHARD = REGISTRY.registerSimpleItem(GalacticraftItemIds.TITANIUM_SHARD);
+    public static final DeferredItem<Item> BEAM_CORE = REGISTRY.registerSimpleItem(GalacticraftItemIds.BEAM_CORE);
+    public static final DeferredItem<Item> TITANIUM_DUST = REGISTRY.registerSimpleItem(GalacticraftItemIds.TITANIUM_DUST);
+    public static final DeferredItem<Item> ATMOSPHERIC_VALVE = REGISTRY.registerSimpleItem(GalacticraftItemIds.ATMOSPHERIC_VALVE);
     public static final DeferredItem<Item> ALUMINUM_INGOT = REGISTRY.registerSimpleItem(GalacticraftItemIds.ALUMINUM_INGOT);
     public static final DeferredItem<Item> RAW_ALUMINUM = REGISTRY.registerSimpleItem(GalacticraftItemIds.RAW_ALUMINUM);
     public static final DeferredItem<Item> RAW_METEORIC_IRON = REGISTRY.registerSimpleItem(GalacticraftItemIds.RAW_METEORIC_IRON);
@@ -654,11 +660,11 @@ public final class GalacticraftItems {
             ThrowableMeteorItem::new
     );
     public static final DeferredItem<Item> ROCKET_NOSE_CONE = REGISTRY.registerSimpleItem(GalacticraftItemIds.ROCKET_NOSE_CONE);
-    public static final DeferredItem<Item> ROCKET_FIN = REGISTRY.registerSimpleItem(GalacticraftItemIds.ROCKET_FIN);
+    public static final DeferredItem<Item> ROCKET_FINS = REGISTRY.registerSimpleItem(GalacticraftItemIds.ROCKET_FINS);
     public static final DeferredItem<Item> ROCKET_ENGINE = REGISTRY.registerSimpleItem(GalacticraftItemIds.ROCKET_ENGINE, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> ROCKET_BOOSTER = REGISTRY.registerSimpleItem(GalacticraftItemIds.ROCKET_BOOSTER, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> HEAVY_NOSE_CONE = REGISTRY.registerSimpleItem(GalacticraftItemIds.HEAVY_NOSE_CONE);
-    public static final DeferredItem<Item> HEAVY_FIN = REGISTRY.registerSimpleItem(GalacticraftItemIds.HEAVY_FIN);
+    public static final DeferredItem<Item> HEAVY_ROCKET_FINS = REGISTRY.registerSimpleItem(GalacticraftItemIds.HEAVY_ROCKET_FINS);
     public static final DeferredItem<Item> HEAVY_ROCKET_ENGINE = REGISTRY.registerSimpleItem(GalacticraftItemIds.HEAVY_ROCKET_ENGINE, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> BUGGY_SEAT = REGISTRY.registerSimpleItem(GalacticraftItemIds.BUGGY_SEAT, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> BUGGY_WHEEL = REGISTRY.registerSimpleItem(GalacticraftItemIds.BUGGY_WHEEL, properties -> properties.stacksTo(1));
@@ -733,9 +739,6 @@ public final class GalacticraftItems {
     public static final DeferredItem<BlockItem> MOON_BRICK_WALL = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.MOON_BRICK_WALL);
     public static final DeferredItem<BlockItem> RAW_METEORIC_IRON_BLOCK = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.RAW_METEORIC_IRON_BLOCK);
     public static final DeferredItem<BlockItem> METEORIC_IRON_BLOCK = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.METEORIC_IRON_BLOCK);
-    public static final DeferredItem<BlockItem> MOON_DUNGEON_CHEST = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.MOON_DUNGEON_CHEST);
-    public static final DeferredItem<BlockItem> MARS_DUNGEON_CHEST = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.MARS_DUNGEON_CHEST);
-    public static final DeferredItem<BlockItem> VENUS_DUNGEON_CHEST = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.VENUS_DUNGEON_CHEST);
     public static final DeferredItem<BlockItem> ALUMINUM_ORE = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.ALUMINUM_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_ALUMINUM_ORE = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.DEEPSLATE_ALUMINUM_ORE);
     public static final DeferredItem<BlockItem> RAW_ALUMINUM_BLOCK = REGISTRY.registerSimpleBlockItem(GalacticraftBlocks.RAW_ALUMINUM_BLOCK);

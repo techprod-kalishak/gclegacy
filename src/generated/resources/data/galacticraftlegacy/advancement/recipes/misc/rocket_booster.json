@@ -7,7 +7,7 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_tier2_rocket_schematic": {
+    "has_tier2_rocket": {
       "conditions": {
         "schematics": [
           "galacticraftlegacy:tier_2_rocket"
@@ -19,7 +19,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_tier2_rocket_schematic"
+      "has_tier2_rocket"
     ]
   ],
   "rewards": {

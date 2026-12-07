@@ -208,18 +208,18 @@ Please note that the following list is a preliminary outline of planned features
 - [x] (Raw) Unrefined Desh 
 - [x] Desh Stick 
 - [x] Slimeling Inventory Bag (Layer will be added along Slimeling)
-- [ ] Fluid manipulator 
+- [x] Fluid manipulator 
 - [ ] Grapple Gun 
 - [ ] Astro Miner 
 - [x] Heavy Rocket Engine 
 - [x] Heavy Rocket Fins 
-- [ ] Iron Shard 
-- [ ] Titanium Shard 
+- [x] Iron Shard 
+- [x] Titanium Shard 
 - [x] Thermal Cloth 
-- [ ] Beam Core 
-- [ ] Titanium Dust 
-- [ ] Atmospheric Valve 
-- [ ] Heavy Nose Cone 
+- [x] Beam Core 
+- [x] Titanium Dust 
+- [x] Atmospheric Valve 
+- [x] Heavy Nose Cone 
 - [x] Orion Drive 
 - [ ] Strange Seeds 
 - [ ] Radioisotope Core 

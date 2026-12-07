@@ -26,7 +26,13 @@
       },
       "trigger": "minecraft:fall_from_height"
     },
-    "has_rocket": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "galacticraftlegacy:white_parachute"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tier1_rocket": {
       "conditions": {
         "items": [
           {
@@ -35,19 +41,13 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
-    },
-    "has_the_recipe": {
-      "conditions": {
-        "recipes": "galacticraftlegacy:white_parachute"
-      },
-      "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
       "has_the_recipe",
       "discovered_gravity",
-      "has_rocket"
+      "has_tier1_rocket"
     ]
   ],
   "rewards": {

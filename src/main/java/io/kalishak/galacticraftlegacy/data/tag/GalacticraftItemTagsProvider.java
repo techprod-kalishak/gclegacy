@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -28,7 +29,7 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider provider) {
+    protected void addTags(HolderLookup.@NonNull Provider provider) {
         copy(GalacticraftTags.BlockItems.BASE_STONE_MOON);
         copy(GalacticraftTags.BlockItems.BASE_STONE_MARS);
         copy(GalacticraftTags.BlockItems.MACHINE);
@@ -39,6 +40,10 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
         copy(GalacticraftTags.BlockItems.ORES_SAPPHIRE);
         copy(GalacticraftTags.BlockItems.ORES_SILICON);
         copy(GalacticraftTags.BlockItems.ORES_TIN);
+        copy(GalacticraftTags.BlockItems.ORES_DESH);
+        copy(GalacticraftTags.BlockItems.ORES_ILMENITE);
+        copy(GalacticraftTags.BlockItems.ORES_LEAD);
+        copy(GalacticraftTags.BlockItems.ORES_SOLAR);
         copy(GalacticraftTags.BlockItems.STORAGE_BLOCKS_ALUMINUM);
         copy(GalacticraftTags.BlockItems.STORAGE_BLOCKS_RAW_ALUMINUM);
         copy(GalacticraftTags.BlockItems.STORAGE_BLOCKS_RAW_SILICON);
@@ -132,18 +137,18 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
                 .addTag(GalacticraftTags.Items.NUGGETS_STEEL)
                 .addTag(GalacticraftTags.Items.NUGGETS_TITANIUM);
         tag(GalacticraftTags.Items.PLATES)
-                .addTag(GalacticraftTags.Items.PLATE_ALUMINUM)
-                .addTag(GalacticraftTags.Items.PLATE_BRONZE)
-                .addTag(GalacticraftTags.Items.PLATE_COPPER)
-                .addTag(GalacticraftTags.Items.PLATE_DESH)
-                .addTag(GalacticraftTags.Items.PLATE_IRON)
-                .addTag(GalacticraftTags.Items.PLATE_METEORIC_IRON)
-                .addTag(GalacticraftTags.Items.PLATE_TIN)
-                .addTag(GalacticraftTags.Items.PLATE_TITANIUM)
-                .addTag(GalacticraftTags.Items.PLATE_STEEL)
-                .addTag(GalacticraftTags.Items.PLATE_HEAVY_DUTY)
-                .addTag(GalacticraftTags.Items.PLATE_HEAVY_DUTY_2)
-                .addTag(GalacticraftTags.Items.PLATE_HEAVY_DUTY_3);
+                .addTag(GalacticraftTags.Items.PLATES_ALUMINUM)
+                .addTag(GalacticraftTags.Items.PLATES_BRONZE)
+                .addTag(GalacticraftTags.Items.PLATES_COPPER)
+                .addTag(GalacticraftTags.Items.PLATES_DESH)
+                .addTag(GalacticraftTags.Items.PLATES_IRON)
+                .addTag(GalacticraftTags.Items.PLATES_METEORIC_IRON)
+                .addTag(GalacticraftTags.Items.PLATES_TIN)
+                .addTag(GalacticraftTags.Items.PLATES_TITANIUM)
+                .addTag(GalacticraftTags.Items.PLATES_STEEL)
+                .addTag(GalacticraftTags.Items.PLATES_HEAVY_DUTY)
+                .addTag(GalacticraftTags.Items.PLATES_HEAVY_DUTY_2)
+                .addTag(GalacticraftTags.Items.PLATES_HEAVY_DUTY_3);
         tag(Tags.Items.RAW_MATERIALS)
                 .addTag(GalacticraftTags.Items.RAW_MATERIALS_CHEESE)
                 .addTag(GalacticraftTags.Items.RAW_MATERIALS_ALUMINUM)
@@ -178,29 +183,29 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
                 .add(GalacticraftItemIds.TITANIUM_NUGGET);
         TagAppender<Item> parachutes = tag(GalacticraftTags.Items.PARACHUTE);
         GalacticraftItemIds.PARACHUTE.map(parachutes::add);
-        tag(GalacticraftTags.Items.PLATE_ALUMINUM)
+        tag(GalacticraftTags.Items.PLATES_ALUMINUM)
                 .add(GalacticraftItemIds.COMPRESSED_ALUMINUM);
-        tag(GalacticraftTags.Items.PLATE_BRONZE)
+        tag(GalacticraftTags.Items.PLATES_BRONZE)
                 .add(GalacticraftItemIds.COMPRESSED_BRONZE);
-        tag(GalacticraftTags.Items.PLATE_COPPER)
+        tag(GalacticraftTags.Items.PLATES_COPPER)
                 .add(GalacticraftItemIds.COMPRESSED_COPPER);
-        tag(GalacticraftTags.Items.PLATE_DESH)
+        tag(GalacticraftTags.Items.PLATES_DESH)
                 .add(GalacticraftItemIds.COMPRESSED_DESH);
-        tag(GalacticraftTags.Items.PLATE_IRON)
+        tag(GalacticraftTags.Items.PLATES_IRON)
                 .add(GalacticraftItemIds.COMPRESSED_IRON);
-        tag(GalacticraftTags.Items.PLATE_METEORIC_IRON)
+        tag(GalacticraftTags.Items.PLATES_METEORIC_IRON)
                 .add(GalacticraftItemIds.COMPRESSED_METEORIC_IRON);
-        tag(GalacticraftTags.Items.PLATE_TIN)
+        tag(GalacticraftTags.Items.PLATES_TIN)
                 .add(GalacticraftItemIds.COMPRESSED_TIN);
-        tag(GalacticraftTags.Items.PLATE_TITANIUM)
+        tag(GalacticraftTags.Items.PLATES_TITANIUM)
                 .add(GalacticraftItemIds.COMPRESSED_TITANIUM);
-        tag(GalacticraftTags.Items.PLATE_STEEL)
+        tag(GalacticraftTags.Items.PLATES_STEEL)
                 .add(GalacticraftItemIds.COMPRESSED_STEEL);
-        tag(GalacticraftTags.Items.PLATE_HEAVY_DUTY)
+        tag(GalacticraftTags.Items.PLATES_HEAVY_DUTY)
                 .add(GalacticraftItemIds.HEAVY_DUTY_PLATE);
-        tag(GalacticraftTags.Items.PLATE_HEAVY_DUTY_2)
+        tag(GalacticraftTags.Items.PLATES_HEAVY_DUTY_2)
                 .add(GalacticraftItemIds.T2_HEAVY_DUTY_PLATE);
-        tag(GalacticraftTags.Items.PLATE_HEAVY_DUTY_3)
+        tag(GalacticraftTags.Items.PLATES_HEAVY_DUTY_3)
                 .add(GalacticraftItemIds.T3_HEAVY_DUTY_PLATE);
         tag(GalacticraftTags.Items.RAW_MATERIALS_ALUMINUM)
                 .add(GalacticraftItemIds.RAW_ALUMINUM);
@@ -208,6 +213,8 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
                 .add(GalacticraftItemIds.CHEESE_CHUNK);
         tag(GalacticraftTags.Items.RAW_MATERIALS_DESH)
                 .add(GalacticraftItemIds.RAW_DESH);
+        tag(Tags.Items.RAW_MATERIALS_IRON)
+                .add(GalacticraftItemIds.IRON_SHARD);
         tag(GalacticraftTags.Items.RAW_MATERIALS_LEAD)
                 .add(GalacticraftItemIds.RAW_LEAD);
         tag(GalacticraftTags.Items.RAW_MATERIALS_IRIDIUM)
@@ -219,7 +226,8 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
         tag(GalacticraftTags.Items.RAW_MATERIALS_TIN)
                 .add(GalacticraftItemIds.RAW_TIN);
         tag(GalacticraftTags.Items.RAW_MATERIALS_TITANIUM)
-                .add(GalacticraftItemIds.RAW_TITANIUM);
+                .add(GalacticraftItemIds.RAW_TITANIUM)
+                .add(GalacticraftItemIds.TITANIUM_SHARD);
         tag(GalacticraftTags.Items.REPAIRS_DESH_ARMOR)
                 .addTag(GalacticraftTags.Items.INGOTS_DESH);
         tag(GalacticraftTags.Items.REPAIRS_STEEL_ARMOR)
@@ -246,8 +254,8 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
                 .add(GalacticraftItemIds.ROCKET_NOSE_CONE)
                 .add(GalacticraftItemIds.HEAVY_NOSE_CONE);
         tag(GalacticraftTags.Items.VEHICLE_INGREDIENT_FIN)
-                .add(GalacticraftItemIds.ROCKET_FIN)
-                .add(GalacticraftItemIds.HEAVY_FIN);
+                .add(GalacticraftItemIds.ROCKET_FINS)
+                .add(GalacticraftItemIds.HEAVY_ROCKET_FINS);
         tag(GalacticraftTags.Items.VEHICLE_INGREDIENT_ENGINE)
                 .add(GalacticraftItemIds.ROCKET_ENGINE)
                 .add(GalacticraftItemIds.HEAVY_ROCKET_ENGINE);

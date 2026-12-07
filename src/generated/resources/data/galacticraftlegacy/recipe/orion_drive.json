@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "#c:ores/diamond",
+    "B": "#c:ores/lapis",
+    "C": "#c:ores/gold",
+    "D": "#c:ores/redstone",
+    "E": "#c:ores/coal",
+    "F": "#galacticraftlegacy:ores/cheese",
+    "G": "#galacticraftlegacy:ores/desh",
+    "H": "#galacticraftlegacy:ores/ilmenite",
+    "O": "galacticraftlegacy:beam_core"
+  },
+  "pattern": [
+    "ABC",
+    "DEF",
+    "GHO"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:orion_drive"
+  }
+}

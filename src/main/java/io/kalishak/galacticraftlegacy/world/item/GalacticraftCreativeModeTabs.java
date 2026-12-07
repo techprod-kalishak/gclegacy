@@ -93,7 +93,7 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.ROCKET_BOOSTER);
         output.accept(GalacticraftItems.HEAVY_DUTY_PLATE);
         output.accept(GalacticraftItems.ROCKET_NOSE_CONE);
-        output.accept(GalacticraftItems.ROCKET_FIN);
+        output.accept(GalacticraftItems.ROCKET_FINS);
         output.accept(GalacticraftItems.CANVAS);
         output.accept(GalacticraftItems.BUGGY_WHEEL);
         output.accept(GalacticraftItems.BUGGY_SEAT);
@@ -127,6 +127,18 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.DUNGEON_LOCATOR);
         output.accept(GalacticraftItems.FRAGMENTED_CARBON);
         GalacticraftItems.SLIMELING_BAGS.forEach(output::accept);
+        output.accept(GalacticraftItems.FLUID_MANIPULATOR);
+        output.accept(GalacticraftItems.HEAVY_ROCKET_ENGINE);
+        output.accept(GalacticraftItems.HEAVY_ROCKET_FINS);
+        output.accept(GalacticraftItems.IRON_SHARD);
+        output.accept(GalacticraftItems.TITANIUM_SHARD);
+        output.accept(GalacticraftItems.THERMAL_CLOTH);
+        output.accept(GalacticraftItems.BEAM_CORE);
+        output.accept(GalacticraftItems.TITANIUM_DUST);
+        output.accept(GalacticraftItems.ATMOSPHERIC_VALVE);
+        output.accept(GalacticraftItems.HEAVY_NOSE_CONE);
+        output.accept(GalacticraftItems.ORION_DRIVE);
+        output.accept(GalacticraftItems.ISOTHERMAL_FABRIC);
         output.accept(GalacticraftItems.RAW_DESH);
         output.accept(GalacticraftItems.DESH_STICK);
         output.accept(GalacticraftItems.SOLAR_DUST);

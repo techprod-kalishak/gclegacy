@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "M": "#c:ingots/iridium",
+    "S": "#c:slime_balls",
+    "W": "galacticraftlegacy:advanced_wafer",
+    "X": "galacticraftlegacy:oxygen_fan"
+  },
+  "pattern": [
+    "MXM",
+    "SWS",
+    "MXM"
+  ],
+  "result": {
+    "id": "galacticraftlegacy:fluid_manipulator"
+  }
+}
