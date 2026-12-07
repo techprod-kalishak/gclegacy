@@ -142,6 +142,7 @@ public final class GalacticraftTags {
         public static final TagKey<EntityType<?>> BYPASSES_CELESTIAL_GRAVITY = tagKey(Registries.ENTITY_TYPE, "bypasses_celestial_gravity");
         public static final TagKey<EntityType<?>> CAN_EQUIP_GEAR = tagKey(Registries.ENTITY_TYPE, "can_equip_gear");
         public static final TagKey<EntityType<?>> CAN_EQUIP_PARACHUTE = tagKey(Registries.ENTITY_TYPE, "can_equip_parachute");
+        public static final TagKey<EntityType<?>> CAN_EQUIP_SLIMELING_BAG = tagKey(Registries.ENTITY_TYPE, "can_equip_slimeling_bag");
         public static final TagKey<EntityType<?>> SPACE_MOB = tagKey(Registries.ENTITY_TYPE, "space_mob");
     }
 

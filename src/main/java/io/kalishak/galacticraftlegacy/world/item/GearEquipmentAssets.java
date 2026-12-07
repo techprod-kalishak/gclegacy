@@ -26,4 +26,5 @@ public final class GearEquipmentAssets {
     public static final ResourceKey<EquipmentAsset> MEDIUM_TANK = key(EquipmentAssets.ROOT_ID,  "medium_oxygen_tank");
     public static final ResourceKey<EquipmentAsset> HEAVY_TANK = key(EquipmentAssets.ROOT_ID,  "heavy_oxygen_tank");
     public static final ColorCollection<ResourceKey<EquipmentAsset>> PARACHUTES = ColorCollection.prefixWithColor(ColorCollection.create("parachute")).map(id -> key(EquipmentAssets.ROOT_ID, id));
+    public static final ColorCollection<ResourceKey<EquipmentAsset>> SLIMELING_BAGS = ColorCollection.prefixWithColor(ColorCollection.create("slimelibg_bag")).map(id -> key(EquipmentAssets.ROOT_ID, id));
 }

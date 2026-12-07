@@ -204,10 +204,10 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Flag Item 
 - [ ] Pre-Launch Checklist 
 - [x] Dungeon Locator 
-- [ ] Fragmented Carbon 
+- [x] Fragmented Carbon 
 - [x] (Raw) Unrefined Desh 
 - [x] Desh Stick 
-- [ ] Slimeling Inventory Bag 
+- [x] Slimeling Inventory Bag (Layer will be added along Slimeling)
 - [ ] Fluid manipulator 
 - [ ] Grapple Gun 
 - [ ] Astro Miner 

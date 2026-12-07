@@ -36,17 +36,25 @@ import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFlu
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -82,7 +90,8 @@ public final class GalacticraftItems {
                             new ItemWithDescription(
                                     GalacticraftComponents.FREQUENCY_MODULE_DESC.asString(),
                                     0,
-                                    Optional.of(Style.EMPTY.applyFormat(ChatFormatting.AQUA))
+                                    Optional.of(Style.EMPTY.applyFormat(ChatFormatting.AQUA)),
+                                    true
                             )
                     )
     );
@@ -226,6 +235,38 @@ public final class GalacticraftItems {
             GalacticraftItemIds.DUNGEON_LOCATOR,
             StructureFinderItem::new,
             properties -> properties.stacksTo(1)
+    );
+    public static final DeferredItem<Item> FRAGMENTED_CARBON = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.FRAGMENTED_CARBON,
+            properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)
+    );
+    public static final ColorCollection<DeferredItem<Item>> SLIMELING_BAGS = REGISTRY.registerColoredItems(
+            GalacticraftItemIds.SLIMELING_BAGS,
+            Item::new,
+            dyeColor -> {
+                HolderGetter<EntityType<?>> entityGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.ENTITY_TYPE);
+                return new Item.Properties()
+                        .attributes(ItemAttributeModifiers.builder()
+                                .add(
+                                        Attributes.FOLLOW_RANGE,
+                                        new AttributeModifier(Constants.id("slimeling_follow_range"), 10.0D, AttributeModifier.Operation.ADD_VALUE),
+                                        EquipmentSlotGroup.BODY
+                                )
+                                .build()
+                        )
+                        .component(
+                                DataComponents.EQUIPPABLE,
+                                Equippable.builder(EquipmentSlot.BODY)
+                                        .setEquipSound(SoundEvents.HARNESS_EQUIP)
+                                        .setAsset(GearEquipmentAssets.SLIMELING_BAGS.pick(dyeColor))
+                                        .setAllowedEntities(entityGetter.getOrThrow(GalacticraftTags.EntityTypes.CAN_EQUIP_SLIMELING_BAG))
+                                        .setDamageOnHurt(false)
+                                        .setCanBeSheared(true)
+                                        .setShearingSound(SoundEvents.LLAMA_CARPET_UNEQUIP)
+                                        .build()
+                        )
+                        .stacksTo(1);
+            }
     );
     public static final DeferredItem<Item> ALUMINUM_INGOT = REGISTRY.registerSimpleItem(GalacticraftItemIds.ALUMINUM_INGOT);
     public static final DeferredItem<Item> RAW_ALUMINUM = REGISTRY.registerSimpleItem(GalacticraftItemIds.RAW_ALUMINUM);
@@ -471,7 +512,7 @@ public final class GalacticraftItems {
             GalacticraftItemIds.CHEESEBURGER,
             properties -> properties
                     .food(GalacticraftFoods.CHEESEBURGER)
-                    .component(GalacticraftDataComponents.ITEM_WITH_DESCRIPTION, new ItemWithDescription("item.galacticraftlegacy.cheeseburger.desc", 0, Optional.of(Style.EMPTY.withColor(TextColor.GREEN))))
+                    .component(GalacticraftDataComponents.ITEM_WITH_DESCRIPTION, new ItemWithDescription("item.galacticraftlegacy.cheeseburger.desc", 0, Optional.of(Style.EMPTY.withColor(TextColor.GREEN)), true))
     );
     public static final DeferredItem<Item> MOON_DUNGEON_KEY = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.MOON_DUNGEON_KEY,

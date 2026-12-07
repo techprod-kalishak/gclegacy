@@ -31,16 +31,18 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public record ItemWithDescription(String translationKey, int energyPerTick, Optional<Style> style) implements TooltipProvider {
+public record ItemWithDescription(String translationKey, int energyPerTick, Optional<Style> style, boolean alwaysVisible) implements TooltipProvider {
     public static final Codec<ItemWithDescription> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("translation_key").forGetter(ItemWithDescription::translationKey),
             Codec.INT.optionalFieldOf("energy_per_tick", 0).forGetter(ItemWithDescription::energyPerTick),
-            Style.Serializer.CODEC.optionalFieldOf("style").forGetter(ItemWithDescription::style)
+            Style.Serializer.CODEC.optionalFieldOf("style").forGetter(ItemWithDescription::style),
+            Codec.BOOL.optionalFieldOf("always_visible", false).forGetter(ItemWithDescription::alwaysVisible)
     ).apply(instance, ItemWithDescription::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, ItemWithDescription> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, ItemWithDescription::translationKey,
             ByteBufCodecs.INT, ItemWithDescription::energyPerTick,
             Style.Serializer.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs::optional), ItemWithDescription::style,
+            ByteBufCodecs.BOOL, ItemWithDescription::alwaysVisible,
             ItemWithDescription::new
     );
 
@@ -49,7 +51,7 @@ public record ItemWithDescription(String translationKey, int energyPerTick, Opti
     }
 
     public ItemWithDescription(String translationKey) {
-        this(translationKey, 0, Optional.empty());
+        this(translationKey, 0, Optional.empty(), false);
     }
 
     @Override
@@ -62,7 +64,7 @@ public record ItemWithDescription(String translationKey, int energyPerTick, Opti
             );
         }
 
-        if (!flag.hasShiftDown()) {
+        if (!this.alwaysVisible && !flag.hasShiftDown()) {
             tooltipAdder.accept(GalacticraftComponents.TOOLTIP_MORE.translated());
         } else {
             tooltipAdder.accept(Component.translatable(this.translationKey).withStyle(this.style.orElse(Style.EMPTY.applyFormat(ChatFormatting.GRAY))));

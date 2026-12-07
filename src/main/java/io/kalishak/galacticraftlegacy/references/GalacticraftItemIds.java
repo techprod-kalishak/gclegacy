@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ColorCollection;
 
+@SuppressWarnings("unused")
 public class GalacticraftItemIds {
     public static final ResourceKey<Item> OXYGEN_MASK = create("oxygen_mask");
     public static final ResourceKey<Item> OXYGEN_GEAR = create("oxygen_gear");
@@ -79,7 +80,7 @@ public class GalacticraftItemIds {
     public static final ResourceKey<Item> FRAGMENTED_CARBON = create("fragmented_carbon");
     public static final ResourceKey<Item> RAW_DESH = create("raw_desh");
     public static final ResourceKey<Item> DESH_STICK = create("desh_stick");
-    public static final ResourceKey<Item> SLIMELING_INVENTORY_BAG = create("slimeling_bag");
+    public static final ColorCollection<ResourceKey<Item>> SLIMELING_BAGS = createColors("slimeling_bag");
     public static final ResourceKey<Item> FLUID_MANIPULATOR = create("fluid_manipulator");
     public static final ResourceKey<Item> GRAPPLE_GUN = create("grapple_gun");
     public static final ResourceKey<Item> ASTRO_MINER = create("astro_miner");

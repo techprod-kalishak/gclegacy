@@ -179,6 +179,8 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.SENSOR_LENS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.SENSOR_GLASSES.get(), ModelTemplates.FLAT_ITEM);
         itemModels.createDungeonLocator(GalacticraftItems.DUNGEON_LOCATOR.get());
+        itemModels.generateFlatItem(GalacticraftItems.FRAGMENTED_CARBON.get(), ModelTemplates.FLAT_ITEM);
+        GalacticraftItems.SLIMELING_BAGS.forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         itemModels.generateFlatItem(GalacticraftItems.RAW_ALUMINUM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.ALUMINUM_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.RAW_TIN.get(), ModelTemplates.FLAT_ITEM);

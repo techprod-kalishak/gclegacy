@@ -605,6 +605,10 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
                 .unlockedBy(getHasName(Items.BEEF), has(Items.BEEF))
                 .save(this.output);
+        ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.MISC, GalacticraftItems.FRAGMENTED_CARBON, 8)
+                .requires(Items.COAL)
+                .unlockedBy(getHasName(Items.COAL), has(Items.COAL))
+                .save(this.output);
     }
 
     private void buildCookingRecipes() {
@@ -789,6 +793,16 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(GalacticraftItems.VENUS_QUARTZ_ORE), RecipeCategory.MISC, CookingBookCategory.MISC, Items.QUARTZ, 0.2F, 100)
                 .unlockedBy(getHasName(GalacticraftItems.VENUS_QUARTZ_ORE), has(GalacticraftItems.VENUS_QUARTZ_ORE))
                 .save(this.output, Constants.key(Registries.RECIPE, getBlastingRecipeName(Items.QUARTZ)));
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(GalacticraftItems.RAW_GROUND_BEEF), RecipeCategory.FOOD, CookingBookCategory.FOOD, GalacticraftItems.BEEF_PATTY, 0.1F, 200)
+                .unlockedBy(getHasName(GalacticraftItems.RAW_GROUND_BEEF), has(GalacticraftItems.RAW_GROUND_BEEF))
+                .save(this.output, Constants.key(Registries.RECIPE, getSmeltingRecipeName(GalacticraftItems.BEEF_PATTY)));
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(GalacticraftItems.RAW_GROUND_BEEF), RecipeCategory.FOOD, GalacticraftItems.BEEF_PATTY, 0.1F, 100)
+                .unlockedBy(getHasName(GalacticraftItems.RAW_GROUND_BEEF), has(GalacticraftItems.RAW_GROUND_BEEF))
+                .save(this.output, Constants.key(Registries.RECIPE, getItemName(GalacticraftItems.BEEF_PATTY) + "_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(GalacticraftItems.RAW_GROUND_BEEF), RecipeCategory.FOOD, GalacticraftItems.BEEF_PATTY, 0.1F, 100)
+                .unlockedBy(getHasName(GalacticraftItems.RAW_GROUND_BEEF), has(GalacticraftItems.RAW_GROUND_BEEF))
+                .save(this.output, Constants.key(Registries.RECIPE, getItemName(GalacticraftItems.BEEF_PATTY) + "_from_campfire"));
     }
 
     private void buildFabricatorRecipes() {

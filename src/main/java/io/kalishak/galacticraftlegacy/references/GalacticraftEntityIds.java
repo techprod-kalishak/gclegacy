@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 
+@SuppressWarnings("unused")
 public class GalacticraftEntityIds {
     public static final ResourceKey<EntityType<?>> ENTRY_POD = create("entry_pod");
     public static final ResourceKey<EntityType<?>> FALLING_PARACHEST = create("falling_parachest");

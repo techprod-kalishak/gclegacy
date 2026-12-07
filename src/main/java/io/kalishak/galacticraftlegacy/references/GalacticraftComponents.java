@@ -18,6 +18,7 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
+@SuppressWarnings("unused")
 public class GalacticraftComponents {
     //Non-translated
     public static final MutableComponent SPACE_STATION_SSINVITE = Component.literal("/ssinvite").withStyle(ChatFormatting.AQUA);

@@ -15,6 +15,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityTypeIds;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -24,7 +25,7 @@ public class GalacticraftEntityTypeTagsProvider extends EntityTypeTagsProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider registries) {
+    protected void addTags(HolderLookup.@NonNull Provider registries) {
         tag(GalacticraftTags.EntityTypes.BYPASSES_CELESTIAL_GRAVITY)
                 .add(EntityTypeIds.SULFUR_CUBE)
                 .add(GalacticraftEntityIds.SKELETON_BOSS);
@@ -34,6 +35,8 @@ public class GalacticraftEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 .add(EntityTypeIds.PLAYER)
                 .add(EntityTypeIds.SKELETON)
                 .add(EntityTypeIds.ZOMBIE);
+        tag(GalacticraftTags.EntityTypes.CAN_EQUIP_SLIMELING_BAG)
+                .addOptional(GalacticraftEntityIds.SLIMELING);
         tag(EntityTypeTags.ARTHROPOD)
                 .add(GalacticraftEntityIds.EVOLVED_SPIDER);
         tag(EntityTypeTags.BURN_IN_DAYLIGHT)

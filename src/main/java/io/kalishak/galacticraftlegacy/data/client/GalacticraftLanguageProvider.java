@@ -335,6 +335,8 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.INFINITE_BATTERY, "Battery");
         addItem(GalacticraftItems.FREQUENCY_MODULE, "Frequency Module");
         addItem(GalacticraftItems.DUNGEON_LOCATOR, "Dungeon Locator");
+        addItem(GalacticraftItems.FRAGMENTED_CARBON, "Fragmented Carbon");
+        addColorCollection(GalacticraftItemIds.SLIMELING_BAGS, ResourceKey::identifier, "item");
         addItem(GalacticraftItems.THERMAL_CLOTH, "Thermal Cloth");
         addItem(GalacticraftItems.ISOTHERMAL_FABRIC, "Isothermal Fabric");
         addItem(GalacticraftItems.THERMAL_PADDING_HELM, "Thermal Padding Helm");

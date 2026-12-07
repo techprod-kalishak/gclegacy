@@ -12,6 +12,7 @@ import net.minecraft.references.BlockItemId;
 import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
 
+@SuppressWarnings("unused")
 public final class GalacticraftBlockItemIds {
     public static final BlockItemId UNLIT_TORCH = create("unlit_torch");
     public static final BlockItemId UNLIT_WALL_TORCH = create("unlit_wall_torch");
@@ -19,7 +20,6 @@ public final class GalacticraftBlockItemIds {
     public static final BlockItemId UNLIT_COPPER_WALL_TORCH = create("unlit_copper_wall_torch");
     public static final BlockItemId UNLIT_LANTERN = create("unlit_lantern");
     public static final WeatheringCopperCollection<BlockItemId> UNLIT_COPPER_LANTERN = createWeatheringCopper("unlit_copper_lantern");
-    public static final BlockItemId UNLIT_WAXED_COPPER_LANTERN = create("unlit_waxed_copper_lantern");
     public static final BlockItemId LANDING_PAD = create("landing_pad");
     public static final BlockItemId FUELING_PAD = create("fueling_pad");
     public static final BlockItemId OXYGEN_BUBBLE_DISTRIBUTOR = create("oxygen_bubble_distributor");

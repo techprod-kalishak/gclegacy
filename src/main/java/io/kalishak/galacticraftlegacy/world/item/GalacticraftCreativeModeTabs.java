@@ -125,6 +125,8 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.FLAG);
         //flag(output, itemDisplayParameters.holders().lookupOrThrow(GalacticraftRegistries.Keys.FLAG_MATERIAL));
         output.accept(GalacticraftItems.DUNGEON_LOCATOR);
+        output.accept(GalacticraftItems.FRAGMENTED_CARBON);
+        GalacticraftItems.SLIMELING_BAGS.forEach(output::accept);
         output.accept(GalacticraftItems.RAW_DESH);
         output.accept(GalacticraftItems.DESH_STICK);
         output.accept(GalacticraftItems.SOLAR_DUST);
