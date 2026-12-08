@@ -44,7 +44,8 @@ public class GalacticraftComponents {
     public static final KeyComponent CREATIVE_MODE_TAB_ITEMS = KeyComponent.direct("itemGroup.galacticraftlegacy.items");
     public static final KeyComponent CREATIVE_MODE_TAB_BLOCKS = KeyComponent.direct("itemGroup.galacticraftlegacy.blocks");
     public static final KeyComponent CREATIVE_ONLY = KeyComponent.direct("item.galacticraftlegacy.creative_only", ChatFormatting.RED);
-    public static final KeyComponent INFINITE = KeyComponent.direct("item.galacticraftlegacy.infinite", ChatFormatting.GREEN);
+    public static final KeyComponent INFINITE = KeyComponent.direct("item.galacticraftlegacy.infinite", ChatFormatting.DARK_GREEN);
+    public static final KeyComponent ATOMIC_BATTERY_DESCRIPTION = KeyComponent.direct("item.galacticraftlegacy.atomic_battery.desc", ChatFormatting.GOLD);
     public static final KeyComponent TOOLTIP_BATTERY = KeyComponent.direct("item.galacticraftlegacy.battery.tooltip", ChatFormatting.GRAY);
     public static final KeyComponent TOOLTIP_TANK = KeyComponent.direct("item.galacticraftlegacy.tank.tooltip");
     public static final KeyComponent TOOLTIP_BATTERY_SLOT = KeyComponent.direct("container.galacticraftlegacy.battery_slot.tooltip", ChatFormatting.GRAY);

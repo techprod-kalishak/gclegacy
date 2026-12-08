@@ -8,8 +8,8 @@
 package io.kalishak.galacticraftlegacy.world.item.component;
 
 import io.kalishak.galacticraftlegacy.config.ClientConfig;
-import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.config.values.EnergyUnit;
+import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.references.GalacticraftComponents;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
@@ -22,7 +22,7 @@ import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EmptyEnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler;
-import net.neoforged.neoforge.transfer.energy.VoidingEnergyHandler;
+import net.neoforged.neoforge.transfer.energy.LimitingEnergyHandler;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -60,7 +60,7 @@ public interface ItemAccessEnergyUtils extends TooltipProvider {
     static void addTooltip(@NonNull EnergyHandler energyHandler, Supplier<EnergyUnit> energyUnit, Consumer<Component> tooltipAdder) {
         if (energyHandler instanceof InfiniteEnergyHandler) {
             GalacticraftComponents.infinite(tooltipAdder);
-        } else {
+        } else if (!(energyHandler instanceof LimitingEnergyHandler)) {
             Constants.energy(energyHandler.getAmountAsInt(), energyHandler.getCapacityAsInt(), energyUnit, tooltipAdder);
         }
     }

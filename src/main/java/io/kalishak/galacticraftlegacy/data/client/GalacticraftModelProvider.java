@@ -319,9 +319,11 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.BUGGY_WHEEL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.BUGGY_STORAGE_BOX.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.ORION_DRIVE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.RADIOISOTOPE_CORE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.SOLAR_DUST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.SOLAR_ARRAY_WAFER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.SOLAR_ARRAY_PANEL.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.ATOMIC_BATTERY.get(), ModelTemplates.FLAT_ITEM);
         itemModels.createVehicleLike(GalacticraftItems.TIER_1_ROCKET.get(), new Tier1RocketSpecialRenderer.Unbaked());
         itemModels.createVehicleLike(GalacticraftItems.BUGGY.get(), new BuggySpecialRenderer.Unbaked());
         itemModels.createVehicleLike(GalacticraftItems.TIER_2_ROCKET.get(), new Tier2RocketSpecialRenderer.Unbaked());

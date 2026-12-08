@@ -221,13 +221,13 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Atmospheric Valve 
 - [x] Heavy Nose Cone 
 - [x] Orion Drive 
-- [ ] Strange Seeds 
-- [ ] Radioisotope Core 
+- [ ] Strange Seeds ? 
+- [x] Radioisotope Core 
 - [x] Isothermal Fabric 
 - [x] Solar Dust 
 - [x] Solar Array Panel 
 - [x] Solar Array Wafer 
-- [ ] Atomic Battery 
+- [x] Atomic Battery 
 - [x] Dungeon Keys 
 - [x] Oil Bucket 
 - [x] Fuel Bucket 
@@ -259,7 +259,7 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Wrench 
 - [x] Heavy Duty Tools 
 - [x] Desh Tools 
-- [x] Sticky Desh Pickaxe 
+- [ ] Sticky Desh Pickaxe 
 - [x] Titanium Tools 
 - [ ] Volcanic Pickaxe
 

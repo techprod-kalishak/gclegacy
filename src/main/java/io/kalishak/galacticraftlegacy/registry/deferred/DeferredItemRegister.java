@@ -8,7 +8,7 @@
 package io.kalishak.galacticraftlegacy.registry.deferred;
 
 import io.kalishak.galacticraftlegacy.references.Constants;
-import io.kalishak.galacticraftlegacy.world.item.component.ItemWithDescription;
+import io.kalishak.galacticraftlegacy.world.item.component.ItemDescription;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -75,7 +75,7 @@ public class DeferredItemRegister extends DeferredRegister.Items {
     public DeferredItem<BlockItem> registerSimpleBlockItemWithDescription(Holder<Block> block, Supplier<Item.Properties> properties) {
         Identifier id = block.unwrapKey().orElseThrow().identifier();
 
-        return registerSimpleBlockItem(id.getPath(), block::value, ItemWithDescription.withDescription(properties, id));
+        return registerSimpleBlockItem(id.getPath(), block::value, ItemDescription.withDescription(properties, id));
     }
 
     public DeferredItem<BlockItem> registerSimpleBlockItemWithDescription(Holder<Block> block) {
@@ -85,15 +85,15 @@ public class DeferredItemRegister extends DeferredRegister.Items {
     public <I extends BlockItem> DeferredItem<I> registerBlockItemWithDescription(Holder<Block> block, BiFunction<Block, Item.Properties, I> getter, Supplier<Item.Properties> properties) {
         Identifier id = block.unwrapKey().orElseThrow().identifier();
 
-        return registerBlockItem(block, getter, ItemWithDescription.withDescription(properties, id));
+        return registerBlockItem(block, getter, ItemDescription.withDescription(properties, id));
     }
 
     public <I extends Item> DeferredItem<I> registerItemWithDescription(ResourceKey<Item> name, Function<Item.Properties, ? extends I> getter, Supplier<Item.Properties> properties) {
-        return registerItem(name, getter, ItemWithDescription.withDescription(properties, name.identifier()));
+        return registerItem(name, getter, ItemDescription.withDescription(properties, name.identifier()));
     }
 
     public DeferredItem<Item> registerSimpleItemWithDescription(ResourceKey<Item> name, Supplier<Item.Properties> properties) {
-        return registerSimpleItem(name, ItemWithDescription.withDescription(properties, name.identifier()));
+        return registerSimpleItem(name, ItemDescription.withDescription(properties, name.identifier()));
     }
 
     public DeferredItem<Item> registerSimpleItemWithDescription(ResourceKey<Item> name, UnaryOperator<Item.Properties> properties) {

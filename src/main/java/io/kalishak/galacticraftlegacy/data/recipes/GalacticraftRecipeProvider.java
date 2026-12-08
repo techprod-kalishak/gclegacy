@@ -656,6 +656,14 @@ public class GalacticraftRecipeProvider extends RecipeProvider {
                 .pattern(" X ")
                 .unlockedBy(getHasName(GalacticraftItems.OXYGEN_VENT), has(GalacticraftItems.OXYGEN_VENT)) //change to liquifier
                 .save(this.output);
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, GalacticraftItems.ATOMIC_BATTERY)
+                .define('X', GalacticraftTags.Items.INGOTS_LEAD)
+                .define('Y', GalacticraftItems.RADIOISOTOPE_CORE)
+                .pattern("XXX")
+                .pattern("XYX")
+                .pattern("XXX")
+                .unlockedBy(getHasName(GalacticraftItems.RADIOISOTOPE_CORE), has(GalacticraftItems.RADIOISOTOPE_CORE))
+                .save(this.output);
     }
 
     private void buildCookingRecipes() {

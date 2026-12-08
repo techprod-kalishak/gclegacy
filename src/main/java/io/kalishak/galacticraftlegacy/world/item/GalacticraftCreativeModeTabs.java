@@ -138,12 +138,14 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.ATMOSPHERIC_VALVE);
         output.accept(GalacticraftItems.HEAVY_NOSE_CONE);
         output.accept(GalacticraftItems.ORION_DRIVE);
+        output.accept(GalacticraftItems.RADIOISOTOPE_CORE);
         output.accept(GalacticraftItems.ISOTHERMAL_FABRIC);
         output.accept(GalacticraftItems.RAW_DESH);
         output.accept(GalacticraftItems.DESH_STICK);
         output.accept(GalacticraftItems.SOLAR_DUST);
-        output.accept(GalacticraftItems.SOLAR_ARRAY_WAFER);
         output.accept(GalacticraftItems.SOLAR_ARRAY_PANEL);
+        output.accept(GalacticraftItems.SOLAR_ARRAY_WAFER);
+        output.accept(GalacticraftItems.ATOMIC_BATTERY);
         output.accept(GalacticraftItems.OIL_BUCKET);
         output.accept(GalacticraftItems.FUEL_BUCKET);
         output.accept(GalacticraftItems.BACTERIAL_SLUDGE_BUCKET);

@@ -31,26 +31,26 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public record ItemWithDescription(String translationKey, int energyPerTick, Optional<Style> style, boolean alwaysVisible) implements TooltipProvider {
-    public static final Codec<ItemWithDescription> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.STRING.fieldOf("translation_key").forGetter(ItemWithDescription::translationKey),
-            Codec.INT.optionalFieldOf("energy_per_tick", 0).forGetter(ItemWithDescription::energyPerTick),
-            Style.Serializer.CODEC.optionalFieldOf("style").forGetter(ItemWithDescription::style),
-            Codec.BOOL.optionalFieldOf("always_visible", false).forGetter(ItemWithDescription::alwaysVisible)
-    ).apply(instance, ItemWithDescription::new));
-    public static final StreamCodec<RegistryFriendlyByteBuf, ItemWithDescription> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.STRING_UTF8, ItemWithDescription::translationKey,
-            ByteBufCodecs.INT, ItemWithDescription::energyPerTick,
-            Style.Serializer.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs::optional), ItemWithDescription::style,
-            ByteBufCodecs.BOOL, ItemWithDescription::alwaysVisible,
-            ItemWithDescription::new
+public record ItemDescription(String translationKey, int energyPerTick, Optional<Style> style, boolean alwaysVisible) implements TooltipProvider {
+    public static final Codec<ItemDescription> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.STRING.fieldOf("translation_key").forGetter(ItemDescription::translationKey),
+            Codec.INT.optionalFieldOf("energy_per_tick", 0).forGetter(ItemDescription::energyPerTick),
+            Style.Serializer.CODEC.optionalFieldOf("style").forGetter(ItemDescription::style),
+            Codec.BOOL.optionalFieldOf("always_visible", false).forGetter(ItemDescription::alwaysVisible)
+    ).apply(instance, ItemDescription::new));
+    public static final StreamCodec<RegistryFriendlyByteBuf, ItemDescription> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.STRING_UTF8, ItemDescription::translationKey,
+            ByteBufCodecs.INT, ItemDescription::energyPerTick,
+            Style.Serializer.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs::optional), ItemDescription::style,
+            ByteBufCodecs.BOOL, ItemDescription::alwaysVisible,
+            ItemDescription::new
     );
 
     public static Supplier<Item.Properties> withDescription(Supplier<Item.Properties> properties, Identifier id) {
-        return () -> properties.get().component(GalacticraftDataComponents.ITEM_WITH_DESCRIPTION, new ItemWithDescription(id.toLanguageKey("item", "desc")));
+        return () -> properties.get().component(GalacticraftDataComponents.ITEM_DESCRIPTION, new ItemDescription(id.toLanguageKey("item", "desc")));
     }
 
-    public ItemWithDescription(String translationKey) {
+    public ItemDescription(String translationKey) {
         this(translationKey, 0, Optional.empty(), false);
     }
 

@@ -93,9 +93,13 @@ public final class GalacticraftDataComponents {
             "hot_content",
             builder -> builder.persistent(HotContent.CODEC).networkSynchronized(HotContent.STREAM_CODEC)
     );
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemWithDescription>> ITEM_WITH_DESCRIPTION = REGISTRY.registerComponentType(
-            "item_with_description",
-            builder -> builder.persistent(ItemWithDescription.CODEC).networkSynchronized(ItemWithDescription.STREAM_CODEC).cacheEncoding()
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemDescription>> ITEM_DESCRIPTION = REGISTRY.registerComponentType(
+            "item_description",
+            builder -> builder.persistent(ItemDescription.CODEC).networkSynchronized(ItemDescription.STREAM_CODEC).cacheEncoding()
+    );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<AdvancedItemDescription>> ADVANCED_ITEM_DESCRIPTION = REGISTRY.registerComponentType(
+            "advanced_item_description",
+            builder -> builder.persistent(AdvancedItemDescription.CODEC).networkSynchronized(AdvancedItemDescription.STREAM_CODEC).cacheEncoding()
     );
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<KeyLock>> KEY_LOCK = REGISTRY.registerComponentType(
             "key_lock",
@@ -179,7 +183,7 @@ public final class GalacticraftDataComponents {
     @SubscribeEvent
     public static void appendComponentTooltip(RegisterTooltipAppendersEvent event) {
         appendIfPresent(event::registerAppender, TooltipLocation.HEAD, GalacticraftDataComponents.PLAYER_OWNABLE);
-        appendIfPresent(event::registerAppender, TooltipLocation.TAIL, GalacticraftDataComponents.ITEM_WITH_DESCRIPTION);
+        appendIfPresent(event::registerAppender, TooltipLocation.TAIL, GalacticraftDataComponents.ITEM_DESCRIPTION);
         appendIfPresent(event::registerAppender, TooltipLocation.HEAD, GalacticraftDataComponents.CRAFTING_MEMORY);
         appendIfPresent(event::registerAppender, TooltipLocation.HEAD, GalacticraftDataComponents.FLAG_DATA);
         appendIfPresent(event::registerAppender, TooltipLocation.HEAD, GalacticraftDataComponents.FLUID_TANK_CONTENTS);

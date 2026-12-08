@@ -18,6 +18,7 @@ import io.kalishak.galacticraftlegacy.references.GalacticraftComponents;
 import io.kalishak.galacticraftlegacy.references.GalacticraftItemIds;
 import io.kalishak.galacticraftlegacy.registry.BuiltinSchematicVariants;
 import io.kalishak.galacticraftlegacy.registry.deferred.DeferredItemRegister;
+import io.kalishak.galacticraftlegacy.transfer.capability.energy.InfiniteLimitedEnergyHandler;
 import io.kalishak.galacticraftlegacy.transfer.capability.fluid.ConditionalItemAccessFluidHandler;
 import io.kalishak.galacticraftlegacy.transfer.capability.fluid.ItemAccessFluidTank;
 import io.kalishak.galacticraftlegacy.world.entity.GalacticraftEntityTypes;
@@ -86,8 +87,8 @@ public final class GalacticraftItems {
             GearItem::new,
             () -> GearItem.simpleGear(GearEquipmentSlot.FREQUENCY_MODULE)
                     .component(
-                            GalacticraftDataComponents.ITEM_WITH_DESCRIPTION,
-                            new ItemWithDescription(
+                            GalacticraftDataComponents.ITEM_DESCRIPTION,
+                            new ItemDescription(
                                     GalacticraftComponents.FREQUENCY_MODULE_DESC.asString(),
                                     0,
                                     Optional.of(Style.EMPTY.applyFormat(ChatFormatting.AQUA)),
@@ -198,7 +199,7 @@ public final class GalacticraftItems {
                     )
                     .component(GalacticraftDataComponents.SHIELD_CONTROLLER, new ProtoShieldControllerData(300))
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
-                    .component(GalacticraftDataComponents.ITEM_WITH_DESCRIPTION, new ItemWithDescription(Constants.id("shield_controller").toLanguageKey("item", "desc")))
+                    .component(GalacticraftDataComponents.ITEM_DESCRIPTION, new ItemDescription(Constants.id("shield_controller").toLanguageKey("item", "desc")))
     );
     public static final DeferredItem<GearItem> SHIELD_CONTROLLER = REGISTRY.registerItemWithDescription(
             GalacticraftItemIds.SHIELD_CONTROLLER,
@@ -518,7 +519,7 @@ public final class GalacticraftItems {
             GalacticraftItemIds.CHEESEBURGER,
             properties -> properties
                     .food(GalacticraftFoods.CHEESEBURGER)
-                    .component(GalacticraftDataComponents.ITEM_WITH_DESCRIPTION, new ItemWithDescription("item.galacticraftlegacy.cheeseburger.desc", 0, Optional.of(Style.EMPTY.withColor(TextColor.GREEN)), true))
+                    .component(GalacticraftDataComponents.ITEM_DESCRIPTION, new ItemDescription("item.galacticraftlegacy.cheeseburger.desc", 0, Optional.of(Style.EMPTY.withColor(TextColor.GREEN)), true))
     );
     public static final DeferredItem<Item> MOON_DUNGEON_KEY = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.MOON_DUNGEON_KEY,
@@ -670,9 +671,23 @@ public final class GalacticraftItems {
     public static final DeferredItem<Item> BUGGY_WHEEL = REGISTRY.registerSimpleItem(GalacticraftItemIds.BUGGY_WHEEL, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> BUGGY_STORAGE_BOX = REGISTRY.registerSimpleItem(GalacticraftItemIds.BUGGY_STORAGE_BOX, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> ORION_DRIVE = REGISTRY.registerSimpleItem(GalacticraftItemIds.ORION_DRIVE);
+    public static final DeferredItem<Item> RADIOISOTOPE_CORE = REGISTRY.registerSimpleItem(GalacticraftItemIds.RADIOISOTOPE_CORE);
     public static final DeferredItem<Item> SOLAR_DUST = REGISTRY.registerSimpleItem(GalacticraftItemIds.SOLAR_DUST);
     public static final DeferredItem<Item> SOLAR_ARRAY_PANEL = REGISTRY.registerSimpleItem(GalacticraftItemIds.SOLAR_ARRAY_PANEL);
     public static final DeferredItem<Item> SOLAR_ARRAY_WAFER = REGISTRY.registerSimpleItem(GalacticraftItemIds.SOLAR_ARRAY_WAFER);
+    public static final DeferredItem<Item> ATOMIC_BATTERY = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.ATOMIC_BATTERY,
+            properties -> properties.stacksTo(1)
+                    .component(
+                            GalacticraftDataComponents.ADVANCED_ITEM_DESCRIPTION,
+                            new AdvancedItemDescription(
+                                    List.of(
+                                            GalacticraftComponents.INFINITE.translated(),
+                                            GalacticraftComponents.ATOMIC_BATTERY_DESCRIPTION.translated()
+                                    )
+                            )
+                    )
+    );
 
     public static final DeferredItem<VehicleItem> TIER_1_ROCKET = REGISTRY.registerItem(
             GalacticraftItemIds.TIER_1_ROCKET,
@@ -855,6 +870,11 @@ public final class GalacticraftItems {
                 Capabilities.Energy.ITEM,
                 (_, _) -> InfiniteEnergyHandler.INSTANCE,
                 INFINITE_BATTERY
+        );
+        event.registerItem(
+                Capabilities.Energy.ITEM,
+                (_, _) -> new InfiniteLimitedEnergyHandler(7),
+                ATOMIC_BATTERY
         );
         event.registerItem(
                 Capabilities.Fluid.ITEM,
