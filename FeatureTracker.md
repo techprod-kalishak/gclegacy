@@ -151,7 +151,7 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Oxygen Tanks 
 - [ ] Sensor Glasses ⏳ (Missing functionality)
 - [ ] Frequency Module ⏳ (Missing textures)
-- [ ] Parachute ⏳ (Missing render and functionality)
+- [x] Parachute
 - [x] Space Emergency Kit 
 - [x] Shield Controller
 - [ ] Rocket items 

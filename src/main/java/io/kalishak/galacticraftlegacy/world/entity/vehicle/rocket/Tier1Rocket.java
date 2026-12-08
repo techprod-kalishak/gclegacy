@@ -131,7 +131,7 @@ public class Tier1Rocket extends TieredRocket {
 
         TransitionalRocketInfo rocketInfo = new TransitionalRocketInfo(
                 getRocketType(),
-                new ItemStackTemplate(this.droppedItemSupplier.get()).apply(patchBuilder.build()),
+                new ItemStackTemplate(this.droppedItemSupplier.get(), patchBuilder.build()),
                 fuel.amount()
         );
         spaceData.setTransitionalRocket(rocketInfo);

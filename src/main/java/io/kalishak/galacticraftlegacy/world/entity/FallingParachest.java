@@ -14,7 +14,6 @@ import io.kalishak.galacticraftlegacy.world.level.block.GalacticraftBlocks;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.ParachestBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
@@ -44,26 +43,26 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemUtil;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
 public class FallingParachest extends FallingBlockEntity implements ParachuteFalling {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private final NonNullList<ItemStack> inventory;
-    private FluidStack fuelTank = FluidStack.EMPTY;
     private DyeColor parachuteColor = DyeColor.RED;
 
-    private final ItemStacksResourceHandler itemResources;
-    private final SingleTankResourceHandler fluidResource = new SingleTankResourceHandler(8 * FluidType.BUCKET_VOLUME);
+    private final ItemStacksResourceHandler inventory;
+    private final SingleTankResourceHandler tank = new SingleTankResourceHandler(8 * FluidType.BUCKET_VOLUME);
 
     public FallingParachest(EntityType<? extends FallingParachest> entityType, Level level) {
         super(entityType, level);
         this.blockState = GalacticraftBlocks.PARACHEST.get().defaultBlockState();
-        this.inventory = NonNullList.withSize(3, ItemStack.EMPTY);
-        this.itemResources = new ItemStacksResourceHandler(this.inventory);
+        this.inventory = new ItemStacksResourceHandler(3);
 
         setPermanentlyInvulnerable(true);
     }
@@ -77,16 +76,14 @@ public class FallingParachest extends FallingBlockEntity implements ParachuteFal
         this.zo = z;
 
         if (blockEntity instanceof ParachestBlockEntity parachestBlockEntity) {
-            this.inventory = NonNullList.withSize(parachestBlockEntity.getSize(), ItemStack.EMPTY);
-            parachestBlockEntity.copyItems(this.inventory);
-            this.fuelTank = parachestBlockEntity.copyTank();
+            this.inventory = new ItemStacksResourceHandler(parachestBlockEntity.getSize());
+            parachestBlockEntity.copyTo(this.inventory);
+            this.tank.setFluidStack(parachestBlockEntity.copyTank());
 
             this.parachuteColor = parachestBlockEntity.getParachuteColor();
         } else {
-            this.inventory = NonNullList.withSize(3, ItemStack.EMPTY);
+            this.inventory = new ItemStacksResourceHandler(3);
         }
-
-        this.itemResources = new ItemStacksResourceHandler(this.inventory);
 
         setPos(x, y, z);
         setDeltaMovement(Vec3.ZERO);
@@ -133,12 +130,12 @@ public class FallingParachest extends FallingBlockEntity implements ParachuteFal
         event.registerEntity(
                 Capabilities.Item.ENTITY,
                 GalacticraftEntityTypes.FALLING_PARACHEST.get(),
-                (entity, cxt) -> entity.itemResources
+                (entity, _) -> entity.inventory
         );
         event.registerEntity(
                 Capabilities.Fluid.ENTITY,
                 GalacticraftEntityTypes.FALLING_PARACHEST.get(),
-                (entity, cxt) -> entity.fluidResource
+                (entity, _) -> entity.tank
         );
     }
 
@@ -151,7 +148,9 @@ public class FallingParachest extends FallingBlockEntity implements ParachuteFal
         super.onRemoval(reason);
 
         if (reason == RemovalReason.DISCARDED && level() instanceof ServerLevel serverLevel) {
-            this.inventory.forEach(itemStack -> spawnAtLocation(serverLevel, itemStack));
+            for (int i = 0; i < this.inventory.size(); i++) {
+                spawnAtLocation(serverLevel, ItemUtil.getStack(this.inventory, i));
+            }
         }
     }
 
@@ -229,15 +228,21 @@ public class FallingParachest extends FallingBlockEntity implements ParachuteFal
     @Override
     protected void addAdditionalSaveData(ValueOutput valueOutput) {
         super.addAdditionalSaveData(valueOutput);
-        this.itemResources.serialize(valueOutput);
-        this.fluidResource.serialize(valueOutput);
+
+        if (this.parachuteColor != DyeColor.RED) {
+            valueOutput.store("ParachuteColor", DyeColor.CODEC, this.parachuteColor);
+        }
+
+        this.inventory.serialize(valueOutput);
+        this.tank.serialize(valueOutput);
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput valueInput) {
         super.readAdditionalSaveData(valueInput);
-        this.itemResources.deserialize(valueInput);
-        this.fluidResource.deserialize(valueInput);
+        this.parachuteColor = valueInput.read("ParachuteColor", DyeColor.CODEC).orElse(DyeColor.RED);
+        this.inventory.deserialize(valueInput);
+        this.tank.deserialize(valueInput);
     }
 
     @Override
@@ -249,7 +254,7 @@ public class FallingParachest extends FallingBlockEntity implements ParachuteFal
 
             if (blockEntity instanceof ParachestBlockEntity parachestBlock) {
                 parachestBlock.copyItemsFrom(this.inventory);
-                parachestBlock.copyTankFrom(this.fuelTank);
+                parachestBlock.copyTankFrom(this.tank.getFluidStack());
             }
         }
     }
@@ -267,6 +272,10 @@ public class FallingParachest extends FallingBlockEntity implements ParachuteFal
     @Override
     public int getFallingTicks() {
         return this.time;
+    }
+
+    public void setParachuteColor(DyeColor parachuteColor) {
+        this.parachuteColor = parachuteColor;
     }
 
     public DyeColor getParachuteColor() {

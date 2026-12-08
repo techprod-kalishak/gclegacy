@@ -44,7 +44,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-@SuppressWarnings("deprecation")
+@SuppressWarnings("all")
 public record GearEquippable(GearEquipmentSlot gearSlot, Holder<SoundEvent> equipSound, Optional<GearEquipmentSlot> additionalGearSlot, Optional<ResourceKey<EquipmentAsset>> assetId,
                              Optional<HolderSet<EntityType<?>>> allowedEntities, boolean dispensable, boolean swappable) {
     public static final Codec<GearEquippable> CODEC = RecordCodecBuilder.create(instance -> instance.group(

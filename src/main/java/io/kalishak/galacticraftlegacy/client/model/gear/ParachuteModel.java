@@ -7,16 +7,19 @@
 
 package io.kalishak.galacticraftlegacy.client.model.gear;
 
-import com.google.common.collect.ImmutableSet;
+import io.kalishak.galacticraftlegacy.client.renderer.entity.state.GearRenderState;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-
-import java.util.Set;
+import net.minecraft.util.Mth;
+import org.jspecify.annotations.NonNull;
 
 public class ParachuteModel<S extends EntityRenderState> extends Model<S> {
     private final ModelPart parachute;
@@ -29,9 +32,9 @@ public class ParachuteModel<S extends EntityRenderState> extends Model<S> {
 
     public ParachuteModel(ModelPart root) {
         super(root, RenderTypes::entitySolid);
+        this.parachuteSideLeft = root.getChild("parachute_left");
         this.parachute = root.getChild("parachute");
-        this.parachuteSideLeft = root.getChild("side_left");
-        this.parachuteSideRight = root.getChild("side_right");
+        this.parachuteSideRight = root.getChild("parachute_right");
         this.leftString = root.getChild("left_string");
         this.rightString = root.getChild("right_string");
         this.leftRearString = root.getChild("left_rear_string");
@@ -39,75 +42,82 @@ public class ParachuteModel<S extends EntityRenderState> extends Model<S> {
     }
 
     public static LayerDefinition createParachuteLayer() {
-        MeshDefinition meshDefinition = new MeshDefinition();
-        PartDefinition partDefinition = meshDefinition.getRoot();
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
 
-        partDefinition.addOrReplaceChild(
-                "parachute",
+        partdefinition.addOrReplaceChild("parachute_left",
                 CubeListBuilder.create().texOffs(0, 0)
-                        .addBox(-20.0F, -45.0F, -20.0F, 10, 2, 40),
-                PartPose.offset(15.0F, 4.0F, 0.0F)
+                        .addBox(-20.0F, -45.0F, -20.0F, 10.0F, 2.0F, 40.0F),
+                PartPose.offsetAndRotation(-5.85F, -11.0F, 2.0F, 0.0F, 0.0F, 0.0F)
         );
-        partDefinition.addOrReplaceChild(
-                "side_left",
+
+        partdefinition.addOrReplaceChild("parachute",
                 CubeListBuilder.create().texOffs(0, 42)
-                        .addBox(-20.0F, -45.0F, -20.0F, 40, 2, 40),
-                PartPose.offset(0.0F, 0.0F, 0.0F)
+                        .addBox(-20.0F, -45.0F, -20.0F, 40.0F, 2.0F, 40.0F),
+                PartPose.offsetAndRotation(9F, -7F, 2.0F, 0.0F, 0.0F, 0.0F)
         );
-        partDefinition.addOrReplaceChild(
-                "side_right",
+
+        partdefinition.addOrReplaceChild("parachute_right",
                 CubeListBuilder.create().texOffs(0, 0)
-                        .addBox(-20.0F, -45.0F, -20.0F, 10, 2, 40),
-                PartPose.offset(11.0F, -11.0F, 0.0F)
+                        .addBox(-20.0F, -45.0F, -20.0F, 10.0F, 2.0F, 40.0F),
+                PartPose.offsetAndRotation(-2.15F, 4.0F, 2.0F, 0.0F, 0.0F, 0.0F)
         );
 
-        partDefinition.addOrReplaceChild(
-                "left_string",
+        partdefinition.addOrReplaceChild("left_string",
                 CubeListBuilder.create().texOffs(100, 0)
-                        .addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1),
-                PartPose.offset(0.0F, 0.0F, 0.0F)
-        );
-        partDefinition.addOrReplaceChild(
-                "right_string",
-                CubeListBuilder.create().texOffs(100, 0)
-                        .addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1),
-                PartPose.offset(0.0F, 0.0F, 0.0F)
-        );
-        partDefinition.addOrReplaceChild(
-                "left_rear_string",
-                CubeListBuilder.create().texOffs(100, 0)
-                        .addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1),
-                PartPose.offset(0.0F, 0.0F, 0.0F)
-        );
-        partDefinition.addOrReplaceChild(
-                "right_rear_string",
-                CubeListBuilder.create().texOffs(100, 0)
-                        .addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1),
-                PartPose.offset(0.0F, 0.0F, 0.0F)
+                        .addBox(-0.5F,  0.0F, -0.5F, 1.0F, 40.0F, 1.0F),
+                PartPose.offsetAndRotation(9.0F, 3.0F, 2.0F, 0.0F, 0.0F, 0.0F)
         );
 
-        return LayerDefinition.create(meshDefinition, 256, 256);
-    }
+        partdefinition.addOrReplaceChild("right_string",
+                CubeListBuilder.create().texOffs(100, 0)
+                        .addBox(-0.5F,  0.0F, -0.5F, 1.0F, 40.0F, 1.0F),
+                PartPose.offsetAndRotation(9.0F, 3.0F, 2.0F, 0.0F, 0.0F, 0.0F)
+        );
 
-    private Set<ModelPart> getModelParts() {
-        ImmutableSet.Builder<ModelPart> set = ImmutableSet.<ModelPart>builder()
-                .add(this.parachute)
-                .add(this.parachuteSideLeft)
-                .add(this.parachuteSideRight)
-                .add(this.leftString)
-                .add(this.rightString)
-                .add(this.leftRearString)
-                .add(this.rightRearString);
+        partdefinition.addOrReplaceChild("left_rear_string",
+                CubeListBuilder.create().texOffs(100, 0)
+                        .addBox(-0.5F,  0.0F, -0.5F, 1.0F, 40.0F, 1.0F),
+                PartPose.offsetAndRotation(9.0F, 3.0F, 2.0F, 0.0F, 0.0F, 0.0F)
+        );
 
-        return set.build();
+        partdefinition.addOrReplaceChild("right_rear_string",
+                CubeListBuilder.create().texOffs(100, 0)
+                        .addBox(-0.5F,  0.0F, -0.5F, 1.0F, 40.0F, 1.0F),
+                PartPose.offsetAndRotation(9.0F, 3.0F, 2.0F, 0.0F, 0.0F, 0.0F)
+        );
+        
+        return LayerDefinition.create(meshdefinition, 256, 256);
     }
 
     @Override
-    public void setupAnim(S renderState) {
-        resetPose();
+    public void setupAnim(@NonNull S renderState) {
+        super.setupAnim(renderState);
 
-        if (renderState instanceof LivingEntityRenderState livingEntityRenderState) {
-            getModelParts().forEach(modelPart -> modelPart.zRot = livingEntityRenderState.bodyRot * (float) (Math.PI / 180.0F));
+        this.parachuteSideLeft.zRot = 210F / Mth.RAD_TO_DEG;
+        this.parachute.zRot = 180F / Mth.RAD_TO_DEG;
+        this.parachuteSideRight.zRot = -210F / Mth.RAD_TO_DEG;
+        this.leftString.zRot = (155F + 180F) / Mth.RAD_TO_DEG;
+        this.leftString.xRot = 23F / Mth.RAD_TO_DEG;
+        this.rightString.zRot = (155F + 180F) / Mth.RAD_TO_DEG;
+        this.rightString.xRot = -23F / Mth.RAD_TO_DEG;
+
+        this.leftRearString.zRot = -(155F + 180F) / Mth.RAD_TO_DEG;
+        this.leftRearString.xRot = 23F / Mth.RAD_TO_DEG;
+        this.rightRearString.zRot = -(155F + 180F) / Mth.RAD_TO_DEG;
+        this.rightRearString.xRot = -23F / Mth.RAD_TO_DEG;
+
+        if (renderState instanceof AvatarRenderState && renderState.getRenderDataOrDefault(GearRenderState.IS_PARACHUTE_OPEN, false)) {
+            this.parachuteSideLeft.zRot = 30F / Mth.RAD_TO_DEG;
+            this.parachuteSideRight.zRot = -30F / Mth.RAD_TO_DEG;
+            this.leftString.zRot = 155F / Mth.RAD_TO_DEG;
+            this.leftString.xRot = 23F / Mth.RAD_TO_DEG;
+            this.rightString.zRot = 155F / Mth.RAD_TO_DEG;
+            this.rightString.xRot = -23F / Mth.RAD_TO_DEG;
+            this.leftRearString.zRot = -155F / Mth.RAD_TO_DEG;
+            this.leftRearString.xRot = 23F / Mth.RAD_TO_DEG;
+            this.rightRearString.zRot = -155F / Mth.RAD_TO_DEG;
+            this.rightRearString.xRot = -23F / Mth.RAD_TO_DEG;
         }
     }
 }

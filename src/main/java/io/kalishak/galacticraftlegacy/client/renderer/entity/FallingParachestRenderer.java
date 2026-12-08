@@ -27,7 +27,12 @@ import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.NonNull;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
 public class FallingParachestRenderer extends EntityRenderer<FallingParachest, ParachestRenderState> implements ParachuteRenderable<ParachestRenderState> {
     private final SpriteGetter spriteGetter;
     private final ChestModel chestModel;
@@ -44,9 +49,8 @@ public class FallingParachestRenderer extends EntityRenderer<FallingParachest, P
     @Override
     public void submit(ParachestRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
-        poseStack.translate(0.5F, 0.5F, 0.5F);
+        poseStack.translate(0.5F, 0.0F, 0.5F);
         poseStack.rotateDegrees(Axis.YP, -renderState.angle);
-        //poseStack.translate(-1F, -1F, -1F);
         submitNodeCollector.submitModel(
                 this.chestModel,
                 0.0F,
@@ -59,18 +63,15 @@ public class FallingParachestRenderer extends EntityRenderer<FallingParachest, P
                 0
         );
 
-        poseStack.pushPose();
-        poseStack.translate(0.5D, 2.2D, 0.5D);
-        poseStack.rotateDegrees(Axis.ZP, 180.0F);
-        renderParachute(poseStack, submitNodeCollector, -1, renderState);
-        poseStack.popPose();
+        poseStack.translate(-0.1F, 0.6F, 0.4F);
+        renderParachute(poseStack, submitNodeCollector, renderState.lightCoords, renderState);
 
         poseStack.popPose();
         super.submit(renderState, poseStack, submitNodeCollector, camera);
     }
 
     @Override
-    public ParachestRenderState createRenderState() {
+    public @NonNull ParachestRenderState createRenderState() {
         return new ParachestRenderState();
     }
 
@@ -95,5 +96,10 @@ public class FallingParachestRenderer extends EntityRenderer<FallingParachest, P
     @Override
     public SpriteGetter spriteGetter() {
         return this.spriteGetter;
+    }
+
+    @Override
+    protected @NonNull AABB getBoundingBoxForCulling(FallingParachest entity, float partialTicks) {
+        return super.getBoundingBoxForCulling(entity, partialTicks).inflate(0.5D, 1.0D, 0.5D);
     }
 }

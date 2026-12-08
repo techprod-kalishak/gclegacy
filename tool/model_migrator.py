@@ -83,34 +83,31 @@ def convert_model_renderer_to_part_definition(java_code: str) -> str:
 
 def example():
     legacy_java_input = """
-        this.textureWidth = 64;
-        this.textureHeight = 64;
+        this.textureWidth = 128;
+        this.textureHeight = 128;
         
-        this.keyParts4 = new ModelRenderer(this, 50, 43);
-        this.keyParts4.addBox(7F, 2F, -0.5F, 3, 1, 1);
-        this.keyParts4.setRotationPoint(0F, 0F, 0F);
-        this.keyParts4.setTextureSize(64, 64);
-        this.keyParts4.mirror = true;
-        this.keyParts3 = new ModelRenderer(this, 39, 43);
-        this.keyParts3.addBox(6F, 1F, -0.5F, 4, 1, 1);
-        this.keyParts3.setRotationPoint(0F, 0F, 0F);
-        this.keyParts3.setTextureSize(64, 64);
-        this.keyParts3.mirror = true;
-        this.keyParts2 = new ModelRenderer(this, 14, 43);
-        this.keyParts2.addBox(-0.5F, 0F, -0.5F, 11, 1, 1);
-        this.keyParts2.setRotationPoint(0F, 0F, 0F);
-        this.keyParts2.setTextureSize(64, 64);
-        this.keyParts2.mirror = true;
-        this.keyParts1 = new ModelRenderer(this, 9, 43);
-        this.keyParts1.addBox(-1.5F, -0.5F, -0.5F, 1, 2, 1);
-        this.keyParts1.setRotationPoint(0F, 0F, 0F);
-        this.keyParts1.setTextureSize(64, 64);
-        this.keyParts1.mirror = true;
-        this.keyParts0 = new ModelRenderer(this, 0, 43);
-        this.keyParts0.addBox(-4.5F, -1F, -0.5F, 3, 3, 1);
-        this.keyParts0.setRotationPoint(0F, 0F, 0F);
-        this.keyParts0.setTextureSize(64, 64);
-        this.keyParts0.mirror = true;
+        this.parachuteSideLeft = new ModelRenderer(this, 0, 0);
+        this.parachuteSideLeft.addBox(-20.0F, -45.0F, -20.0F, 10, 2, 40);
+        this.parachuteSideLeft.setRotationPoint(-5.85F, -11.0F, 2.0F);
+        this.parachute = new ModelRenderer(this, 0, 42);
+        this.parachute.addBox(-20.0F, -45.0F, -20.0F, 40, 2, 40);
+        this.parachute.setRotationPoint(9F, -7F, 2.0F);
+        this.parachuteSideRight = new ModelRenderer(this, 0, 0);
+        this.parachuteSideRight.addBox(-20.0F, -45.0F, -20.0F, 10, 2, 40);
+        this.parachuteSideRight.setRotationPoint(-2.15F, 4.0F, 2.0F);
+
+        this.leftString = new ModelRenderer(this, 100, 0);
+        this.leftString.addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1);
+        this.leftString.setRotationPoint(9.0F, 3.0F, 2.0F);
+        this.rightString = new ModelRenderer(this, 100, 0);
+        this.rightString.addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1);
+        this.rightString.setRotationPoint(9.0F, 3.0F, 2.0F);
+        this.leftRearString = new ModelRenderer(this, 100, 0);
+        this.leftRearString.addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1);
+        this.leftRearString.setRotationPoint(9.0F, 3.0F, 2.0F);
+        this.rightRearString = new ModelRenderer(this, 100, 0);
+        this.rightRearString.addBox(-0.5F, 0.0F, -0.5F, 1, 40, 1);
+        this.rightRearString.setRotationPoint(9.0F, 3.0F, 2.0F);
     """
 
     converted_output = convert_model_renderer_to_part_definition(legacy_java_input)

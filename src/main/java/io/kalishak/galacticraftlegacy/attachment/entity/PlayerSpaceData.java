@@ -43,7 +43,7 @@ public class PlayerSpaceData extends GearInventoryProvider {
             Schematics.CODEC.fieldOf("Schematics").forGetter(PlayerSpaceData::getSchematics),
             Codec.BOOL.optionalFieldOf("IsSensorGlassesActivated", false).forGetter(PlayerSpaceData::isSensorGlassesActivated),
             Codec.BOOL.optionalFieldOf("InPlanetSelection", false).forGetter(PlayerSpaceData::inPlanetSelection),
-            TransitionalRocketInfo.CODEC.optionalFieldOf("transitionalRocketInfo").forGetter(spaceData -> Optional.ofNullable(spaceData.transitionalRocketInfo))
+            TransitionalRocketInfo.CODEC.optionalFieldOf("TransitionalRocketInfo").forGetter(spaceData -> Optional.ofNullable(spaceData.transitionalRocketInfo))
     ).apply(instance, PlayerSpaceData::sync));
     public static final StreamCodec<RegistryFriendlyByteBuf, PlayerSpaceData> STREAM_CODEC = StreamCodec.composite(
             SpaceGearEquipment.STREAM_CODEC, GearInventoryProvider::getGearEquipment,
@@ -89,6 +89,13 @@ public class PlayerSpaceData extends GearInventoryProvider {
     @Override
     public void serverGearTick(ServerLevel serverLevel, LivingEntity gearOwner) {
         super.serverGearTick(serverLevel, gearOwner);
+
+
+    }
+
+    @Override
+    public void clientGearTick(LivingEntity gearOwner) {
+        super.clientGearTick(gearOwner);
 
         if (this.isSensorGlassesActivated) {
             ItemStack stack = gearOwner.getItemBySlot(EquipmentSlot.HEAD);

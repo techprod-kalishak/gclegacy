@@ -47,7 +47,7 @@ public abstract class GearInventoryProvider implements ParachuteFalling {
     private static boolean warnedEmptyBodyData;
     protected final SpaceGearEquipment gearEquipment;
     protected int parachuteFallingTicks;
-    protected int lastSuffocationDamageTick = 0;
+    protected int lastSuffocationDamageTick;
 
     protected GearInventoryProvider(SpaceGearEquipment gearEquipment) {
         this.gearEquipment = gearEquipment;
@@ -142,8 +142,9 @@ public abstract class GearInventoryProvider implements ParachuteFalling {
     @Override
     public void onLand(Entity owner, BlockPos landedPos) {
         if (!owner.onGround()) {
-            setFallingTicks(getFallingTicks() + 1);
-            //gearOwner.setPose(Pose.STANDING);
+            this.parachuteFallingTicks++;
+        } else {
+            this.parachuteFallingTicks = 0;
         }
     }
 

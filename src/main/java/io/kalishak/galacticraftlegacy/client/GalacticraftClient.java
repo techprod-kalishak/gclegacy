@@ -134,30 +134,24 @@ public class GalacticraftClient {
                 false,
                 Set.of()
         ));
-        event.register(
-                new AtlasManager.AtlasConfig(
-                        GalacticraftSheets.PARACHUTE_SHEET,
-                        GalacticraftSpritesProvider.PARACHUTES,
-                        false,
-                        Set.of()
-                )
-        );
-        event.register(
-                new AtlasManager.AtlasConfig(
-                        GalacticraftSheets.CELESTIAL_BODY_SHEET,
-                        GalacticraftSpritesProvider.CELESTIAL_BODIES,
-                        false,
-                        Set.of()
-                )
-        );
-        event.register(
-                new AtlasManager.AtlasConfig(
-                        GalacticraftSheets.FLAG_SHEET,
-                        GalacticraftSpritesProvider.FLAGS,
-                        false,
-                        Set.of()
-                )
-        );
+        event.register(new AtlasManager.AtlasConfig(
+                GalacticraftSheets.PARACHUTE_SHEET,
+                GalacticraftSpritesProvider.PARACHUTES,
+                false,
+                Set.of()
+        ));
+        event.register(new AtlasManager.AtlasConfig(
+                GalacticraftSheets.CELESTIAL_BODY_SHEET,
+                GalacticraftSpritesProvider.CELESTIAL_BODIES,
+                false,
+                Set.of()
+        ));
+        event.register(new AtlasManager.AtlasConfig(
+                GalacticraftSheets.FLAG_SHEET,
+                GalacticraftSpritesProvider.FLAGS,
+                false,
+                Set.of()
+        ));
     }
 
     private void registerEnvironmentEffects(RegisterCustomEnvironmentEffectRendererEvent event) {

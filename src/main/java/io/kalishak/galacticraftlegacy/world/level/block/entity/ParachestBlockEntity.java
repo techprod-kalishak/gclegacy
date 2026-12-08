@@ -16,7 +16,6 @@ import io.kalishak.galacticraftlegacy.world.inventory.ParachestMenu;
 import io.kalishak.galacticraftlegacy.world.level.block.GalacticraftBlocks;
 import io.kalishak.galacticraftlegacy.world.level.block.ParachestBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.network.chat.Component;
@@ -42,7 +41,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemUtil;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -161,15 +160,15 @@ public class ParachestBlockEntity extends BaseItemStorageBlockEntity implements 
         level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound, SoundSource.BLOCKS, 0.5F, level.getRandom().nextFloat() * 0.1F + 0.9F);
     }
 
-    public void copyItemsFrom(NonNullList<ItemStack> items) {
+    public void copyItemsFrom(ItemStacksResourceHandler items) {
         for (int i = 0; i < getSize(); i++) {
-            setItem(i, items.get(i));
+            setItem(i, items.getResource(i), items.getAmountAsInt(i));
         }
     }
 
-    public void copyItems(NonNullList<ItemStack> items) {
+    public void copyTo(ItemStacksResourceHandler items) {
         for (int i = 0; i < getSize(); i++) {
-            items.set(i, ItemUtil.getStack(this.items, i));
+            items.set(i, this.items.getResource(i), this.items.getAmountAsInt(i));
         }
     }
 
