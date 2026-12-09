@@ -259,9 +259,9 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Wrench 
 - [x] Heavy Duty Tools 
 - [x] Desh Tools 
-- [ ] Sticky Desh Pickaxe 
+- [x] Sticky Desh Pickaxe 
 - [x] Titanium Tools 
-- [ ] Volcanic Pickaxe
+- [x] Volcanic Pickaxe
 
 ### Entities
 - [ ] Tier 1 Rocket

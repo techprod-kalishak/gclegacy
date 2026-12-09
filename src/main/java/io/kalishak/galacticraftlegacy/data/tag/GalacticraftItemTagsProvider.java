@@ -107,7 +107,9 @@ public class GalacticraftItemTagsProvider extends BlockTagCopyingItemTagProvider
         tag(ItemTags.PICKAXES)
                 .add(GalacticraftItemIds.DESH_PICKAXE)
                 .add(GalacticraftItemIds.STEEL_PICKAXE)
-                .add(GalacticraftItemIds.TITANIUM_PICKAXE);
+                .add(GalacticraftItemIds.TITANIUM_PICKAXE)
+                .add(GalacticraftItemIds.STICKY_DESH_PICKAXE)
+                .add(GalacticraftItemIds.VOLCANIC_PICKAXE);
         tag(ItemTags.SHOVELS)
                 .add(GalacticraftItemIds.DESH_SHOVEL)
                 .add(GalacticraftItemIds.STEEL_SHOVEL)

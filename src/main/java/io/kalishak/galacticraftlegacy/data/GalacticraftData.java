@@ -17,6 +17,7 @@ import io.kalishak.galacticraftlegacy.data.datamap.GalacticraftDataMaps;
 import io.kalishak.galacticraftlegacy.data.loot.GalacticraftBlockLootSubProvider;
 import io.kalishak.galacticraftlegacy.data.loot.GalacticraftChestLootSubProvider;
 import io.kalishak.galacticraftlegacy.data.loot.GalacticraftEntityLootSubProvider;
+import io.kalishak.galacticraftlegacy.data.loot.GalacticraftLootPredicates;
 import io.kalishak.galacticraftlegacy.data.recipes.GalacticraftRecipeProvider;
 import io.kalishak.galacticraftlegacy.data.tag.*;
 import io.kalishak.galacticraftlegacy.data.villager.GalacticraftTradeSets;
@@ -108,6 +109,7 @@ public class GalacticraftData {
         event.add(Registries.NOISE, GalacticraftNoises::bootstrap);
         event.add(Registries.NOISE_SETTINGS, GalacticraftNoiseGeneratorSettings::bootstrap);
         event.add(Registries.PLACED_FEATURE, GalacticraftPlacements::bootstrap);
+        event.add(Registries.PREDICATE, GalacticraftLootPredicates::bootstrap);
         event.add(Registries.PROCESSOR_LIST, GalacticraftProcessorLists::bootstrap);
         event.add(Registries.STRUCTURE, GalacticraftStructures::bootstrap);
         event.add(Registries.STRUCTURE_SET, GalacticraftStructureSets::bootstrap);

@@ -413,6 +413,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.DESH_SPEAR, "Desh Spear");
         addItem(GalacticraftItems.DESH_SHOVEL, "Desh Shovel");
         addItem(GalacticraftItems.DESH_PICKAXE, "Desh Pickaxe");
+        addItem(GalacticraftItems.STICKY_DESH_PICKAXE, "Sticky Pickaxe");
         addItem(GalacticraftItems.DESH_AXE, "Desh Axe");
         addItem(GalacticraftItems.DESH_HOE, "Desh Hoe");
         addItem(GalacticraftItems.DESH_HELMET, "Desh Helmet");
@@ -429,6 +430,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.TITANIUM_PICKAXE, "Titanium Pickaxe");
         addItem(GalacticraftItems.TITANIUM_AXE, "Titanium Axe");
         addItem(GalacticraftItems.TITANIUM_HOE, "Titanium Hoe");
+        addItem(GalacticraftItems.VOLCANIC_PICKAXE, "Volcanic Pickaxe");
         addItem(GalacticraftItems.TITANIUM_HELMET, "Titanium Helmet");
         addItem(GalacticraftItems.TITANIUM_CHESTPLATE, "Titanium Chestplate");
         addItem(GalacticraftItems.TITANIUM_LEGGINGS, "Titanium Leggings");

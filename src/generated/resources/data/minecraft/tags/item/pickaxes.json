@@ -2,6 +2,8 @@
   "values": [
     "galacticraftlegacy:desh_pickaxe",
     "galacticraftlegacy:steel_pickaxe",
-    "galacticraftlegacy:titanium_pickaxe"
+    "galacticraftlegacy:titanium_pickaxe",
+    "galacticraftlegacy:sticky_desh_pickaxe",
+    "galacticraftlegacy:volcanic_pickaxe"
   ]
 }

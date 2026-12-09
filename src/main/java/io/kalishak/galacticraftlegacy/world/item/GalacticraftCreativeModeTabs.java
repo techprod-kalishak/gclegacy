@@ -212,12 +212,14 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.DESH_SHOVEL);
         output.accept(GalacticraftItems.DESH_SWORD);
         output.accept(GalacticraftItems.DESH_SPEAR);
+        output.accept(GalacticraftItems.STICKY_DESH_PICKAXE);
         output.accept(GalacticraftItems.TITANIUM_SHOVEL);
         output.accept(GalacticraftItems.TITANIUM_PICKAXE);
         output.accept(GalacticraftItems.TITANIUM_AXE);
         output.accept(GalacticraftItems.TITANIUM_HOE);
         output.accept(GalacticraftItems.TITANIUM_SWORD);
         output.accept(GalacticraftItems.TITANIUM_SPEAR);
+        output.accept(GalacticraftItems.VOLCANIC_PICKAXE);
     }
 
     private static void buildBlocks(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output) {

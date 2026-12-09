@@ -236,6 +236,7 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateSpear(GalacticraftItems.DESH_SPEAR.get());
         itemModels.generateFlatItem(GalacticraftItems.DESH_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.DESH_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.STICKY_DESH_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.DESH_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.DESH_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateCustomTrimmableArmorSet(
@@ -264,6 +265,7 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
                 false,
                 Map.of(GalacticraftTrimMaterials.Palette.TITANIUM, GalacticraftTrimMaterials.Palette.TITANIUM_DARKER)
         );
+        itemModels.generateFlatItem(GalacticraftItems.VOLCANIC_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.RAW_LEAD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.LEAD_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.CHEESE_CHUNK.get(), ModelTemplates.FLAT_ITEM);

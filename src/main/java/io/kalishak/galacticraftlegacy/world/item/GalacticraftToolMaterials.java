@@ -38,4 +38,12 @@ public class GalacticraftToolMaterials {
             16,
             GalacticraftTags.Items.REPAIRS_TITANIUM_TOOL
     );
+    public static final ToolMaterial VOLCANIC = new ToolMaterial(
+            GalacticraftTags.Blocks.INCORRECT_FOR_TITANIUM_TOOL,
+            1561,
+            32.0F,
+            1.5F,
+            10,
+            GalacticraftTags.Items.REPAIRS_TITANIUM_TOOL
+    );
 }

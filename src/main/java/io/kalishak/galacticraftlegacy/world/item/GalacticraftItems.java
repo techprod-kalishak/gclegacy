@@ -430,6 +430,10 @@ public final class GalacticraftItems {
             GalacticraftItemIds.DESH_PICKAXE,
             properties -> properties.pickaxe(GalacticraftToolMaterials.DESH, 1.0F, -2.8F)
     );
+    public static final DeferredItem<Item> STICKY_DESH_PICKAXE = REGISTRY.registerSimpleItem(
+            GalacticraftItemIds.STICKY_DESH_PICKAXE,
+            properties -> properties.pickaxe(GalacticraftToolMaterials.DESH, 1.0F, -2.8F)
+    );
     public static final DeferredItem<Item> DESH_AXE = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.DESH_AXE,
             properties -> properties.axe(GalacticraftToolMaterials.DESH, 3.0F, -3.0F)
@@ -487,6 +491,11 @@ public final class GalacticraftItems {
     public static final DeferredItem<Item> TITANIUM_HOE = REGISTRY.registerSimpleItem(
             GalacticraftItemIds.TITANIUM_HOE,
             properties -> properties.hoe(GalacticraftToolMaterials.TITANIUM, -4.0F, 0.0F)
+    );
+    public static final DeferredItem<VolcanicPickaxeItem> VOLCANIC_PICKAXE = REGISTRY.registerItem(
+            GalacticraftItemIds.VOLCANIC_PICKAXE,
+            VolcanicPickaxeItem::new,
+            properties -> properties.pickaxe(GalacticraftToolMaterials.VOLCANIC, 1.0F, -2.8F)
     );
     public static final DeferredItem<Item> RAW_LEAD = REGISTRY.registerSimpleItem(GalacticraftItemIds.RAW_LEAD);
     public static final DeferredItem<Item> LEAD_INGOT = REGISTRY.registerSimpleItem(
