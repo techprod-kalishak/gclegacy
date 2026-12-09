@@ -92,6 +92,10 @@ public class DeferredItemRegister extends DeferredRegister.Items {
         return registerItem(name, getter, ItemDescription.withDescription(properties, name.identifier()));
     }
 
+    public <I extends Item> DeferredItem<I> registerItemWithDescription(ResourceKey<Item> name, Function<Item.Properties, ? extends I> getter, UnaryOperator<Item.Properties> properties) {
+        return registerItem(name, getter, ItemDescription.withDescription(() -> properties.apply(new Item.Properties()), name.identifier()));
+    }
+
     public DeferredItem<Item> registerSimpleItemWithDescription(ResourceKey<Item> name, Supplier<Item.Properties> properties) {
         return registerSimpleItem(name, ItemDescription.withDescription(properties, name.identifier()));
     }
@@ -102,10 +106,6 @@ public class DeferredItemRegister extends DeferredRegister.Items {
 
     public <I extends BlockItem, B extends Block> ColorCollection<DeferredItem<I>> registerBlockItemColorCollection(ColorCollection<DeferredBlock<B>> colorCollection, BiFunction<Block, Item.Properties, I> factory, Function<DyeColor, Item.Properties> propertiesSupplier) {
         return ColorCollection.zipMap(ColorCollection.VALUES, colorCollection, (dyeColor, block) -> registerBlockItem(block, factory, () -> propertiesSupplier.apply(dyeColor)));
-    }
-
-    public ColorCollection<DeferredItem<BlockItem>> registerBlockItemColorCollection(ColorCollection<DeferredBlock<Block>> colorCollection, Function<DyeColor, Item.Properties> propertiesSupplier) {
-        return registerBlockItemColorCollection(colorCollection, BlockItem::new, propertiesSupplier);
     }
 
     public <I extends Item> ColorCollection<DeferredItem<I>> registerColoredItems(ColorCollection<ResourceKey<Item>> ids, Function<Item.Properties, ? extends I> factory, Function<DyeColor, Item.Properties> propertiesSupplier) {

@@ -430,7 +430,7 @@ public final class GalacticraftItems {
             GalacticraftItemIds.DESH_PICKAXE,
             properties -> properties.pickaxe(GalacticraftToolMaterials.DESH, 1.0F, -2.8F)
     );
-    public static final DeferredItem<Item> STICKY_DESH_PICKAXE = REGISTRY.registerSimpleItem(
+    public static final DeferredItem<Item> STICKY_DESH_PICKAXE = REGISTRY.registerSimpleItemWithDescription(
             GalacticraftItemIds.STICKY_DESH_PICKAXE,
             properties -> properties.pickaxe(GalacticraftToolMaterials.DESH, 1.0F, -2.8F)
     );
@@ -492,7 +492,7 @@ public final class GalacticraftItems {
             GalacticraftItemIds.TITANIUM_HOE,
             properties -> properties.hoe(GalacticraftToolMaterials.TITANIUM, -4.0F, 0.0F)
     );
-    public static final DeferredItem<VolcanicPickaxeItem> VOLCANIC_PICKAXE = REGISTRY.registerItem(
+    public static final DeferredItem<VolcanicPickaxeItem> VOLCANIC_PICKAXE = REGISTRY.registerItemWithDescription(
             GalacticraftItemIds.VOLCANIC_PICKAXE,
             VolcanicPickaxeItem::new,
             properties -> properties.pickaxe(GalacticraftToolMaterials.VOLCANIC, 1.0F, -2.8F)
@@ -622,8 +622,7 @@ public final class GalacticraftItems {
     public static final DeferredItem<SpaceEmergencyKitItem> SPACE_EMERGENCY_KIT = REGISTRY.registerItemWithDescription(
             GalacticraftItemIds.EMERGENCY_KIT,
             SpaceEmergencyKitItem::new,
-            () -> new Item.Properties()
-                    .stacksTo(1)
+            properties -> properties.stacksTo(1)
     );
     public static final DeferredItem<SpawnEggItem> EVOLVED_CREEPER_SPAWN_EGG = REGISTRY.registerItem(
             GalacticraftItemIds.EVOLVED_CREEPER_SPAWN_EGG,
