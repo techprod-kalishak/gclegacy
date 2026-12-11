@@ -12,7 +12,6 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.GameMasterBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
@@ -61,9 +60,8 @@ public class VolcanicPickaxeItem extends Item {
                             continue;
                         }
 
-                        BlockEntity entity = level.getBlockEntity(targetPos);
-                        if (entity != null) {
-                            entity.setRemoved();
+                        if (!tool.isCorrectForDrops(targetState)) {
+                            continue;
                         }
 
                         boolean canDestroy = itemStack.canDestroyBlock(targetState, level, targetPos, player) && targetState.canHarvestBlock(level, targetPos, player);
@@ -72,11 +70,12 @@ public class VolcanicPickaxeItem extends Item {
                             continue;
                         }
 
-                        boolean isDestroyed = targetState.onDestroyedByPlayer(level, targetPos, player, itemStack, canDestroy, level.getFluidState(targetPos));
+
+                        boolean isDestroyed = targetState.onDestroyedByPlayer(level, targetPos, player, itemStack, true, level.getFluidState(targetPos));
 
                         if (isDestroyed) {
                             itemStack.hurtAndBreak(tool.damagePerBlock(), owner, EquipmentSlot.MAINHAND);
-                            Block.dropResources(targetState, level, targetPos, entity, player, itemStack);
+                            Block.dropResources(targetState, level, targetPos, level.getBlockEntity(targetPos), player, itemStack);
                         }
                     }
                 }
