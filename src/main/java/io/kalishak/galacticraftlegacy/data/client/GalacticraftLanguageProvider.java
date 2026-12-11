@@ -385,6 +385,7 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.THERMAL_CONTROLLER, "Ambient Thermal Controller");
         addItem(GalacticraftItems.CANVAS, "Canvas");
         addItem(GalacticraftItems.FLAG, "Flag");
+        addItem(GalacticraftItems.PRE_LAUNCH_CHECKLIST, "Pre-Launch Checklist");
         addItem(GalacticraftItems.SCHEMATIC, "Schematics");
         addItem(GalacticraftItems.FLUID_CANISTER, "Fluid Tank");
         addItem(GalacticraftItems.OIL_BUCKET, "Oil Bucket");

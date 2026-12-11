@@ -204,6 +204,7 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.THERMAL_CONTROLLER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.CANVAS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.FLAG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(GalacticraftItems.PRE_LAUNCH_CHECKLIST.get(), ModelTemplates.FLAT_ITEM);
         itemModels.createSchematic(GalacticraftItems.SCHEMATIC.get());
         itemModels.createFluidTank(GalacticraftItems.FLUID_CANISTER.get());
         itemModels.generateFlatItem(GalacticraftItems.OIL_BUCKET.get(), ModelTemplates.FLAT_ITEM);

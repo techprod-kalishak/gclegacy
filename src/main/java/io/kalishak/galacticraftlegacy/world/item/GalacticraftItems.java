@@ -303,6 +303,11 @@ public final class GalacticraftItems {
                         return FlagData.withMaterial(flagMaterialHolder);
                     })
     );
+    public static final DeferredItem<Item> PRE_LAUNCH_CHECKLIST = REGISTRY.registerItem(
+            GalacticraftItemIds.PRE_LAUNCH_CHECKLIST,
+            PreLaunchChecklistItem::new,
+            properties -> properties.stacksTo(1)
+    );
     public static final DeferredItem<SchematicItem> SCHEMATIC = REGISTRY.registerItem(
             GalacticraftItemIds.NASA_WORKBENCH_SCHEMATIC,
             SchematicItem::new,

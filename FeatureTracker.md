@@ -202,7 +202,7 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Raw Meteoric Iron 
 - [x] Lunar Sapphire 
 - [x] Flag Item 
-- [ ] Pre-Launch Checklist 
+- [x] Pre-Launch Checklist 
 - [x] Dungeon Locator 
 - [x] Fragmented Carbon 
 - [x] (Raw) Unrefined Desh 

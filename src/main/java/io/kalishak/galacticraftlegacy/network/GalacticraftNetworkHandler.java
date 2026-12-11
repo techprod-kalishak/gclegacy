@@ -7,10 +7,7 @@
 
 package io.kalishak.galacticraftlegacy.network;
 
-import io.kalishak.galacticraftlegacy.network.handler.client.OpenGalaxySelectionScreenClientHandler;
-import io.kalishak.galacticraftlegacy.network.handler.client.ToggleGearInventoryClientHandler;
-import io.kalishak.galacticraftlegacy.network.handler.client.UpdateEnergyNodeNetworkClientHandler;
-import io.kalishak.galacticraftlegacy.network.handler.client.UpdateFluidNodeNetworkClientHandler;
+import io.kalishak.galacticraftlegacy.network.handler.client.*;
 import io.kalishak.galacticraftlegacy.network.handler.server.*;
 import io.kalishak.galacticraftlegacy.network.payload.*;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -58,6 +55,11 @@ public final class GalacticraftNetworkHandler {
                 OpenGalaxySelectionScreenPayload.STREAM_CODEC,
                 OpenGalaxySelectionScreenClientHandler::handle
         );
+        registrar.playToClient(
+                OpenChecklistPayload.TYPE,
+                OpenChecklistPayload.STREAM_CODEC,
+                OpenChecklistClientHandler::handle
+        );
 
         registrar.playToServer(
                 ToggleMachineButtonPayload.TYPE,
@@ -68,6 +70,11 @@ public final class GalacticraftNetworkHandler {
                 ToggleTerraformerButtonPayload.TYPE,
                 ToggleTerraformerButtonPayload.STREAM_CODEC,
                 ToggleTerraformerButtonServerHandler::handle
+        );
+        registrar.playToServer(
+                EditChecklistPayload.TYPE,
+                EditChecklistPayload.STREAM_CODEC,
+                EditChecklistServerHandler::handle
         );
     }
 }

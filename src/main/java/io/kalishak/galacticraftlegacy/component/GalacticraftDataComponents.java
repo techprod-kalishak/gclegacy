@@ -105,6 +105,10 @@ public final class GalacticraftDataComponents {
             "key_lock",
             builder -> builder.persistent(KeyLock.CODEC).networkSynchronized(KeyLock.STREAM_CODEC).cacheEncoding()
     );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<PreLaunchChecklistContent>> PRE_LAUNCH_CHECKLIST_CONTENTS = REGISTRY.registerComponentType(
+            "pre_launch_checklist_content",
+            builder -> builder.persistent(PreLaunchChecklistContent.CODEC).networkSynchronized(PreLaunchChecklistContent.STREAM_CODEC).cacheEncoding()
+    );
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<VehiclePart>> ROCKET_PART = REGISTRY.registerComponentType(
             "rocket_part",
             builder -> builder.persistent(VehiclePart.CODEC).networkSynchronized(VehiclePart.STREAM_CODEC).cacheEncoding()

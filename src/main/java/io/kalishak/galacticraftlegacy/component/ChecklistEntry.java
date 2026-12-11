@@ -37,4 +37,5 @@ public record ChecklistEntry(String id, Map<GearEquipmentSlot, ItemPredicate> re
             ChecklistEntry::new
     );
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<ChecklistEntry>> STREAM_CODEC = ByteBufCodecs.holder(GalacticraftRegistries.Keys.CHECKLIST, DIRECT_STREAM_CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, HolderSet<ChecklistEntry>> HOLDER_SET_STREAM_CODEC = ByteBufCodecs.holderSet(GalacticraftRegistries.Keys.CHECKLIST);
 }

@@ -123,6 +123,7 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.RAW_METEORIC_IRON);
         output.accept(GalacticraftItems.SAPPHIRE);
         output.accept(GalacticraftItems.FLAG);
+        output.accept(GalacticraftItems.PRE_LAUNCH_CHECKLIST);
         //flag(output, itemDisplayParameters.holders().lookupOrThrow(GalacticraftRegistries.Keys.FLAG_MATERIAL));
         output.accept(GalacticraftItems.DUNGEON_LOCATOR);
         output.accept(GalacticraftItems.FRAGMENTED_CARBON);
