@@ -11,19 +11,20 @@ import io.kalishak.galacticraftlegacy.references.Constants;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
 
 public class GalacticraftModelTemplates {
-    public static final ModelTemplate ROTATING_ITEM = ExtendedModelTemplateBuilder.of(ModelTemplates.PARTICLE_ONLY)
-            .transform(
-                    ItemDisplayContext.GUI,
-                    builder -> builder
-                            .rotation(30.0F, 45.0F, 0.0F)
-                            .translation(0.0F, 1.0F, 0.0F)
-                            .scale(0.5F)
+    public static final ModelTemplate ROTATING_VEHICLE = ExtendedModelTemplateBuilder.builder()
+            .parent(Identifier.withDefaultNamespace("block/thin_block"))
+            .transform(ItemDisplayContext.GUI, builder -> builder
+                    .rotation(10.0F, -45.0F, 170.0F)
+                    .translation(0.0F, 1.5F, -2.75F)
+                    .scale(0.375F)
             )
             .build();
+
     public static final ModelTemplate NASA_WORKBENCH = ExtendedModelTemplateBuilder.of(ModelTemplates.CUBE_BOTTOM_TOP)
             .transform(
                     ItemDisplayContext.THIRD_PERSON_LEFT_HAND,

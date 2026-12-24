@@ -7,6 +7,7 @@
 
 package io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket;
 
+import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
 import io.kalishak.galacticraftlegacy.config.CommonConfig;
 import io.kalishak.galacticraftlegacy.galaxies.celestial.CelestialBodyInstance;
 import io.kalishak.galacticraftlegacy.network.payload.ChangeCameraModePayload;
@@ -23,9 +24,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -33,17 +36,20 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.function.Supplier;
 
+@ParametersAreNonnullByDefault
 public abstract class TieredRocket extends AbstractAutoRocket implements RocketTier, CameraOperator {
     protected final FeatureTier tier;
     protected final RocketTier.Type type;
     protected int launchCooldown;
     public float rumble;
 
-    protected TieredRocket(EntityType<?> entityType, Level level, FeatureTier featureTier, RocketTier.Type type, Supplier<Item> droppedItemSupplier, Player owner) {
+    protected TieredRocket(EntityType<?> entityType, Level level, FeatureTier featureTier, RocketTier.Type type, Supplier<Item> droppedItemSupplier, @Nullable Player owner) {
         super(entityType, level, droppedItemSupplier, owner, type.getAdditionalSlots(), type.isPrefueled());
         this.tier = featureTier;
         this.type = type;
@@ -52,6 +58,26 @@ public abstract class TieredRocket extends AbstractAutoRocket implements RocketT
 
     protected TieredRocket(EntityType<?> entityType, Level level, FeatureTier featureTier, RocketTier.Type type, Supplier<Item> droppedItemSupplier) {
         this(entityType, level, featureTier, type, droppedItemSupplier, null);
+    }
+
+    public static @Nullable VehicleEntity create(EntityType<?> type, Level level, EntitySpawnReason spawnReason, BlockPos pos, Player player, ItemStack itemInHand) {
+        Entity entity = type.create(level, spawnReason);
+
+        if (entity instanceof AbstractAutoRocket abstractAutoRocket) {
+            EntityType.createDefaultStackConfig(level, itemInHand, player).apply(abstractAutoRocket);
+            abstractAutoRocket.setPos(pos.getX(), pos.getY(), pos.getZ());
+            abstractAutoRocket.setYRot(player.getNearestViewDirection().toYRot());
+
+            PrebuildRocketType prebuildRocketType = itemInHand.get(GalacticraftDataComponents.ROCKET_TYPE);
+
+            if (prebuildRocketType != null) {
+                abstractAutoRocket.updateInventory(prebuildRocketType.type());
+            }
+
+            return abstractAutoRocket;
+        }
+
+        return null;
     }
 
     @Override
@@ -92,7 +118,7 @@ public abstract class TieredRocket extends AbstractAutoRocket implements RocketT
             this.rumble++;
         }
 
-        final double rumbleAmount = this.rumble / (double) (37 - 3 * Math.max(getFeatureTier().getLevel(), 3));//todo check tiers
+        final double rumbleAmount = this.rumble / (double) (37 - 3 * Math.max(getFeatureTier().getLevel(), 3));
 
         for (Entity passenger : getPassengers()) {
             passenger.move(MoverType.SELF, getDeltaMovement().add(rumbleAmount, 0.0D, rumbleAmount));
@@ -197,7 +223,7 @@ public abstract class TieredRocket extends AbstractAutoRocket implements RocketT
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand, Vec3 localization) {
+    public @NonNull InteractionResult interact(Player player, InteractionHand hand, Vec3 localization) {
         if (hand != InteractionHand.MAIN_HAND || getLaunchPhase() != LaunchPhase.LAUNCHED) {
             return InteractionResult.FAIL;
         }

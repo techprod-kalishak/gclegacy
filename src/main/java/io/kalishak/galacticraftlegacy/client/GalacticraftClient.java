@@ -45,11 +45,15 @@ import io.kalishak.galacticraftlegacy.client.renderer.environment.DummyWeatherRe
 import io.kalishak.galacticraftlegacy.client.renderer.environment.sky.MoonSkyRenderer;
 import io.kalishak.galacticraftlegacy.client.renderer.environment.sky.OrbitalSkyRenderer;
 import io.kalishak.galacticraftlegacy.client.renderer.environment.sky.SpaceSkyRenderer;
+import io.kalishak.galacticraftlegacy.client.renderer.item.model.RotatingSpecialModelWrapper;
+import io.kalishak.galacticraftlegacy.client.renderer.item.properties.conditional.ClientConfigProperty;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.conditional.IsHotProperty;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.numeric.DungeonLocatorAngle;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.range.FluidAmountProperty;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.select.SchematicTierProperty;
-import io.kalishak.galacticraftlegacy.client.renderer.special.*;
+import io.kalishak.galacticraftlegacy.client.renderer.special.KeySpecialRenderer;
+import io.kalishak.galacticraftlegacy.client.renderer.special.NasaWorkbenchSpecialRenderer;
+import io.kalishak.galacticraftlegacy.client.renderer.special.vehicle.*;
 import io.kalishak.galacticraftlegacy.data.client.GalacticraftSpritesProvider;
 import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.world.entity.GalacticraftEntityTypes;
@@ -114,6 +118,7 @@ public class GalacticraftClient {
         bus.addListener(this::addRenderStates);
 
         bus.addListener(this::registerSelectItemModelProperty);
+        bus.addListener(this::registerItemModelWrappers);
         bus.addListener(this::registerSpecialRenderers);
         bus.addListener(this::registerDimensionTransitionScreen);
 
@@ -334,6 +339,10 @@ public class GalacticraftClient {
         event.register(Constants.id("dungeon_location"), DungeonLocatorAngle.MAP_CODEC);
     }
 
+    private void registerItemModelWrappers(RegisterItemModelsEvent event) {
+        event.register(Constants.id("special_rotating"), RotatingSpecialModelWrapper.Unbaked.MAP_CODEC);
+    }
+
     private void registerSpecialRenderers(RegisterSpecialModelRendererEvent event) {
         event.register(Constants.id("key_renderer"), KeySpecialRenderer.Unbaked.MAP_CODEC);
         event.register(Constants.id("nasa_workbench_renderer"), NasaWorkbenchSpecialRenderer.Unbaked.MAP_CODEC);
@@ -348,6 +357,7 @@ public class GalacticraftClient {
 
     private void registerConditionalItemModelProperty(RegisterConditionalItemModelPropertyEvent event) {
         event.register(Constants.id("is_hot"), IsHotProperty.MAP_CODEC);
+        event.register(Constants.id("icon_rotate"), ClientConfigProperty.MAP_CODEC);
     }
 
     private void addRenderStates(RegisterRenderStateModifiersEvent event) {

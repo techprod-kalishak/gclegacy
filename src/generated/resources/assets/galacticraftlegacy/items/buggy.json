@@ -1,9 +1,17 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "galacticraftlegacy:item/buggy",
-    "model": {
-      "type": "galacticraftlegacy:buggy"
-    }
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftlegacy:item/buggy_plain"
+    },
+    "on_true": {
+      "type": "galacticraftlegacy:special_rotating",
+      "base": "galacticraftlegacy:item/buggy",
+      "model": {
+        "type": "galacticraftlegacy:buggy"
+      }
+    },
+    "property": "galacticraftlegacy:icon_rotate"
   }
 }

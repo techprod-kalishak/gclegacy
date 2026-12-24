@@ -68,7 +68,7 @@ public sealed interface KeyComponent {
                 return translated();
             }
 
-            return Component.translatable(this.translationKey, arg);
+            return Component.translatable(this.translationKey, arg).withStyle(this.styled);
         }
     }
 

@@ -13,6 +13,7 @@ import io.kalishak.galacticraftlegacy.component.flag.FlagData;
 import io.kalishak.galacticraftlegacy.config.ClientConfig;
 import io.kalishak.galacticraftlegacy.config.values.EnergyUnit;
 import io.kalishak.galacticraftlegacy.references.Constants;
+import io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket.PrebuildRocketType;
 import io.kalishak.galacticraftlegacy.world.inventory.container.memory.CraftingMemory;
 import io.kalishak.galacticraftlegacy.world.item.FeatureTier;
 import io.kalishak.galacticraftlegacy.world.item.KeyLock;
@@ -113,6 +114,10 @@ public final class GalacticraftDataComponents {
             "rocket_part",
             builder -> builder.persistent(VehiclePart.CODEC).networkSynchronized(VehiclePart.STREAM_CODEC).cacheEncoding()
     );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<PrebuildRocketType>> ROCKET_TYPE = REGISTRY.registerComponentType(
+            "rocket_type",
+            builder -> builder.persistent(PrebuildRocketType.CODEC).networkSynchronized(PrebuildRocketType.STREAM_CODEC).cacheEncoding()
+    );
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Holder<SchematicVariant>>> SCHEMATIC = REGISTRY.registerComponentType(
             "schematic",
             builder -> builder.persistent(SchematicVariant.CODEC).networkSynchronized(SchematicVariant.STREAM_CODEC).ignoreSwapAnimation()
@@ -195,6 +200,7 @@ public final class GalacticraftDataComponents {
         appendIfHolderPresent(event::registerAppender, TooltipLocation.HEAD, GalacticraftDataComponents.SCHEMATIC);
         appendIfPresent(event::registerAppender, TooltipLocation.POST_CUSTOM, GalacticraftDataComponents.SHIELD_CONTROLLER);
         appendIfPresent(event::registerAppender, TooltipLocation.HEAD, GalacticraftDataComponents.CANNED_FOOD);
+        appendIfPresent(event::registerAppender, TooltipLocation.HEAD, GalacticraftDataComponents.ROCKET_TYPE);
         appendCapacitor(event::registerAppender);
         appendFluidTank(event::registerAppender);
     }

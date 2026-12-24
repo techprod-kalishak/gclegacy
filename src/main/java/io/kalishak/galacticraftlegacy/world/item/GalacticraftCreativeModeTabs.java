@@ -12,6 +12,8 @@ import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
 import io.kalishak.galacticraftlegacy.component.SchematicVariant;
 import io.kalishak.galacticraftlegacy.references.GalacticraftComponents;
 import io.kalishak.galacticraftlegacy.registry.GalacticraftRegistries;
+import io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket.PrebuildRocketType;
+import io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket.RocketTier;
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluids;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -79,6 +81,7 @@ public final class GalacticraftCreativeModeTabs {
         output.accept(GalacticraftItems.SPACE_EMERGENCY_KIT);
         output.accept(GalacticraftItems.PROTO_SHIELD_CONTROLLER);
         output.accept(GalacticraftItems.SHIELD_CONTROLLER);
+        fillRockets(output, GalacticraftItems.TIER_1_ROCKET);
         output.accept(GalacticraftItems.TIN_CANISTER);
         output.accept(GalacticraftItems.COPPER_CANISTER);
         output.accept(GalacticraftItems.FLUID_CANISTER);
@@ -388,6 +391,20 @@ public final class GalacticraftCreativeModeTabs {
             itemstack.set(GalacticraftDataComponents.SCHEMATIC, holder);
             output.accept(itemstack);
         });
+    }
+
+    private static void fillRockets(CreativeModeTab.Output output, ItemLike rocket) {
+        output.accept(rocket);
+
+        for (RocketTier.Type type : RocketTier.Type.values()) {
+            if (type.getAdditionalSlots() == 0) {
+                continue;
+            }
+
+            ItemStack stack = new ItemStack(rocket);
+            stack.set(GalacticraftDataComponents.ROCKET_TYPE, new PrebuildRocketType(type));
+            output.accept(stack);
+        }
     }
 
 //    private static void flag(CreativeModeTab.Output output, HolderLookup.RegistryLookup<FlagMaterial> flagMaterials) {

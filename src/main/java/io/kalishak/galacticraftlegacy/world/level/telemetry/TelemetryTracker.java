@@ -29,7 +29,7 @@ public class TelemetryTracker {
     private final @Nullable ServerLevel serverLevel;
     private final List<GlobalPos> trackers = new ArrayList<>();
     private final List<GlobalPos> launchControllers = new ArrayList<>();
-    private final Set<GloballyReferencedEntity<?>> trackables = new HashSet<>();
+    private final Set<GloballyReferencedEntity<?>> trackable = new HashSet<>();
 
     public static TelemetryTracker get(MinecraftServer server) {
         if (instance == null) {
@@ -48,7 +48,7 @@ public class TelemetryTracker {
     public TelemetryTracker(@Nullable ServerLevel serverLevel, List<GlobalPos> trackers, Set<GloballyReferencedEntity<UniquelyIdentifyable>> trackables, List<GlobalPos> launchControllers) {
         this.serverLevel = serverLevel;
         this.trackers.addAll(trackers);
-        this.trackables.addAll(trackables);
+        this.trackable.addAll(trackables);
         this.launchControllers.addAll(launchControllers);
     }
 
@@ -95,17 +95,17 @@ public class TelemetryTracker {
     }
 
     public void addTrackable(Trackable<?> trackable) {
-        this.trackables.add(trackable.asReference());
+        this.trackable.add(trackable.asReference());
     }
 
     public void removeTrackable(Trackable<?> trackable) {
-        this.trackables.remove(trackable.asReference());
+        this.trackable.remove(trackable.asReference());
     }
 
     public Set<? extends Entity> getTrackedEntities(Predicate<ResourceKey<Level>> fromLevel) {
         if (this.serverLevel == null) return Collections.emptySet();
 
-        return this.trackables.stream()
+        return this.trackable.stream()
                 .filter(referencedEntity -> fromLevel.test(referencedEntity.knownDimension))
                 .map(referencedEntity -> this.serverLevel.getEntities().get(referencedEntity.getReference().getUUID()))
                 .filter(Objects::nonNull)

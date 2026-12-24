@@ -9,12 +9,14 @@ package io.kalishak.galacticraftlegacy.data.client.models.model;
 
 import io.kalishak.galacticraftlegacy.aunified.data.model.ExtendedItemModelGenerator;
 import io.kalishak.galacticraftlegacy.client.item.ColorByFluid;
+import io.kalishak.galacticraftlegacy.client.renderer.item.model.RotatingSpecialModelWrapper;
+import io.kalishak.galacticraftlegacy.client.renderer.item.properties.conditional.ClientConfigProperty;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.conditional.IsHotProperty;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.numeric.DungeonLocatorAngle;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.range.FluidAmountProperty;
 import io.kalishak.galacticraftlegacy.client.renderer.item.properties.select.SchematicTierProperty;
 import io.kalishak.galacticraftlegacy.client.renderer.special.KeySpecialRenderer;
-import io.kalishak.galacticraftlegacy.client.renderer.special.SpecialVehicleRenderer;
+import io.kalishak.galacticraftlegacy.client.renderer.special.vehicle.SpecialVehicleRenderer;
 import io.kalishak.galacticraftlegacy.component.GalacticraftDataComponents;
 import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.world.item.FeatureTier;
@@ -27,11 +29,14 @@ import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
 
 import java.util.List;
+import java.util.Optional;
 
 public class GalacticraftItemModelGenerators extends ExtendedItemModelGenerator {
     public static final List<TrimMaterialData> MODDED_TRIMS = List.of(
@@ -117,10 +122,39 @@ public class GalacticraftItemModelGenerators extends ExtendedItemModelGenerator 
         );
     }
 
-    public void createVehicleLike(VehicleItem rocketItem, SpecialVehicleRenderer.Unbaked<?> unbaked) {
-        Identifier model = GalacticraftModelTemplates.ROTATING_ITEM.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
-        ItemModel.Unbaked unbakedModel = ItemModelUtils.specialModel(model, unbaked);
-        this.itemModelOutput.accept(rocketItem, unbakedModel);
+    public void createVehicleLike(VehicleItem rocketItem, SpecialVehicleRenderer.Unbaked<Float> unbaked) {
+        Identifier base = GalacticraftModelTemplates.ROTATING_VEHICLE.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
+        ItemModel.Unbaked rotatedUnbaked = new RotatingSpecialModelWrapper.Unbaked(base, unbaked, Optional.empty());
+        this.itemModelOutput.accept(
+                rocketItem,
+                ItemModelUtils.conditional(
+                        ClientConfigProperty.ICONS_ROTATION,
+                        rotatedUnbaked,
+                        ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(rocketItem).withPath(path -> path + "_plain"), TextureMapping.layer0(rocketItem), this.modelOutput))
+                )
+        );
+    }
+
+    public void createRotationalVehicle(VehicleItem rocketItem, SpecialVehicleRenderer.Unbaked<?> unbaked) {
+        Identifier base = GalacticraftModelTemplates.ROTATING_VEHICLE.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
+        ItemModel.Unbaked rotatedUnbaked = new RotatingSpecialModelWrapper.Unbaked(base.withPath(path -> path + "_inventory"), unbaked, Optional.empty());
+        ItemModel.Unbaked regularUnbaked = ItemModelUtils.specialModel(base, unbaked);
+        this.itemModelOutput.accept(
+                rocketItem,
+                ItemModelUtils.select(
+                        new DisplayContext(),
+                        regularUnbaked,
+                        ItemModelUtils.when(
+                                ItemDisplayContext.GUI,
+                                ItemModelUtils.conditional(
+                                        ClientConfigProperty.ICONS_ROTATION,
+                                        rotatedUnbaked,
+                                        ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(rocketItem).withPath(path -> path + "_plain"), TextureMapping.layer0(rocketItem), this.modelOutput))
+                                )
+                        )
+                )
+
+        );
     }
 
     public void createMeteorChunk(Item meteorChunk) {

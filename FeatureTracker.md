@@ -155,6 +155,12 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Space Emergency Kit 
 - [x] Shield Controller
 - [ ] Rocket items 
+  - [ ] Tier 1
+  - [ ] Tier 2
+  - [ ] Tier 3
+  - [ ] Moon Buggy
+  - [ ] Cargo Rocket
+  - [ ] Astro Miner
 - [x] Tin Canister 
 - [x] Copper Canister 
 - [x] Canisters
@@ -176,7 +182,6 @@ Please note that the following list is a preliminary outline of planned features
 - [x] Buggy Wheel 
 - [x] Buggy Seat 
 - [x] Buggy Storage Box 
-- [ ] Buggy Item 
 - [x] Single Solar Module 
 - [x] Full Solar Panel 
 - [x] Raw Silicon 

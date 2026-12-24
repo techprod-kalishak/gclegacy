@@ -10,12 +10,12 @@ package io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket;
 import com.mojang.serialization.Codec;
 import io.kalishak.galacticraftlegacy.attachment.GalacticraftAttachments;
 import io.kalishak.galacticraftlegacy.attachment.entity.PlayerSpaceData;
-import io.kalishak.galacticraftlegacy.world.score.race.SpaceRaceHooks;
-import io.kalishak.galacticraftlegacy.world.score.race.SpaceRaceScoreboard;
-import io.kalishak.galacticraftlegacy.world.score.race.SpaceRaceTeam;
 import io.kalishak.galacticraftlegacy.codec.SerializableEnum;
 import io.kalishak.galacticraftlegacy.world.damagesource.GalacticraftDamageTypes;
 import io.kalishak.galacticraftlegacy.world.entity.Trackable;
+import io.kalishak.galacticraftlegacy.world.score.race.SpaceRaceHooks;
+import io.kalishak.galacticraftlegacy.world.score.race.SpaceRaceScoreboard;
+import io.kalishak.galacticraftlegacy.world.score.race.SpaceRaceTeam;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.codec.StreamCodec;
@@ -68,6 +68,10 @@ public abstract class AbstractSpaceShip extends VehicleEntity implements Trackab
 
         this.owner = EntityReference.of(owner);
         this.addToTelemetry = true;
+
+        if (!addToTracker()) {
+            LOGGER.warn("Adding to tracker failed!");
+        }
     }
 
     protected AbstractSpaceShip(EntityType<?> entityType, Level level, Supplier<Item> droppedItemSupplier) {
@@ -105,7 +109,7 @@ public abstract class AbstractSpaceShip extends VehicleEntity implements Trackab
 
     @Override
     protected void addAdditionalSaveData(ValueOutput valueOutput) {
-        this.owner.store(valueOutput, "Owner");
+        EntityReference.store(this.owner, valueOutput, "Owner");
         valueOutput.putByte("LaunchPhase", this.entityData.get(DATA_LAUNCH_PHASE_ID));
         valueOutput.putFloat("RollAmplitude", getRollAmplitude());
         valueOutput.putFloat("TimeSinceLaunch", getTimeSinceLaunch());
@@ -165,6 +169,7 @@ public abstract class AbstractSpaceShip extends VehicleEntity implements Trackab
 
     protected void destroy(ServerLevel level, ItemStack rocket) {
         kill(level);
+
         if (level.getGameRules().get(GameRules.ENTITY_DROPS)) {
             rocket.set(DataComponents.CUSTOM_NAME, getCustomName());
             spawnAtLocation(level, rocket);
@@ -188,10 +193,6 @@ public abstract class AbstractSpaceShip extends VehicleEntity implements Trackab
         this.ownTicks++;
 
         super.tick();
-
-        if (!addToTracker()) {
-            LOGGER.warn("Adding to tracker failed!");
-        }
 
         getPassengers().forEach(e -> e.fallDistance = 0.0D);
 

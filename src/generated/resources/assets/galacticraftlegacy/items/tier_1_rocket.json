@@ -1,9 +1,33 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "galacticraftlegacy:item/tier_1_rocket",
-    "model": {
-      "type": "galacticraftlegacy:tier_1_rocket"
-    }
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftlegacy:item/tier_1_rocket_plain"
+    },
+    "on_true": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "galacticraftlegacy:special_rotating",
+            "base": "galacticraftlegacy:item/tier_1_rocket_inventory",
+            "model": {
+              "type": "galacticraftlegacy:tier_1_rocket"
+            }
+          },
+          "when": "gui"
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:special",
+        "base": "galacticraftlegacy:item/tier_1_rocket",
+        "model": {
+          "type": "galacticraftlegacy:tier_1_rocket"
+        }
+      },
+      "property": "minecraft:display_context"
+    },
+    "property": "galacticraftlegacy:icon_rotate"
   }
 }

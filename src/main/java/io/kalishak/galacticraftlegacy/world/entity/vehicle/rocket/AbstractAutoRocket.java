@@ -8,20 +8,20 @@
 package io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket;
 
 import com.mojang.serialization.Codec;
-import io.kalishak.galacticraftlegacy.config.CommonConfig;
 import io.kalishak.galacticraftlegacy.Galacticraft;
 import io.kalishak.galacticraftlegacy.codec.SerializableEnum;
+import io.kalishak.galacticraftlegacy.config.CommonConfig;
 import io.kalishak.galacticraftlegacy.data.GalacticraftTags;
-import io.kalishak.galacticraftlegacy.world.level.telemetry.TelemetryTracker;
 import io.kalishak.galacticraftlegacy.sounds.RocketSoundInstance;
 import io.kalishak.galacticraftlegacy.transfer.capability.fluid.SingleTankResourceHandler;
 import io.kalishak.galacticraftlegacy.world.entity.DockingEntity;
 import io.kalishak.galacticraftlegacy.world.entity.LandingEntity;
+import io.kalishak.galacticraftlegacy.world.level.block.entity.SoundboundEntity;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.FuelableDock;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.LandingPad;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.machine.LaunchControllerBlockEntity;
-import io.kalishak.galacticraftlegacy.world.level.block.entity.SoundboundEntity;
 import io.kalishak.galacticraftlegacy.world.level.material.fluid.GalacticraftFluids;
+import io.kalishak.galacticraftlegacy.world.level.telemetry.TelemetryTracker;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -57,6 +57,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -81,8 +82,8 @@ public abstract class AbstractAutoRocket extends AbstractSpaceShip implements La
     protected static final EntityDataAccessor<Byte> DATA_STATUS_ID = SynchedEntityData.defineId(AbstractAutoRocket.class, EntityDataSerializers.BYTE);
     protected static final EntityDataAccessor<Long> DATA_STATUS_COOLDOWN_ID = SynchedEntityData.defineId(AbstractAutoRocket.class, EntityDataSerializers.LONG);
     protected static final EntityDataAccessor<Long> DATA_LAST_STATUS_COOLDOWN_ID = SynchedEntityData.defineId(AbstractAutoRocket.class, EntityDataSerializers.LONG);
-    protected final ItemStacksResourceHandler items;
-    protected final SingleTankResourceHandler fluid = new SingleTankResourceHandler(FUEL_CAPACITY);
+    protected ItemStacksResourceHandler items;
+    protected SingleTankResourceHandler fluid = new SingleTankResourceHandler(FUEL_CAPACITY);
     protected @Nullable LaunchControllerBlockEntity launchController;
     protected @Nullable BlockEntity landingPad;
     protected RocketSoundInstance soundUpdater;
@@ -219,7 +220,6 @@ public abstract class AbstractAutoRocket extends AbstractSpaceShip implements La
 
     @Override
     public void tick() {
-
         if (getLaunchPhase() == LaunchPhase.LANDING && hasEnoughFuel(this, 0)) {
             if (getTargetPos() != null) {
                 double yDiff = getY() - getOnPadOffset() - getTargetPos().pos().getY();
@@ -701,6 +701,19 @@ public abstract class AbstractAutoRocket extends AbstractSpaceShip implements La
 
     public void setLastStatusCooldown(long lastStatusCooldown) {
         this.entityData.set(DATA_LAST_STATUS_COOLDOWN_ID, lastStatusCooldown);
+    }
+
+    protected void updateInventory(RocketTier.Type type) {
+        if (!ResourceHandlerUtil.isEmpty(this.items)) {
+            LOGGER.warn("Attempted to change inventory while vehicle had items, operation was canceled.");
+            return;
+        }
+
+        if (this.items.size() != type.getAdditionalSlots()) {
+            LOGGER.debug("{} has changed its inventory size, old: {}, new: {}", getType(), this.items.size(), type.getAdditionalSlots());
+            this.items = new ItemStacksResourceHandler(type.getAdditionalSlots());
+            level().invalidateCapabilities(blockPosition());
+        }
     }
 
     @Override

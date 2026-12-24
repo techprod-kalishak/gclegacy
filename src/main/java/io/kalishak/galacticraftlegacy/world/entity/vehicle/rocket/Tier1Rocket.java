@@ -24,10 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
-import net.minecraft.world.entity.EntityReference;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -39,6 +36,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -53,6 +51,11 @@ public class Tier1Rocket extends TieredRocket {
 
     public Tier1Rocket(EntityType<?> entityType, Level level) {
         super(entityType, level, FeatureTier.TIER_1, Type.DEFAULT, GalacticraftItems.TIER_1_ROCKET::value);
+    }
+
+    @Override
+    public MoveSimulationType getMoveSimulationType() {
+        return MoveSimulationType.SERVER_AND_CLIENT;
     }
 
     @Override
@@ -116,7 +119,7 @@ public class Tier1Rocket extends TieredRocket {
     }
 
     @Override
-    public void onTransition(ServerPlayer serverPlayer) {
+    public void onTransition(@NonNull ServerPlayer serverPlayer) {
         PlayerSpaceData spaceData = serverPlayer.getData(GalacticraftAttachments.PLAYER_SPACE_DATA);
         DataComponentPatch.Builder patchBuilder = DataComponentPatch.builder();
         FluidStack fuel = FluidUtil.getStack(this.fluid, 0);

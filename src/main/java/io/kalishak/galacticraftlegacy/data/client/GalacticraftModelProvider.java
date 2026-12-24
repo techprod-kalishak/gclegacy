@@ -9,7 +9,7 @@ package io.kalishak.galacticraftlegacy.data.client;
 
 import io.kalishak.galacticraftlegacy.Galacticraft;
 import io.kalishak.galacticraftlegacy.aunified.data.model.ExtendedModelProvider;
-import io.kalishak.galacticraftlegacy.client.renderer.special.*;
+import io.kalishak.galacticraftlegacy.client.renderer.special.vehicle.*;
 import io.kalishak.galacticraftlegacy.data.client.models.model.GalacticraftBlockModelGenerators;
 import io.kalishak.galacticraftlegacy.data.client.models.model.GalacticraftItemModelGenerators;
 import io.kalishak.galacticraftlegacy.data.client.models.model.GalacticraftTextureMapping;
@@ -327,7 +327,7 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.SOLAR_ARRAY_WAFER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.SOLAR_ARRAY_PANEL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.ATOMIC_BATTERY.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.createVehicleLike(GalacticraftItems.TIER_1_ROCKET.get(), new Tier1RocketSpecialRenderer.Unbaked());
+        itemModels.createRotationalVehicle(GalacticraftItems.TIER_1_ROCKET.get(), new Tier1RocketSpecialRenderer.Unbaked());
         itemModels.createVehicleLike(GalacticraftItems.BUGGY.get(), new BuggySpecialRenderer.Unbaked());
         itemModels.createVehicleLike(GalacticraftItems.TIER_2_ROCKET.get(), new Tier2RocketSpecialRenderer.Unbaked());
         itemModels.createVehicleLike(GalacticraftItems.CARGO_ROCKET.get(), new CargoRocketSpecialRenderer.Unbaked());

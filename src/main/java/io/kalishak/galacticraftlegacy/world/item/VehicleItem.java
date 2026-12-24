@@ -7,13 +7,13 @@
 
 package io.kalishak.galacticraftlegacy.world.item;
 
+import io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket.TieredRocket;
 import io.kalishak.galacticraftlegacy.world.level.block.AbstractPadBlock;
 import io.kalishak.galacticraftlegacy.world.level.block.PadState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +24,9 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Supplier;
 
@@ -39,27 +41,24 @@ public class VehicleItem extends Item {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public @NonNull InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
+        BlockPos clickedPos = context.getClickedPos();
         Direction clickedFace = context.getClickedFace();
-        BlockPos blockPos = pos.relative(clickedFace);
+        BlockState state = level.getBlockState(clickedPos);
         Player player = context.getPlayer();
         ItemStack itemInHand = context.getItemInHand();
 
-        if (player != null && !this.mayPlace(level, player, clickedFace, itemInHand, blockPos)) {
+        if (player == null || !mayPlace(player, clickedFace, itemInHand, clickedPos, state)) {
             return InteractionResult.FAIL;
         }
 
-        Entity entity = this.entityTypeSupplier.get().create(level, EntitySpawnReason.SPAWN_ITEM_USE);
+        VehicleEntity vehicle =  TieredRocket.create(this.entityTypeSupplier.get(), level, EntitySpawnReason.SPAWN_ITEM_USE, clickedPos, player, itemInHand);
 
-        if (entity instanceof VehicleEntity vehicleEntity) {
-            EntityType.createDefaultStackConfig(level, itemInHand, player).apply(vehicleEntity);
-            vehicleEntity.setPos(pos.getX(), pos.getY(), pos.getZ());
-
+        if (vehicle != null) {
             if (!level.isClientSide()) {
-                level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
-                level.addFreshEntity(vehicleEntity);
+                level.gameEvent(player, GameEvent.ENTITY_PLACE, clickedPos);
+                level.addFreshEntity(vehicle);
             }
 
             itemInHand.shrink(1);
@@ -69,19 +68,21 @@ public class VehicleItem extends Item {
         return InteractionResult.CONSUME;
     }
 
-    protected boolean mayPlace(Level level, Player player, Direction direction, ItemStack itemStack, BlockPos blockPos) {
-        BlockState state = level.getBlockState(blockPos);
+    protected boolean mayPlace(Player player, Direction direction, ItemStack itemStack, BlockPos blockPos, BlockState state) {
+        if (direction != Direction.UP) {
+            return false;
+        }
 
         if (state.is(this.placedOn)) {
             if (state.hasProperty(AbstractPadBlock.PAD_STATE)) {
                 PadState padState = state.getValue(AbstractPadBlock.PAD_STATE);
 
-                if (padState != PadState.CENTER) {
-                    return false;
+                if (padState == PadState.CENTER) {
+                    if (state.hasProperty(BlockStateProperties.OCCUPIED) && !state.getValue(BlockStateProperties.OCCUPIED)) {
+                        return player.mayUseItemAt(blockPos, direction, itemStack);
+                    }
                 }
             }
-
-            return player.mayUseItemAt(blockPos, direction, itemStack);
         }
 
         return false;

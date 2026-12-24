@@ -1,9 +1,17 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "galacticraftlegacy:item/cargo_rocket",
-    "model": {
-      "type": "galacticraftlegacy:cargo_rocket"
-    }
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftlegacy:item/cargo_rocket_plain"
+    },
+    "on_true": {
+      "type": "galacticraftlegacy:special_rotating",
+      "base": "galacticraftlegacy:item/cargo_rocket",
+      "model": {
+        "type": "galacticraftlegacy:cargo_rocket"
+      }
+    },
+    "property": "galacticraftlegacy:icon_rotate"
   }
 }

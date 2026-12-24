@@ -1,9 +1,17 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "galacticraftlegacy:item/astro_miner",
-    "model": {
-      "type": "galacticraftlegacy:astro_miner"
-    }
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftlegacy:item/astro_miner_plain"
+    },
+    "on_true": {
+      "type": "galacticraftlegacy:special_rotating",
+      "base": "galacticraftlegacy:item/astro_miner",
+      "model": {
+        "type": "galacticraftlegacy:astro_miner"
+      }
+    },
+    "property": "galacticraftlegacy:icon_rotate"
   }
 }

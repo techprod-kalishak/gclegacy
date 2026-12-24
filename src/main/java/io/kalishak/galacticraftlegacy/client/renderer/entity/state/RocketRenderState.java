@@ -19,4 +19,5 @@ public class RocketRenderState extends EntityRenderState {
     public float roll;
     public float previousYRot;
     public float previousXRot;
+    public float ticks;
 }

@@ -47,7 +47,14 @@ public class TelemetryTrackerSaveData extends SavedData {
     }
 
     static TelemetryTrackerSaveData.Packed get(MinecraftServer server) {
-        return server.getDataStorage().computeIfAbsent(TelemetryTrackerSaveData.SAVE_DATA_ID).packedTracker;
+        TelemetryTrackerSaveData telemetryTracker = server.getDataStorage().get(TelemetryTrackerSaveData.SAVE_DATA_ID);
+
+        if (telemetryTracker == null) {
+            telemetryTracker = new TelemetryTrackerSaveData();
+            server.getDataStorage().set(TelemetryTrackerSaveData.SAVE_DATA_ID, telemetryTracker);
+        }
+
+        return telemetryTracker.packedTracker;
     }
 
     public record Packed(ResourceKey<Level> dimension, List<GlobalPos> trackers, Set<GloballyReferencedEntity<UniquelyIdentifyable>> trackables, List<GlobalPos> launchControllers) {

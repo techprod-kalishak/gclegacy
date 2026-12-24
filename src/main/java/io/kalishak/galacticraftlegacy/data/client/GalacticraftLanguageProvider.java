@@ -47,6 +47,8 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         GalacticraftComponents.CREATIVE_MODE_TAB_ITEMS.translate(this::add, "Galacticraft Legacy Items");
         GalacticraftComponents.CREATIVE_MODE_TAB_BLOCKS.translate(this::add, "Galacticraft Legacy Blocks");
         GalacticraftComponents.CREATIVE_ONLY.translate(this::add, "Creative Only");
+        GalacticraftComponents.ROCKET_STORAGE.translate(this::add, "Storage Space: %s");
+        GalacticraftComponents.PRE_FUELED.translate(this::add, "Pre-fueled");
         GalacticraftComponents.INFINITE.translate(this::add, "Infinite");
         GalacticraftComponents.ATOMIC_BATTERY_DESCRIPTION.translate(this::add, "Low Energy Output");
         GalacticraftComponents.TOOLTIP_BATTERY.translate(this::add, "Energy Stored:");
@@ -487,6 +489,12 @@ public class GalacticraftLanguageProvider extends ExtendedLanguageProvider {
         addItem(GalacticraftItems.SOLAR_DUST, "Solar Dust");
         addItem(GalacticraftItems.SOLAR_ARRAY_WAFER, "Solar Array Wafer");
         addItem(GalacticraftItems.ATOMIC_BATTERY, "Atomic Battery");
+        addItem(GalacticraftItems.TIER_1_ROCKET, "Tier 1 Rocket");
+        addItem(GalacticraftItems.TIER_2_ROCKET, "Tier 2 Rocket");
+        addItem(GalacticraftItems.TIER_3_ROCKET, "Tier 3 Rocket");
+        addItem(GalacticraftItems.BUGGY, "Moon Buggy");
+        addItem(GalacticraftItems.CARGO_ROCKET, "Cargo Rocket");
+        addItem(GalacticraftItems.ASTRO_MINER, "Astro Miner");
         addItem(GalacticraftItems.SOLAR_ARRAY_PANEL, "Solar Array Panel");
         addItem(GalacticraftItems.EVOLVED_CREEPER_SPAWN_EGG, "Evolved Creeper Spawn Egg");
         addItem(GalacticraftItems.EVOLVED_ENDERMAN_SPAWN_EGG, "Evolved Enderman Spawn Egg");

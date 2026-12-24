@@ -19,12 +19,17 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.NonNull;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
 public class Tier1RocketRenderer extends EntityRenderer<Tier1Rocket, RocketRenderState> {
-    public static final Identifier TEXTURES = Constants.texture("");
+    public static final Identifier TEXTURES = Constants.id("textures/entity/rocket/tier_1.png");
     private final Tier1RocketModel model;
 
     public Tier1RocketRenderer(EntityRendererProvider.Context context) {
@@ -34,7 +39,7 @@ public class Tier1RocketRenderer extends EntityRenderer<Tier1Rocket, RocketRende
     }
 
     @Override
-    public RocketRenderState createRenderState() {
+    public @NonNull RocketRenderState createRenderState() {
         return new RocketRenderState();
     }
 
@@ -52,6 +57,7 @@ public class Tier1RocketRenderer extends EntityRenderer<Tier1Rocket, RocketRende
     @Override
     public void submit(RocketRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
+        poseStack.translate(-0.5F, 0.0F, -0.5F);
 
         if (state.roll > 0.0F) {
             float i = state.launched ? (5 - Mth.floor(state.timeUntilLaunch / 85.0F)) / 10.0F : 0.3F;
@@ -66,7 +72,7 @@ public class Tier1RocketRenderer extends EntityRenderer<Tier1Rocket, RocketRende
                 poseStack,
                 this.model.renderType(TEXTURES),
                 state.lightCoords,
-                -1,
+                OverlayTexture.NO_OVERLAY,
                 -1,
                 null,
                 state.outlineColor

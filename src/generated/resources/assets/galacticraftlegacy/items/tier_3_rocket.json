@@ -1,9 +1,17 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "galacticraftlegacy:item/tier_3_rocket",
-    "model": {
-      "type": "galacticraftlegacy:tier_3_rocket"
-    }
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "galacticraftlegacy:item/tier_3_rocket_plain"
+    },
+    "on_true": {
+      "type": "galacticraftlegacy:special_rotating",
+      "base": "galacticraftlegacy:item/tier_3_rocket",
+      "model": {
+        "type": "galacticraftlegacy:tier_3_rocket"
+      }
+    },
+    "property": "galacticraftlegacy:icon_rotate"
   }
 }

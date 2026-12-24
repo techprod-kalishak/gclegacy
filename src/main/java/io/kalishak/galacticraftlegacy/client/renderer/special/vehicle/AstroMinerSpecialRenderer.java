@@ -5,7 +5,7 @@
  * See LICENSE file for more details
  */
 
-package io.kalishak.galacticraftlegacy.client.renderer.special;
+package io.kalishak.galacticraftlegacy.client.renderer.special.vehicle;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
@@ -15,20 +15,19 @@ import io.kalishak.galacticraftlegacy.client.renderer.entity.Tier1RocketRenderer
 import io.kalishak.galacticraftlegacy.client.renderer.entity.state.RocketRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
 public record AstroMinerSpecialRenderer(Tier1RocketModel model) implements SpecialVehicleRenderer<RocketRenderState, Tier1RocketModel> {
     @Override
-    public void submit(@Nullable Tier1RocketModel argument, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
-        poseStack.pushPose();
-        poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.scale(0.25F, 0.25F, 0.25F);
-
-        submitModel(submitNodeCollector, RocketRenderState.INSTANCE, poseStack, Tier1RocketRenderer.TEXTURES, lightCoords, overlayCoords, outlineColor);
-        poseStack.popPose();
+    public void submit(@Nullable Float argument, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
+        submitModel(submitNodeCollector, RocketRenderState.INSTANCE, argument, poseStack, Tier1RocketRenderer.TEXTURES, lightCoords, overlayCoords, outlineColor);
     }
 
-    public record Unbaked() implements SpecialModelRenderer.Unbaked<Tier1RocketModel> {
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<Float> {
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(Unbaked::new);
 
         @Override
@@ -37,7 +36,7 @@ public record AstroMinerSpecialRenderer(Tier1RocketModel model) implements Speci
         }
 
         @Override
-        public MapCodec<Unbaked> type() {
+        public @NonNull MapCodec<Unbaked> type() {
             return MAP_CODEC;
         }
     }
