@@ -1,21 +1,38 @@
 {
   "parent": "minecraft:block/thin_block",
   "display": {
-    "gui": {
+    "thirdperson_lefthand": {
       "rotation": [
-        10,
-        -45,
-        170
+        5,
+        0,
+        -90
       ],
       "scale": [
-        0.375,
-        0.375,
-        0.375
+        0.57,
+        0.57,
+        0.57
       ],
       "translation": [
-        0,
+        2,
         1.5,
-        -2.75
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        5,
+        0,
+        90
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ],
+      "translation": [
+        -11,
+        1.5,
+        0.5
       ]
     }
   }

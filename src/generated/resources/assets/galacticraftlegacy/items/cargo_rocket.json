@@ -1,17 +1,34 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "on_false": {
-      "type": "minecraft:model",
-      "model": "galacticraftlegacy:item/cargo_rocket_plain"
-    },
-    "on_true": {
-      "type": "galacticraftlegacy:special_rotating",
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:condition",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "galacticraftlegacy:item/cargo_rocket_plain"
+          },
+          "on_true": {
+            "type": "galacticraftlegacy:special_rotating",
+            "base": "galacticraftlegacy:item/cargo_rocket_inventory",
+            "model": {
+              "type": "galacticraftlegacy:cargo_rocket"
+            }
+          },
+          "property": "galacticraftlegacy:icon_rotate"
+        },
+        "when": "gui"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
       "base": "galacticraftlegacy:item/cargo_rocket",
       "model": {
-        "type": "galacticraftlegacy:cargo_rocket"
+        "type": "galacticraftlegacy:cargo_rocket",
+        "do_rotate": false
       }
     },
-    "property": "galacticraftlegacy:icon_rotate"
+    "property": "minecraft:display_context"
   }
 }

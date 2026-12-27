@@ -7,11 +7,23 @@
 
 package io.kalishak.galacticraftlegacy;
 
+import io.kalishak.galacticraftlegacy.client.renderer.special.vehicle.SpecialVehicleRenderer;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.neoforged.fml.common.asm.enumextension.EnumProxy;
+import net.neoforged.neoforge.client.IArmPoseTransformer;
 
 public class EnumExtensions {
+
+    public static final EnumProxy<HumanoidModel.ArmPose> ARM_POSE_WEIGHTING = new EnumProxy<>(
+            HumanoidModel.ArmPose.class,
+            false,
+            true,
+            (IArmPoseTransformer) SpecialVehicleRenderer::submitArmTransformation
+    );
 
     public static final EnumProxy<RecipeBookType> RECIPE_BOOK_TYPE_ARC_HEATING = new EnumProxy<>(RecipeBookType.class);
     public static final EnumProxy<RecipeBookType> RECIPE_BOOK_TYPE_COMPRESSING = new EnumProxy<>(RecipeBookType.class);

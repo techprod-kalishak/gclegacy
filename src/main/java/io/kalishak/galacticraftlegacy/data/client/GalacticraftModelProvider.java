@@ -10,10 +10,7 @@ package io.kalishak.galacticraftlegacy.data.client;
 import io.kalishak.galacticraftlegacy.Galacticraft;
 import io.kalishak.galacticraftlegacy.aunified.data.model.ExtendedModelProvider;
 import io.kalishak.galacticraftlegacy.client.renderer.special.vehicle.*;
-import io.kalishak.galacticraftlegacy.data.client.models.model.GalacticraftBlockModelGenerators;
-import io.kalishak.galacticraftlegacy.data.client.models.model.GalacticraftItemModelGenerators;
-import io.kalishak.galacticraftlegacy.data.client.models.model.GalacticraftTextureMapping;
-import io.kalishak.galacticraftlegacy.data.client.models.model.GalacticraftTexturedModel;
+import io.kalishak.galacticraftlegacy.data.client.models.model.*;
 import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.world.item.FeatureTier;
 import io.kalishak.galacticraftlegacy.world.item.GalacticraftItems;
@@ -327,11 +324,11 @@ public class GalacticraftModelProvider extends ExtendedModelProvider<Galacticraf
         itemModels.generateFlatItem(GalacticraftItems.SOLAR_ARRAY_WAFER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.SOLAR_ARRAY_PANEL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(GalacticraftItems.ATOMIC_BATTERY.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.createRotationalVehicle(GalacticraftItems.TIER_1_ROCKET.get(), new Tier1RocketSpecialRenderer.Unbaked());
-        itemModels.createVehicleLike(GalacticraftItems.BUGGY.get(), new BuggySpecialRenderer.Unbaked());
-        itemModels.createVehicleLike(GalacticraftItems.TIER_2_ROCKET.get(), new Tier2RocketSpecialRenderer.Unbaked());
-        itemModels.createVehicleLike(GalacticraftItems.CARGO_ROCKET.get(), new CargoRocketSpecialRenderer.Unbaked());
-        itemModels.createVehicleLike(GalacticraftItems.TIER_3_ROCKET.get(), new Tier3RocketSpecialRenderer.Unbaked());
-        itemModels.createVehicleLike(GalacticraftItems.ASTRO_MINER.get(), new AstroMinerSpecialRenderer.Unbaked());
+        itemModels.createRotationalVehicle(GalacticraftItems.TIER_1_ROCKET.get(), Tier1RocketSpecialRenderer.Unbaked::new);
+        itemModels.createRotationalVehicle(GalacticraftItems.BUGGY.get(), BuggySpecialRenderer.Unbaked::new, GalacticraftModelTemplates.VEHICLE, GalacticraftModelTemplates.ROTATING_VEHICLE);
+        itemModels.createRotationalVehicle(GalacticraftItems.TIER_2_ROCKET.get(), Tier2RocketSpecialRenderer.Unbaked::new);
+        itemModels.createRotationalVehicle(GalacticraftItems.CARGO_ROCKET.get(), CargoRocketSpecialRenderer.Unbaked::new);
+        itemModels.createRotationalVehicle(GalacticraftItems.TIER_3_ROCKET.get(), Tier3RocketSpecialRenderer.Unbaked::new);
+        itemModels.createRotationalVehicle(GalacticraftItems.ASTRO_MINER.get(), AstroMinerSpecialRenderer.Unbaked::new, GalacticraftModelTemplates.VEHICLE, GalacticraftModelTemplates.ROTATING_VEHICLE);
     }
 }

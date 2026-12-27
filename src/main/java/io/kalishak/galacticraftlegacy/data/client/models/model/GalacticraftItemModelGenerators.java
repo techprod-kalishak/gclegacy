@@ -24,10 +24,7 @@ import io.kalishak.galacticraftlegacy.world.item.VehicleItem;
 import io.kalishak.galacticraftlegacy.world.item.equipment.trim.GalacticraftTrimMaterials;
 import io.kalishak.galacticraftlegacy.world.level.block.GalacticraftBlocks;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.resources.Identifier;
@@ -37,6 +34,7 @@ import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemp
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 public class GalacticraftItemModelGenerators extends ExtendedItemModelGenerator {
     public static final List<TrimMaterialData> MODDED_TRIMS = List.of(
@@ -123,7 +121,7 @@ public class GalacticraftItemModelGenerators extends ExtendedItemModelGenerator 
     }
 
     public void createVehicleLike(VehicleItem rocketItem, SpecialVehicleRenderer.Unbaked<Float> unbaked) {
-        Identifier base = GalacticraftModelTemplates.ROTATING_VEHICLE.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
+        Identifier base = GalacticraftModelTemplates.ROCKET.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
         ItemModel.Unbaked rotatedUnbaked = new RotatingSpecialModelWrapper.Unbaked(base, unbaked, Optional.empty());
         this.itemModelOutput.accept(
                 rocketItem,
@@ -135,10 +133,11 @@ public class GalacticraftItemModelGenerators extends ExtendedItemModelGenerator 
         );
     }
 
-    public void createRotationalVehicle(VehicleItem rocketItem, SpecialVehicleRenderer.Unbaked<?> unbaked) {
-        Identifier base = GalacticraftModelTemplates.ROTATING_VEHICLE.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
-        ItemModel.Unbaked rotatedUnbaked = new RotatingSpecialModelWrapper.Unbaked(base.withPath(path -> path + "_inventory"), unbaked, Optional.empty());
-        ItemModel.Unbaked regularUnbaked = ItemModelUtils.specialModel(base, unbaked);
+    public void createRotationalVehicle(VehicleItem rocketItem, Function<Boolean, ? extends SpecialVehicleRenderer.Unbaked<?>> unbaked, ModelTemplate baseTemplate, ModelTemplate rotatingTemplate) {
+        Identifier base = baseTemplate.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
+        Identifier baseInventory = rotatingTemplate.create(rocketItem, TextureMapping.particle(GalacticraftBlocks.ASTEROID_ROCK.get()), this.modelOutput);
+        ItemModel.Unbaked rotatedUnbaked = new RotatingSpecialModelWrapper.Unbaked(baseInventory, unbaked.apply(true), Optional.empty());
+        ItemModel.Unbaked regularUnbaked = ItemModelUtils.specialModel(base, unbaked.apply(false));
         this.itemModelOutput.accept(
                 rocketItem,
                 ItemModelUtils.select(
@@ -155,6 +154,10 @@ public class GalacticraftItemModelGenerators extends ExtendedItemModelGenerator 
                 )
 
         );
+    }
+
+    public void createRotationalVehicle(VehicleItem rocketItem, Function<Boolean, ? extends SpecialVehicleRenderer.Unbaked<?>> unbaked) {
+        createRotationalVehicle(rocketItem, unbaked, GalacticraftModelTemplates.ROCKET, GalacticraftModelTemplates.ROTATING_ROCKET);
     }
 
     public void createMeteorChunk(Item meteorChunk) {

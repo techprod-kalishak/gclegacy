@@ -21,6 +21,7 @@ import io.kalishak.galacticraftlegacy.client.gui.screens.inventory.workbench.Nas
 import io.kalishak.galacticraftlegacy.client.gui.screens.recipebook.GalacticraftClientRecipeBookCategories;
 import io.kalishak.galacticraftlegacy.client.gui.screens.transition.SpaceTravelLoadingScreen;
 import io.kalishak.galacticraftlegacy.client.item.ColorByFluid;
+import io.kalishak.galacticraftlegacy.client.item.WeightedVehicleItemExtension;
 import io.kalishak.galacticraftlegacy.client.model.FlagModel;
 import io.kalishak.galacticraftlegacy.client.model.block.EmergencyPostModel;
 import io.kalishak.galacticraftlegacy.client.model.block.NasaWorkbenchModel;
@@ -58,6 +59,7 @@ import io.kalishak.galacticraftlegacy.data.client.GalacticraftSpritesProvider;
 import io.kalishak.galacticraftlegacy.references.Constants;
 import io.kalishak.galacticraftlegacy.world.entity.GalacticraftEntityTypes;
 import io.kalishak.galacticraftlegacy.world.inventory.GalacticraftMenuType;
+import io.kalishak.galacticraftlegacy.world.item.GalacticraftItems;
 import io.kalishak.galacticraftlegacy.world.level.block.GalacticraftBlocks;
 import io.kalishak.galacticraftlegacy.world.level.block.entity.GalacticraftBlockEntityTypes;
 import io.kalishak.galacticraftlegacy.world.level.dimension.GalacticraftDimensions;
@@ -237,6 +239,14 @@ public class GalacticraftClient {
                 return Constants.id("textures/misc/underacid.png");
             }
         }, GalacticraftFluidType.SULFURIC_ACID);
+
+        event.registerItem(
+                WeightedVehicleItemExtension.INSTANCE,
+                GalacticraftItems.TIER_1_ROCKET,
+                GalacticraftItems.TIER_2_ROCKET,
+                GalacticraftItems.TIER_3_ROCKET,
+                GalacticraftItems.CARGO_ROCKET
+        );
     }
 
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -255,6 +265,12 @@ public class GalacticraftClient {
         event.registerEntityRenderer(GalacticraftEntityTypes.SKELETON_BOSS.get(), SkeletonBossRenderer::new);
         event.registerEntityRenderer(GalacticraftEntityTypes.NO_GRAVITY_MOVING_BLOCK.get(), NoGravityMovingBlockRenderer::new);
         event.registerEntityRenderer(GalacticraftEntityTypes.TIER_1_ROCKET.get(), Tier1RocketRenderer::new);
+        event.registerEntityRenderer(GalacticraftEntityTypes.BUGGY.get(), MoonBuggyRenderer::new);
+        event.registerEntityRenderer(GalacticraftEntityTypes.TIER_2_ROCKET.get(), Tier2RocketRenderer::new);
+        event.registerEntityRenderer(GalacticraftEntityTypes.CARGO_ROCKET.get(), CargoRocketRenderer::new);
+        event.registerEntityRenderer(GalacticraftEntityTypes.TIER_3_ROCKET.get(), Tier3RocketRenderer::new);
+        event.registerEntityRenderer(GalacticraftEntityTypes.ASTRO_MINER.get(), AstroMinerRenderer::new);
+
 
         event.registerBlockEntityRenderer(GalacticraftBlockEntityTypes.EMERGENCY_POST.get(), EmergencyPostBlockRenderer::new);
         event.registerBlockEntityRenderer(GalacticraftBlockEntityTypes.FLUID_TANK.get(), FluidTankBlockRenderer::new);
@@ -299,6 +315,11 @@ public class GalacticraftClient {
         event.registerLayerDefinition(GalacticraftModelLayers.ALIEN_VILLAGER_BABY_NO_HAT, () -> LayerDefinition.create(BabyAlienVillagerModel.createNoHatModel(), 64, 64));
         event.registerLayerDefinition(GalacticraftModelLayers.SKELETON_BOSS, SkeletonBossModel::createBodyLayer);
         event.registerLayerDefinition(GalacticraftModelLayers.TIER_1_ROCKET, Tier1RocketModel::createLayer);
+        event.registerLayerDefinition(GalacticraftModelLayers.MOON_BUGGY, MoonBuggyModel::createLayer);
+        event.registerLayerDefinition(GalacticraftModelLayers.TIER_2_ROCKET, Tier2RocketModel::createLayer);
+        event.registerLayerDefinition(GalacticraftModelLayers.CARGO_ROCKET, Tier1RocketModel::createLayer);
+        event.registerLayerDefinition(GalacticraftModelLayers.TIER_3_ROCKET, Tier1RocketModel::createLayer);
+        event.registerLayerDefinition(GalacticraftModelLayers.ASTRO_MINER, AstroMinerModel::createLayer);
         event.registerLayerDefinition(GalacticraftModelLayers.FLAG, FlagModel::createBaseLayer);
     }
 

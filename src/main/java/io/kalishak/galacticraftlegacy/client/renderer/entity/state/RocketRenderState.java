@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 public class RocketRenderState extends EntityRenderState {
     public static final RocketRenderState INSTANCE = new RocketRenderState();
 
-    public AbstractSpaceShip.LaunchPhase launchPhase;
+    public AbstractSpaceShip.LaunchPhase launchPhase = AbstractSpaceShip.LaunchPhase.UNIGNITED;
     public boolean launched;
     public int timeUntilLaunch;
     public float roll;

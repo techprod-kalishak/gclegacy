@@ -21,8 +21,7 @@ import io.kalishak.galacticraftlegacy.world.entity.vehicle.MoonBuggy;
 import io.kalishak.galacticraftlegacy.world.entity.vehicle.lander.EntryPod;
 import io.kalishak.galacticraftlegacy.world.entity.vehicle.lander.Lander;
 import io.kalishak.galacticraftlegacy.world.entity.vehicle.lander.LandingBalloons;
-import io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket.Tier1Rocket;
-import io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket.TieredRocket;
+import io.kalishak.galacticraftlegacy.world.entity.vehicle.rocket.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -230,24 +229,24 @@ public final class GalacticraftEntityTypes {
                     .sized(0.98F, 4.0F)
                     .attach(EntityAttachment.PASSENGER, new Vec3(0.0D, 0.5D, 0.0D))
     );
-    public static final DeferredHolder<EntityType<?>, EntityType<TieredRocket>> TIER_2_ROCKET = REGISTRY.registerEntityType(
+    public static final DeferredHolder<EntityType<?>, EntityType<Tier2Rocket>> TIER_2_ROCKET = REGISTRY.registerEntityType(
             GalacticraftEntityIds.TIER_2_ROCKET,
-            Tier1Rocket::new, MobCategory.MISC,
+            Tier2Rocket::new, MobCategory.MISC,
             builder -> builder
                     .noLootTable()
                     .sized(0.98F, 4.0F)
                     .attach(EntityAttachment.PASSENGER, new Vec3(0.0D, 0.5D, 0.0D))
     );
-    public static final DeferredHolder<EntityType<?>, EntityType<TieredRocket>> CARGO_ROCKET = REGISTRY.registerEntityType(
+    public static final DeferredHolder<EntityType<?>, EntityType<CargoRocket>> CARGO_ROCKET = REGISTRY.registerEntityType(
             GalacticraftEntityIds.CARGO_ROCKET,
-            Tier1Rocket::new, MobCategory.MISC,
+            CargoRocket::new, MobCategory.MISC,
             builder -> builder
                     .noLootTable()
                     .sized(0.98F, 4.0F)
     );
-    public static final DeferredHolder<EntityType<?>, EntityType<TieredRocket>> TIER_3_ROCKET = REGISTRY.registerEntityType(
+    public static final DeferredHolder<EntityType<?>, EntityType<Tier3Rocket>> TIER_3_ROCKET = REGISTRY.registerEntityType(
             GalacticraftEntityIds.TIER_3_ROCKET,
-            Tier1Rocket::new, MobCategory.MISC,
+            Tier3Rocket::new, MobCategory.MISC,
             builder -> builder
                     .noLootTable()
                     .sized(0.98F, 4.0F)

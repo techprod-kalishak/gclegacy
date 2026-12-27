@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "GALACTICRAFTLEGACY_WEIGHTING",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "io/kalishak/galacticraftlegacy/EnumExtensions",
+        "field": "ARM_POSE_WEIGHTING"
+      }
+    },
+    {
       "enum": "net/minecraft/world/inventory/RecipeBookType",
       "name": "GALACTICRAFTLEGACY_ARC_HEATING",
       "constructor": "()V",

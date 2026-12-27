@@ -49,6 +49,7 @@ public class GalacticraftModelLayers {
     public static final ModelLayerLocation TIER_1_ROCKET = createLocation("tier_1_rocket");
     public static final ModelLayerLocation MOON_BUGGY = createLocation("moon_buggy");
     public static final ModelLayerLocation TIER_2_ROCKET = createLocation("tier_2_rocket");
+    public static final ModelLayerLocation CARGO_ROCKET = createLocation("cargo_rocket");
     public static final ModelLayerLocation TIER_3_ROCKET = createLocation("tier_3_rocket");
     public static final ModelLayerLocation ASTRO_MINER = createLocation("astro_miner");
     public static final ModelLayerLocation BUBBLE = createLocation("bubble");

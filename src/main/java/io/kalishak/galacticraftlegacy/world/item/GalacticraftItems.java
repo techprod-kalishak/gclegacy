@@ -704,7 +704,15 @@ public final class GalacticraftItems {
 
     public static final DeferredItem<VehicleItem> TIER_1_ROCKET = REGISTRY.registerItem(
             GalacticraftItemIds.TIER_1_ROCKET,
-            properties -> new VehicleItem(GalacticraftEntityTypes.TIER_1_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties)
+            properties -> new VehicleItem(GalacticraftEntityTypes.TIER_1_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties),
+            properties -> properties.attributes(ItemAttributeModifiers.builder()
+                    .add(
+                            Attributes.MOVEMENT_SPEED,
+                            new AttributeModifier(Constants.id("weighting_rocket"), -0.035D, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.HAND
+                    )
+                    .build()
+            )
     );
     public static final DeferredItem<VehicleItem> BUGGY = REGISTRY.registerItem(
             GalacticraftItemIds.BUGGY,
@@ -712,15 +720,39 @@ public final class GalacticraftItems {
     );
     public static final DeferredItem<VehicleItem> TIER_2_ROCKET = REGISTRY.registerItem(
             GalacticraftItemIds.TIER_2_ROCKET,
-            properties -> new VehicleItem(GalacticraftEntityTypes.TIER_2_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties)
+            properties -> new VehicleItem(GalacticraftEntityTypes.TIER_2_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties),
+            properties -> properties.attributes(ItemAttributeModifiers.builder()
+                    .add(
+                            Attributes.MOVEMENT_SPEED,
+                            new AttributeModifier(Constants.id("weighting_rocket"), -0.035D, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.HAND
+                    )
+                    .build()
+            )
     );
     public static final DeferredItem<VehicleItem> CARGO_ROCKET = REGISTRY.registerItem(
             GalacticraftItemIds.CARGO_ROCKET,
-            properties -> new VehicleItem(GalacticraftEntityTypes.CARGO_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties)
+            properties -> new VehicleItem(GalacticraftEntityTypes.CARGO_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties),
+            properties -> properties.attributes(ItemAttributeModifiers.builder()
+                    .add(
+                            Attributes.MOVEMENT_SPEED,
+                            new AttributeModifier(Constants.id("weighting_rocket"), -0.040D, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.HAND
+                    )
+                    .build()
+            )
     );
     public static final DeferredItem<VehicleItem> TIER_3_ROCKET = REGISTRY.registerItem(
             GalacticraftItemIds.TIER_3_ROCKET,
-            properties -> new VehicleItem(GalacticraftEntityTypes.TIER_3_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties)
+            properties -> new VehicleItem(GalacticraftEntityTypes.TIER_3_ROCKET::value, GalacticraftBlocks.LANDING_PAD, properties),
+            properties -> properties.attributes(ItemAttributeModifiers.builder()
+                    .add(
+                            Attributes.MOVEMENT_SPEED,
+                            new AttributeModifier(Constants.id("weighting_rocket"), -0.045D, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.HAND
+                    )
+                    .build()
+            )
     );
     public static final DeferredItem<VehicleItem> ASTRO_MINER = REGISTRY.registerItem(
             GalacticraftItemIds.ASTRO_MINER,
